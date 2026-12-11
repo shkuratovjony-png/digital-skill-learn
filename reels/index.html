@@ -34,6 +34,15 @@ html.js .reveal{opacity:0;transform:translate3d(0,34px,0) scale(.97);transition:
 @media(max-width:760px){.assembly{height:185vh;margin:12px 0 38px}.assembly-sticky{top:64px;min-height:calc(100svh - 78px);grid-template-columns:1fr;gap:0;padding:20px;align-content:center}.assembly-copy h2{font-size:34px;margin:6px 0 8px}.assembly-copy p:not(.eyebrow){min-height:0;font-size:14px;margin:6px 0}.assembly-meter{margin:10px 0}.assembly-copy .btn{min-height:38px;padding:8px 12px;font-size:12px}.assembly-scene{min-height:320px}.assembly-stack{height:280px;transform:scale(.77) rotateX(10deg) rotateY(-12deg) rotateZ(var(--turn));width:min(100%,370px)}.layer{top:85px}.assembly-status{bottom:5px}.hero .visual{transform:none}.voicecard,.upgrade-grid{grid-template-columns:1fr}.voice-art{min-height:130px}.compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-height:690px) and (max-width:760px){.assembly-sticky{position:relative;top:0;min-height:0}.assembly{height:auto}.assembly-scene{min-height:310px}.assembly-stack{transform:scale(.73) rotateX(10deg) rotateY(-12deg)}}
 @media(prefers-reduced-motion:reduce){.assembly{height:auto;--spread:.65!important}.assembly-sticky{position:relative;top:0;min-height:0}.layer{will-change:auto}html.js .reveal{opacity:1;transform:none;transition:none}.voice-art>span{animation:none}.hero .visual{transform:none}}
+
+/* Portrait example: keep Shorts native, without cropping. */
+.video-card{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,68px);padding:clamp(20px,4vw,42px);align-items:center;background:radial-gradient(ellipse at 10% 0,#f0f5e5,transparent 70%),#fff}
+.video-cover{aspect-ratio:9/16;width:100%;max-width:300px;margin:auto;border-radius:24px;box-shadow:0 8px 0 #c3d0ba,0 24px 42px -20px #233c2e70;background:radial-gradient(ellipse at 30% 15%,#526e55,transparent 70%),#1f3027}
+.video-cover iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cover .play{text-decoration:none}
+.video-card h3{font-size:clamp(30px,4vw,49px);line-height:1.03;letter-spacing:-.065em}
+.video-card p:not(.eyebrow){font-size:clamp(16px,2vw,20px);line-height:1.6;max-width:460px}
+@media(max-width:760px){.video-card{grid-template-columns:1fr;gap:26px;padding:22px}.video-cover{max-width:270px}.video-card h3{font-size:31px}}
 </style>
 </head>
 <body>
