@@ -1,0 +1,4 @@
+interface:
+  display_name: "Взгляд в камеру"
+  short_description: "Коррекция взгляда в видео на Mac с помощью Gaze Effect"
+  default_prompt: "Используй $eye-contact для работы с Gaze Effect на моём Mac."

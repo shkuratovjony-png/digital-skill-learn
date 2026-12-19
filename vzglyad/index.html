@@ -3,215 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Как читать текст и смотреть в камеру — 2 промпта для Codex · Digital Skill</title>
-  <meta name="description" content="Коррекция взгляда в видео на Mac. Посмотри мой пример до и после, сними тестовый дубль и скопируй два промпта для Codex. В конце можно собрать запрос на доработку.">
+  <title>Как я читаю текст и смотрю в камеру · Digital Skill</title>
+  <meta name="description" content="Покажу свой дубль до и после обработки. Делюсь двумя сообщениями для Codex. Первым устанавливаю навык коррекции взгляда, вторым прошу собрать программу на Mac.">
   <link rel="canonical" href="https://learn.digital-skill.ru/vzglyad/">
   <meta name="theme-color" content="#f6f7f1">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Digital Skill">
-  <meta property="og:title" content="Читай текст. Смотри в камеру.">
-  <meta property="og:description" content="Мой дубль до и после коррекции взгляда. Два готовых промпта для Codex и инструкция для Mac.">
+  <meta property="og:title" content="Как я читаю текст и смотрю в камеру">
+  <meta property="og:description" content="Делюсь двумя сообщениями для Codex. Сначала ставим навык коррекции взгляда, потом собираем свою программу на Mac.">
   <meta property="og:url" content="https://learn.digital-skill.ru/vzglyad/">
-  <meta property="og:image" content="https://learn.digital-skill.ru/vzglyad/cover.jpg">
-  <meta property="og:image:secure_url" content="https://learn.digital-skill.ru/vzglyad/cover.jpg">
+  <meta property="og:image" content="https://learn.digital-skill.ru/vzglyad/cover.jpg?v=2">
+  <meta property="og:image:secure_url" content="https://learn.digital-skill.ru/vzglyad/cover.jpg?v=2">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Один и тот же кадр с Евгением. Сверху он смотрит в экран, снизу — в камеру после коррекции.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://learn.digital-skill.ru/vzglyad/cover.jpg">
+  <meta name="twitter:image" content="https://learn.digital-skill.ru/vzglyad/cover.jpg?v=2">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="cyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="guide.css">
-  <script defer src="guide.js"></script>
+  <link rel="stylesheet" href="guide.css?v=2">
+  <script defer src="guide.js?v=2"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07 19.07 4.93" stroke-width="3.2"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15.5 5.2A2.8 2.8 0 0 0 12.7 3H6a3 3 0 0 0-3 3v6.7a2.8 2.8 0 0 0 2.2 2.8"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
   <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.6-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20z" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
-  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
-  <symbol id="link" viewBox="0 0 24 24"><path d="M10 14 14 10m-3.5-2.5L13 5a4.25 4.25 0 0 1 6 6l-2.5 2.5m-3-3L11 13m-3-2.5L5 13a4.25 4.25 0 0 0 6 6l2.5-2.5"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-  <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M8 21h8m-4-4v4"/></symbol>
-  <symbol id="focus" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/><circle cx="12" cy="12" r="3.2"/></symbol>
-  <symbol id="back" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.5 10.6M4 4v6h6M4 10Q6 4 12 4"/></symbol>
 </svg>
-<a href="#prompts" class="skip">Перейти к промптам</a>
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="../" aria-label="Digital Skill — все инструкции"><span class="mark"><svg><use href="#star"/></svg></span>digital skill</a>
-    <nav aria-label="По странице">
-      <a href="#demo">Пример</a><a href="#shoot">Съёмка</a><a href="#prompts">Промпты</a><a href="#fix">Доработка</a>
-    </nav>
-    <button class="share" type="button" data-copy="url" aria-label="Скопировать ссылку на инструкцию"><svg><use href="#link"/></svg><span>Скопировать ссылку</span></button>
-  </div>
-  <div class="progress" aria-hidden="true"></div>
-</header>
-<main id="demo">
-  <section class="wrap hero" aria-labelledby="main-title">
-    <div class="intro">
-      <div class="kicker"><span class="guideid">Гайд 03</span><span>Коррекция взгляда</span></div>
-      <h1 id="main-title">Читай текст.<br>Смотри<br class="desk"> <em>в камеру.</em></h1>
-      <p class="lead">Я читаю с ноутбука. Сверху — исходник, снизу — результат коррекции взгляда. Покажу, как повторить на Mac с помощью двух промптов для Codex.</p>
-    </div>
-    <figure class="player" aria-label="Один дубль до и после коррекции взгляда">
-      <div class="motion">
-        <img src="demo.webp" width="704" height="576" alt="Верхний кадр — мой взгляд направлен вниз на текст. Нижний кадр — тот же момент с коррекцией в объектив." fetchpriority="high">
-        <video playsinline muted preload="none" poster="demo.webp" width="704" height="576" src="demo.mp4" aria-label="Трёхсекундное сравнение взгляда без звука" controls></video>
-        <span class="label before">До</span>
-        <span class="label after">После</span>
-        <span class="splitline"></span>
-      </div>
-      <div class="controls" hidden>
-        <button id="playDemo" type="button" aria-label="Смотреть видео до и после"><svg><use href="#play"/></svg><span>Смотреть</span></button>
-        <input aria-label="Позиция видео в секундах" type="range" min="0" max="3" step="0.01" value="0" id="scrub">
-        <span class="duration"><span id="current">0:00</span> / 0:03</span>
-      </div>
-      <figcaption>Один дубль · 3 секунды · Без звука</figcaption>
-    </figure>
-    <div class="heroactions">
-      <a class="btn dark" href="#prompts">К промптам <svg class="down"><use href="#arrow"/></svg></a>
-      <a class="sub" href="#shoot">Как снять дубль <svg class="down"><use href="#arrow"/></svg></a>
-    </div>
-  </section>
-  <div class="wrap">
-    <aside class="fact">
-      <svg><use href="#focus"/></svg>
-      <p><strong>Как я получил этот результат.</strong> С первого раза взгляд у меня «плавал», особенно когда я поднимал голову. Я взял за образец момент, где смотрю прямо в объектив, и отдельно настроил коррекцию под этот дубль. В конце покажу, что попросить у Codex, если с первого раза не вышло.</p>
-    </aside>
-    <section class="shoot section" id="shoot">
-      <div class="chapter"><span>01</span> Подготовка</div>
-      <h2>Сними короткий дубль</h2>
-      <p class="desc">Для пробы хватит одной фразы. Поставь телефон на уровне глаз, а текст открой как можно ближе к объективу. Свет пусть падает на лицо.</p>
-      <div class="shootgrid">
-        <div class="stills">
-          <figure><img src="direct.webp" loading="lazy" width="560" height="840" alt="Евгений смотрит прямо в объектив"><figcaption><small>Первые 3 секунды</small>Смотри в объектив</figcaption></figure>
-          <figure><img src="reading.webp" loading="lazy" width="560" height="840" alt="Вид сбоку на Евгения, читающего текст с экрана ноутбука"><figcaption><small>Ещё 5–10 секунд</small>Читай с экрана</figcaption></figure>
-        </div>
-        <div class="steps">
-          <div><h3>Запиши прямой взгляд</h3><p>Включи запись. Спокойно посмотри в объектив три секунды. Моргай как обычно. По этим кадрам программа определит, как выглядит твой прямой взгляд.</p></div>
-          <div><h3>Продолжай снимать</h3><p>Теперь переведи глаза на текст и прочитай вслух. Камеру оставь на месте.</p><blockquote>«Сейчас я читаю эту фразу с экрана. А куда, по-твоему, я смотрю?»</blockquote></div>
-          <div><h3>Перенеси видео на Mac</h3><p>Создай папку <b>«Взгляд»</b>. Положи в неё копию одного видео MOV или MP4. Оставь в записи первые три секунды.</p></div>
-        </div>
-      </div>
-      <details class="faq">
-        <summary>У меня уже есть запись. Подойдёт?<svg><use href="#plus"/></svg></summary>
-        <p>Если есть хотя бы 2–3 секунды прямого взгляда, выбери в первом промпте «В другой момент» и укажи время. Если такого момента нет, выбери ниже «Без образца». При сильном наклоне головы или бликах на очках коррекция может быть заметна.</p>
-      </details>
-    </section>
-    <section id="prompts" class="section">
-      <div class="chapter"><span>02</span> Инструкция для Mac</div>
-      <h2>Два промпта для Codex</h2>
-      <p class="desc">Промпт — это сообщение с заданием. Открой папку «Взгляд» в <a class="inline" href="https://chatgpt.com/codex/" target="_blank" rel="noopener noreferrer">Codex <svg><use href="#out"/></svg></a> на Mac. Нажми «Скопировать промпт 1». Вставь текст в чат через <kbd>⌘</kbd> <kbd>V</kbd> и отправь. Когда пробное видео тебя устроит, отправь второй промпт в тот же чат.</p>
-      <details class="faq requirements">
-        <summary><span><svg><use href="#screen"/></svg>Что нужно установить?</span><svg><use href="#plus"/></svg></summary>
-        <p>Для начала нужен <a class="inline" href="https://developers.openai.com/codex/app/" target="_blank" rel="noopener noreferrer">клиент на компьютере</a> с доступом к Codex и папке проекта. Войди в аккаунт и выбери папку «Взгляд». С телефона удобно сохранить ссылку, а выполнять шаги нужно на компьютере.</p>
-        <p>Эта инструкция рассчитана на Mac с чипом серии M и macOS 14 или новее. Проверить можно в меню Apple → «Об этом Mac». Вот <a class="inline" href="https://github.com/daitomanabe/gaze-effect/blob/7bcf384fb3c1878f02699b014fe8c2f43492d651/README.md#setup" target="_blank" rel="noopener noreferrer">требования Gaze Effect</a>. Для Windows или Intel этот путь не проверен.</p>
-        <p>По первому запросу Codex проверит Python, инструменты разработчика Apple и FFmpeg для работы с видео. Для загрузки компонентов нужен интернет. Если Mac запросит разрешение на установку, сначала прочитай, что именно он предлагает поставить.</p>
-      </details>
-      <noscript><p>Открой текст первого промпта и скопируй вручную. Для выбора времени и автоматической сборки запроса включи JavaScript.</p></noscript>
-      <div class="route">
-        <article class="task" id="one">
-          <div class="marker" aria-hidden="true">1</div>
-          <div class="taskbody">
-            <div class="eyebrow">Промпт 01 · Тест</div>
-            <h3>Исправь взгляд в моём видео</h3>
-            <p>Codex подготовит инструмент и попробует обработать несколько секунд. Сравни взгляд до и после на обычной скорости.</p>
-            <fieldset class="switch" id="calibration">
-              <legend>Когда ты смотришь в объектив?</legend>
-              <label><input type="radio" name="cal" value="start" checked><span>В начале</span></label>
-              <label><input type="radio" name="cal" value="custom"><span>В другой момент</span></label>
-              <label><input type="radio" name="cal" value="none"><span>Без образца</span></label>
-            </fieldset>
-            <div class="clockrow" id="clockrow" hidden><label>С <input type="text" inputmode="text" id="start" value="00:04" maxlength="6" aria-label="Начало взгляда в объектив"></label><label>до <input type="text" inputmode="text" id="end" value="00:07" maxlength="6" aria-label="Конец взгляда в объектив"></label><small>минуты и секунды</small></div>
-            <p class="hint" id="calhint" aria-live="polite">В образец войдут первые 3 секунды.</p>
-            <div class="promptbox">
-              <details><summary>Посмотреть промпт <svg><use href="#plus"/></svg></summary>
-                <div class="text" id="prompt1">Помоги мне настроить коррекцию взгляда в уже снятом видео. Я читаю текст с экрана и хочу, чтобы в кадре мой взгляд был направлен в объектив. Я новичок. Выполняй работу сам, объясняй простыми словами.
-
-Работай в текущей папке. Проверь модель Mac, версию macOS, место на диске и совместимость с https://github.com/daitomanabe/gaze-effect. Проверь README, лицензии, скрипты установки и нужные зависимости. Если Mac несовместим или нужно системное изменение, сначала объясни, что требуется, и дождись моего решения. Если всё подходит, подготовь проект в отдельной подпапке и изолированное окружение, загрузи и проверь нужные модели из указанных в проекте источников. Если проект уже есть, сначала проверь и используй его.
-
-Найди мой MOV или MP4 в корне папки. Если вариантов несколько, спроси, какой взять. Оригинал не изменяй. Обрабатывай видео на Mac без облачных видеосервисов и платных API. Не загружай мой файл или кадры на сторонние сайты и не публикуй их.
-
-<span id="sampleText">Первые 3 секунды я смотрю в объектив. Проверь, что образец пригоден, и создай для этого дубля профиль через scripts/calibrate-gaze.py с интервалом 0:3. При рендере передай этот профиль и тот же ключ контекста. Первые 3 секунды не исправляй.</span>
-
-Для проверки возьми 5 секунд, где я читаю, или меньше, если запись короче. Используй scripts/render-gaze-video.py с --comparison для сравнения до и после или соответствующий инструмент в установленной версии. Сохраняй цвет глаз, блики, моргания и движение век. Не подставляй одну застывшую пару глаз на весь отрывок. Оба глаза должны согласованно следовать за поворотом головы. При закрытых глазах и потере отслеживания оставляй исходные кадры. Не меняй кожу, голос, скорость и кадрирование. Сохрани ориентацию, исходное разрешение и синхронность звука.
-
-Проверь, что пробный файл открывается. Покажи, где лежат тест и сравнение одного и того же фрагмента. Если калибровка не удалась, объясни причину. Сохрани рабочие настройки в проекте и дождись моей оценки до полной обработки.</div>
-              </details>
-              <button type="button" class="btn accent" data-copy="prompt1"><svg><use href="#copy"/></svg><span>Скопировать промпт 1</span></button>
-            </div>
-            <div class="test"><b>Проверь результат</b><p>При повороте головы глаза остаются направлены в объектив? Моргания и цвет глаз совпадают с оригиналом? Если что-то смущает, <a class="inline" href="#fix">попроси доработать</a>.</p></div>
-          </div>
-        </article>
-        <article class="task" id="two">
-          <div class="marker" aria-hidden="true">2</div>
-          <div class="taskbody">
-            <div class="eyebrow">Промпт 02 · Приложение</div>
-            <h3>Собери программу для Mac</h3>
-            <p>Попроси Codex сохранить удачные настройки в приложении. Тогда следующие ролики можно будет обрабатывать на Mac без запуска Codex.</p>
-            <div class="promptbox">
-              <details><summary>Посмотреть промпт <svg><use href="#plus"/></svg></summary>
-                <div class="text" id="prompt2">Продолжай в той же папке с проверенной версией Gaze Effect и настройками удачного теста. Сохрани рабочую версию отдельно. Собери для моего Mac простое приложение с русскими подписями. Если в проекте уже есть подходящее окно офлайн-обработки, доработай его. Не переписывай движок с нуля.
-
-Мне нужен понятный сценарий. Выбираю MOV или MP4, отмечаю, в какие секунды смотрю в объектив, или выбираю автоматический режим без образца. Получаю короткое сравнение «До / После» с возможностью поменять силу коррекции. После проверки нажимаю «Сохранить видео». Показывай прогресс и дай возможность отменить обработку.
-
-Применяй согласованные настройки. Для новой записи проверяй калибровку заново. Не переноси профиль другого человека или ракурса автоматически. Не меняй кадры калибровки. Сохрани исходные размеры, ориентацию, частоту и длительность кадров, звук и его синхронизацию. Оригинал оставляй нетронутым. Для результата всегда создавай новый файл.
-
-После установки всё должно работать на Mac без запуска Codex, запросов к GPT, ключей API и отправки видео в сеть. Проверь зависимости и запуск из Finder. Прогони короткую пробу с отключёнными сетевыми запросами приложения, затем проверь экспорт на моём дубле. Если что-то не удалось проверить, прямо напиши об этом.
-
-Покажи мне, где открыть программу, как выбрать следующий ролик и где искать готовый файл. Сохрани в проекте короткую инструкцию и рабочие настройки. Не обещай автономность, если она не проверена.</div>
-              </details>
-              <button type="button" class="btn accent" data-copy="prompt2"><svg><use href="#copy"/></svg><span>Скопировать промпт 2</span></button>
-            </div>
-            <div class="test"><b>Как понять, что всё готово</b><p>Когда Codex закончит, закрой его и открой программу через Finder. Выбери другое видео, проверь короткий фрагмент, затем сохрани копию. Послушай, совпадает ли голос с движением губ.</p></div>
-          </div>
-        </article>
-      </div>
-    </section>
-  </div>
-  <section class="fix" id="fix">
-    <div class="wrap fixgrid">
-      <div>
-        <div class="chapter"><span>03</span> Если результат не нравится</div>
-        <h2>Что не так <br>со взглядом?</h2>
-        <p class="desc">Выбери, что бросается в глаза. Ниже появится готовый запрос. Отправь его в тот же чат Codex после первого или второго шага.</p>
-        <fieldset class="issues">
-          <legend class="sr">Выбери одну или несколько проблем</legend>
-          <label><input type="checkbox" value="drift" checked><span>Взгляд плавает</span></label>
-          <label><input type="checkbox" value="miss"><span>Смотрю мимо камеры</span></label>
-          <label><input type="checkbox" value="fixed"><span>Глаза стеклянные</span></label>
-          <label><input type="checkbox" value="lids"><span>Сбой при моргании</span></label>
-          <label><input type="checkbox" value="color"><span>Меняется цвет глаз</span></label>
-        </fieldset>
-        <label class="where" for="when">Где это видно? <span>Необязательно</span></label>
-        <input id="when" autocomplete="off" maxlength="100" placeholder="Например, на 00:33 при наклоне головы">
-      </div>
-      <div class="fixcard">
-        <div class="cardtitle"><svg><use href="#focus"/></svg>Запрос на доработку</div>
-        <div class="text" id="fixText" aria-live="polite" aria-atomic="true">Доработай текущую коррекцию взгляда. Сохрани рабочую версию. Взгляд плавает при движении головы. Проверь синхронность глаз, сохрани моргания и естественные движения. Сначала покажи короткий фрагмент до и после.</div>
-        <button type="button" class="btn dark" data-copy="fixText"><svg><use href="#copy"/></svg><span>Скопировать запрос</span></button>
-        <a href="#two" class="backlink">Вернуться ко второму промпту ↑</a>
-      </div>
-    </div>
-  </section>
-  <section class="wrap limits">
-    <div><div class="chapter"><span>04</span> Расход лимитов</div><h2>Когда тратится лимит Codex?</h2></div>
+<a href="#messages" class="skip">К сообщениям для Codex</a>
+<header><div class="wrap bar">
+  <a class="brand" href="../" aria-label="Digital Skill — все инструкции"><span class="mark"><svg><use href="#star"/></svg></span>digital skill</a>
+  <div class="author"><img src="direct.webp" alt="" width="42" height="42">Евгений</div>
+</div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
     <div>
-      <p><strong>На настройку и доработки в чате.</strong> Если результат не устроил, вернись в тот же проект и попроси Codex исправить конкретный момент. Укажи секунду и начни с короткой пробы. Так можно сократить объём работы. Точный расход зависит от модели, задачи и объёма контекста.</p>
-      <p><strong>При самостоятельной обработке видео</strong> готовая программа не расходует лимит Codex, если она работает локально и не вызывает Codex или GPT. Ролик обрабатывает твой Mac.</p>
-      <div class="sources"><a href="https://developers.openai.com/codex/pricing/" target="_blank" rel="noopener noreferrer">Как считаются лимиты <svg><use href="#out"/></svg></a><a href="https://github.com/daitomanabe/gaze-effect" target="_blank" rel="noopener noreferrer">Gaze Effect на GitHub <svg><use href="#out"/></svg></a></div>
+      <h1 id="title">Как я читаю <br>текст и смотрю <br><em>в камеру</em></h1>
+      <p>Я открываю текст на ноутбуке и читаю его вслух. А в готовом рилсе кажется, что я смотрю прямо на тебя.</p>
+      <p>Посмотри на мои глаза. Сверху оригинал, снизу тот же момент после обработки.</p>
+    </div>
+    <figure>
+      <img src="demo.webp" width="704" height="576" alt="Вверху я читаю с ноутбука. Внизу тот же кадр с исправленным направлением взгляда." fetchpriority="high">
+      <video playsinline muted preload="none" poster="demo.webp" width="704" height="576" src="demo.mp4" aria-hidden="true" disablepictureinpicture></video>
+      <span class="label before">До</span><span class="label after">После</span>
+    </figure>
+  </section>
+  <section id="messages" aria-labelledby="how">
+    <h2 id="how">Как я это сделал</h2>
+    <p class="lead">Сначала я попросил Codex скачать навык коррекции взгляда. Это инструкция для Codex, в которой уже расписано, как всё настроить. А потом попросил собрать мне отдельную программу «Взгляд».</p>
+    <p class="guide">Делюсь обоими сообщениями. Открой <a href="https://developers.openai.com/codex/app/" target="_blank" rel="noopener noreferrer">Codex на компьютере</a> и отправь их по очереди в один чат. Папку Codex создаст сам. Видео пока не понадобится.</p>
+    <p class="note">Я делал это на Mac. Для этой версии нужен чип серии M и macOS 14 или новее.</p>
+    <div class="pair">
+      <article id="one" aria-labelledby="install">
+        <h3 id="install"><span>1</span>Устанавливаем навык</h3>
+        <p>Скопируй текст, вставь его в чат Codex через ⌘ V и отправь.</p>
+        <div class="bubble" id="prompt1">Скачай с GitHub и установи на мой Mac навык коррекции взгляда eye-contact для Codex. Хочу пользоваться им и в новых чатах.
+
+https://github.com/shkuratovjony-png/digital-skill-learn/tree/main/skills/eye-contact
+
+Сам создай папку «Взгляд», по инструкции из навыка установи движок Gaze Effect и всё необходимое для работы. Проверь установку на тестовом ролике из проекта. Мои видео пока не трогай.
+
+Когда закончишь, скажи простыми словами, всё ли работает и можно ли уже собирать программу.</div>
+        <button type="button" class="btn" data-copy="prompt1" aria-describedby="install"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать для установки</span></button>
+      </article>
+      <article id="two" aria-labelledby="app">
+        <h3 id="app"><span>2</span>Собираем программу</h3>
+        <p>Когда Codex подтвердит, что всё работает, отправь в тот же чат второе сообщение.</p>
+        <div class="bubble" id="prompt2">Теперь собери мне в той же папке программу «Взгляд» для Mac на русском языке. Используй навык eye-contact и движок, который мы уже установили.
+
+Хочу выбрать видео, увидеть свой взгляд до и после обработки и сохранить результат отдельным файлом. Подбери настройки автоматически. Сохрани естественные моргания, цвет глаз, качество видео и звук. Оригинал оставь как есть.
+
+Сделай так, чтобы программа работала без интернета и без обращений к Codex или GPT. Проверь её на тестовом ролике и покажи, где её открыть.</div>
+        <button type="button" class="btn" data-copy="prompt2" aria-describedby="app"><svg aria-hidden="true"><use href="#copy"/></svg><span>Скопировать для сборки</span></button>
+      </article>
+    </div>
+  </section>
+  <section class="last" aria-labelledby="advice">
+    <div class="portrait"><img src="reading.webp" width="560" height="840" loading="lazy" alt="Читаю свой текст с ноутбука во время съёмки"></div>
+    <div>
+      <h2 id="advice">У меня тоже получилось <br>не с первого раза</h2>
+      <p>Когда я поднимал голову, взгляд у меня «плыл». Если тебе что-то не понравится, вернись в тот же чат и напиши, что именно. Я бы написал примерно так.</p>
+      <blockquote>«Смотри, когда я поднимаю голову, глаза уезжают в сторону. Доработай это в нашей программе и покажи мне на коротком кусочке, что изменилось».</blockquote>
+      <p>Следующий ролик я открываю прямо в программе. Она работает на моём Mac без запросов к Codex, поэтому лимит на обработку не тратится. А вот доработки в чате расходуют лимит, поэтому я прошу Codex поправить готовый движок и сначала проверить один фрагмент.</p>
     </div>
   </section>
 </main>
-<footer><div class="wrap foot"><a class="brand" href="../"><span class="mark"><svg><use href="#star"/></svg></span>digital skill</a><a class="sub" href="../#guides">Все инструкции</a><a class="sub" href="https://t.me/online_ekc" target="_blank" rel="noopener noreferrer">Мой Telegram <svg><use href="#out"/></svg></a></div></footer>
-<div role="status" aria-live="polite" class="toast" id="status" hidden></div>
-<dialog id="manual"><div class="manualheading"><strong>Скопируй вручную</strong><button type="button" aria-label="Закрыть" id="closeDialog"><svg><use href="#close"/></svg></button></div><p>Выдели текст и нажми «Скопировать» или ⌘ C на Mac.</p><textarea id="manualText" readonly rows="9" aria-label="Текст для копирования"></textarea><button class="btn dark" id="selectAll" type="button">Выделить текст</button></dialog>
+<footer class="wrap"><a href="../">Все инструкции</a><a href="https://t.me/online_ekc" target="_blank" rel="noopener noreferrer">Мой Telegram <svg><use href="#out"/></svg></a></footer>
+<div role="status" aria-live="polite" class="sr" id="status"></div>
+<dialog id="manual"><div class="manualheading"><strong>Скопируй сообщение</strong><button type="button" aria-label="Закрыть" id="closeDialog"><svg><use href="#close"/></svg></button></div><p>Нажми ⌘ C на Mac или выбери «Скопировать» на телефоне.</p><textarea id="manualText" readonly rows="9" aria-label="Текст для копирования"></textarea><button class="btn dark" id="selectAll" type="button">Выделить текст</button></dialog>
 </body></html>
