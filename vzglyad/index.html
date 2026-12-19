@@ -24,8 +24,8 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="cyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="guide.css?v=3">
-  <script defer src="guide.js?v=2"></script>
+  <link rel="stylesheet" href="guide.css?v=4">
+  <script defer src="guide.js?v=4"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -49,8 +49,16 @@
     </div>
     <figure>
       <img src="demo.webp" width="704" height="576" alt="Вверху я читаю с ноутбука. Внизу тот же кадр с исправленным направлением взгляда." fetchpriority="high">
-      <video playsinline muted preload="none" poster="demo.webp" width="704" height="576" src="demo.mp4" aria-hidden="true" disablepictureinpicture></video>
+      <video id="demo" playsinline muted preload="none" poster="demo.webp" width="704" height="576" src="demo.mp4" aria-label="Взгляд до и после коррекции" disablepictureinpicture></video>
       <span class="label before">До</span><span class="label after">После</span>
+      <button class="demo-toggle" type="button" aria-controls="demo" aria-label="Смотреть видео до и после" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="play" fill="currentColor" d="M7 4.5v15l12-7.5Z"/>
+          <path class="pause" stroke-width="4" d="M8 5v14M16 5v14"/>
+          <path class="replay" stroke-width="2.3" d="M4 10a8.3 8.3 0 1 1 1.2 7M4 4v6h6"/>
+        </svg>
+      </button>
+      <a class="demo-link" href="demo.mp4" hidden>Открыть видео</a>
     </figure>
   </section>
   <section id="messages" aria-labelledby="how">

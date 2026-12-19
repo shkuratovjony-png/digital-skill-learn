@@ -37,6 +37,14 @@ em:before{content:'';position:absolute;inset:64% -2% 2% -1%;background:var(--lim
 p+p{margin-top:14px}
 figure{position:relative;isolation:isolate;overflow:hidden;border:7px solid var(--ink);border-radius:26px;box-shadow:0 12px 30px -18px #19332c70;background:var(--ink)}
 figure video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.demo-toggle,.demo-link{position:absolute;top:clamp(9px,1.3vw,15px);right:clamp(9px,1.3vw,15px);display:grid;place-items:center;height:clamp(44px,4.2vw,52px);color:var(--ink);background:var(--lime);border-radius:100px;box-shadow:0 2px 12px #0e201c40}
+.demo-toggle{aspect-ratio:1}
+.demo-toggle svg{width:50%;height:50%}
+.demo-toggle:focus-visible{outline:3px solid white;outline-offset:2px}
+.demo-toggle:active{transform:scale(.94)}
+.demo-toggle .pause,.demo-toggle .replay,.demo-toggle[data-state=playing] .play,.demo-toggle[data-state=ended] .play{display:none}
+.demo-toggle[data-state=playing] .pause,.demo-toggle[data-state=ended] .replay{display:inline}
+.demo-link{padding:0 14px;font-weight:800;font-size:14px}
 .label,figure:after{position:absolute;left:15px;pointer-events:none}
 .label{top:14px;border-radius:8px;padding:6px 13px;font-size:13px;font-weight:800;letter-spacing:.045em;text-transform:uppercase;line-height:1.4;background:var(--ink);color:#fff}
 .after{top:calc(50% + 14px);background:var(--lime);color:var(--ink)}

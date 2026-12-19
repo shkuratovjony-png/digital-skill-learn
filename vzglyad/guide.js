@@ -75,8 +75,34 @@ $('#closeDialog').addEventListener('click', () => {
   else dialog.removeAttribute('open');
 });
 
-const demo = $('video');
-if (demo && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  demo.muted = true;
-  demo.play().catch(() => { demo.hidden = true; });
+const demo = $('#demo');
+const toggle = $('.demo-toggle');
+function syncPlayer() {
+  const state = demo.ended ? 'ended' : demo.paused ? 'paused' : 'playing';
+  toggle.dataset.state = state;
+  toggle.setAttribute('aria-label', {
+    paused: demo.currentTime > 0 ? 'Продолжить видео' : 'Смотреть видео до и после',
+    playing: 'Поставить видео на паузу',
+    ended: 'Повторить видео'
+  }[state]);
 }
+function openDirectly() {
+  demo.hidden = toggle.hidden = true;
+  $('.demo-link').hidden = false;
+}
+for (const event of ['play', 'pause', 'ended']) demo.addEventListener(event, syncPlayer);
+demo.addEventListener('error', openDirectly);
+toggle.addEventListener('click', async () => {
+  if (!demo.paused && !demo.ended) {
+    demo.pause();
+    return;
+  }
+  try {
+    if (demo.ended) demo.currentTime = 0;
+    await demo.play();
+  } catch (error) {
+    if (error.name !== 'AbortError') openDirectly();
+  }
+});
+if (demo.error) openDirectly();
+else toggle.hidden = false;
