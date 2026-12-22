@@ -363,3 +363,25 @@ td+td{font-weight:700;color:var(--ink);letter-spacing:-.025em}
   .hero .desc{font-size:15px}
   .mini{font-size:10px}
 }
+
+/* Заключительное предложение */
+.final .end{padding-block:clamp(54px,6.3vw,92px);gap:20px}
+.coffee-note{width:min(100%,720px);margin-top:7px}
+.cups{display:flex;align-items:center;gap:24px;justify-content:center;margin:0 auto 15px}
+.cups svg{width:93px;height:auto;fill:none}
+.cups:before,.cups:after{content:"";height:1px;width:min(28%,145px);background:linear-gradient(90deg,transparent,#a7654399)}
+.cups:after{transform:scaleX(-1)}
+.coffee-note h3{font-size:clamp(25px,2.7vw,37px);letter-spacing:-.05em;line-height:1.15;margin-bottom:17px}
+.coffee-note h3 em{font-size:1.065em;white-space:nowrap;letter-spacing:-.045em}
+.coffee-note p{font-size:clamp(16px,1.3vw,18px);max-width:31em;color:#d0cbc7;margin-inline:auto;line-height:1.48}
+.coffee-note strong{color:#fff7ea}
+.coffee-note p+p{margin-top:12px}
+.final .buy{margin-top:8px}
+@media(max-width:740px){
+ .final .end{gap:17px}
+ .cups svg{width:76px}
+ .cups{margin-bottom:13px;gap:16px}
+ .coffee-note h3{font-size:clamp(23px,6.7vw,31px);margin-bottom:14px}
+ .coffee-note h3 em{display:block}
+ .coffee-note p{font-size:16px}
+}
