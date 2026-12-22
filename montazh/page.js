@@ -63,36 +63,13 @@ const comparison = divider.closest('.split');
 function positionComparison() {
   const pos=divider.valueAsNumber;
   comparison.style.setProperty('--divide',pos+'%');
-  comparison.querySelector('.before').style.opacity=pos<23?0:1;
+  comparison.querySelector('.before').style.opacity=pos<24?0:1;
   comparison.querySelector('.after').style.opacity=pos>73?0:1;
   divider.setAttribute('aria-valuetext','Исходный кадр '+pos+'%, с монтажом '+(100-pos)+'%');
 }
 divider.addEventListener('input',positionComparison);
 divider.addEventListener('change',positionComparison);
 positionComparison();
-
-const films = {
-  edit: ['Переход через экран','04 с','film/take.webp','Смена ракурса, субтитры в такт речи и переход через экран ноутбука к двери'],
-  room: ['Свет, дым и декор по щелчку','09 с','film/studio.webp','На стене появляется полка, щелчки меняют освещение и добавляют дым']
-};
-const filmOptions = document.querySelectorAll('[data-take]');
-filmOptions.forEach(btn=>btn.addEventListener('click',()=>{
-  if(btn.getAttribute('aria-pressed')==='true')return;
-  const type=btn.dataset.take;
-  filmOptions.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-  document.querySelector('#room-info').hidden=type!=='room';
-  document.querySelector('#montage-info').hidden=type==='room';
-  const [name,duration,poster,alt] = films[type];
-  document.querySelector('#clip-name').textContent=name;
-  document.querySelector('#length').textContent=duration;
-  screenClip.pause();
-  screenClip.poster=poster;
-  screenClip.src='film/'+type+'.mp4';
-  screenClip.setAttribute('aria-label',alt);
-  document.querySelector('.watch').style.setProperty('--pos','0%');
-  visitorPaused=false;
-  play();
-}));
 
 const dots = Array.from(document.querySelectorAll('.chart button'));
 const descriptions = document.querySelectorAll('.stage');
