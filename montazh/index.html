@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="ru" id="top">
+<html lang="ru" id="start">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ИИ-монтажёр для Reels — Евгений Шкуратов</title>
-  <meta name="description" content="Задай монтаж своими словами. Навык для Codex убирает паузы, меняет крупность и соединяет сцены через предметы. Сравни исходник с результатом и выбери Windows или MacBook.">
-  <meta name="theme-color" content="#101011">
-  <meta property="og:title" content="Ты снимаешь. ИИ монтирует.">
-  <meta property="og:description" content="Посмотри, как из обычного дубля получается Reels. Примеры монтажа и инструкции для Windows и MacBook.">
-  <meta property="og:image" content="https://learn.digital-skill.ru/montazh/media/hero.webp">
+  <title>e-монтажёр за 490 ₽ | Своя студия для Reels в ChatGPT</title>
+  <meta name="description" content="Загрузи исходники и опиши монтаж своими словами. e-монтажёр для ChatGPT соберёт Reels на твоём компьютере. В подарок 300 залётных хуков и формула продающих Reels.">
+  <meta name="theme-color" content="#090909">
   <meta property="og:url" content="https://learn.digital-skill.ru/montazh/">
+  <meta property="og:title" content="e-монтажёр · Своя студия для Reels за 490 ₽">
+  <meta property="og:description" content="Один навык для монтажа в ChatGPT и два PDF в подарок. Для Windows и MacBook.">
+  <meta property="og:image" content="https://learn.digital-skill.ru/montazh/film/reel.webp">
   <link rel="canonical" href="https://learn.digital-skill.ru/montazh/">
-  <link rel="icon" href="cut.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="main.js"></script>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="fonts/Inter_700Bold.woff">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="fonts/Lora_400Regular_Italic.woff">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="studio.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -22,143 +23,150 @@
   <symbol id="mac" viewBox="0 0 24 24"><path d="M16.6 1.1c.2 1.2-.5 2.8-1.3 3.7-.9 1.1-2.2 1.7-3.5 1.6-.2-1.2.5-2.6 1.3-3.5.8-1 2.4-1.8 3.5-1.8zM21 17.4c-.5 1.2-.8 1.8-1.4 2.7-1 1.5-2 2.9-3.6 2.9-1.3 0-1.8-.9-3.5-.9s-2.4.9-3.7.9-2.4-1.3-3.5-2.9C2.5 16 2.2 11.3 4 8.8c1.2-1.7 3-2.6 4.7-2.6 1.4 0 2.7 1 3.6 1 .8 0 2.5-1.1 4.2-1.1 1.4 0 3 .7 4 2.1-3.6 2.2-3.1 7.4.5 9.2z"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M6 4c0-1.4 1.1-1.9 2.3-1.2l13 7.9q1.9 1.3 0 2.6l-13 7.9C7.1 22 6 21.3 6 20z"/></symbol>
   <symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></symbol>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="tg" viewBox="0 0 24 24"><path d="M2.3 10.7 20.7 3q2.1-.9 1.8 1.3L19.6 20q-.3 1.9-2.1.9l-6-4.4q-1-.8-.1-1.8l6.5-6.3q.7-.9-.4-.4l-9 5.7q-1 .6-2.1.3l-4.2-1.4q-2.3-.8.1-1.9z"/></symbol>
-  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/></symbol>
-  <symbol id="copy" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></g></symbol>
+  <symbol id="present" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v9h16v-9M12 8v13M2 8h20v4H2zM12 8S10 2 7.5 2a3 3 0 0 0 0 6M12 8s2-6 4.5-6a3 3 0 0 1 0 6"/></g></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="beat" viewBox="0 0 32 32"><path d="M2 13v6M7.5 9v14m6-19v24m6-18v12m5-15v18M30 14v4" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="zoom" viewBox="0 0 32 32"><path d="M3 12V4h8m10 0h8v8M3 20v8h8m10 0h8v-8M10 11h12v10H10z" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
 </svg>
-<header><div class="wrap bar">
-  <a class="brand" href="#top"><img src="cut.svg" width="36" height="33" alt="">ИИ-монтажёр</a>
-  <nav aria-label="На странице"><a href="#examples">Примеры</a><a href="#setup">Установка</a><a href="#faq">Вопросы</a></nav>
-  <a class="pill" href="#access">Хочу за 490 ₽ <svg><use href="#arrow"/></svg></a>
-</div></header>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#start"><img src="mark.svg" alt="" width="40" height="36">e-монтажёр</a>
+    <nav aria-label="Разделы страницы"><a href="#story">Моя история</a><a href="#edit">Монтаж</a><a href="#gifts">Бонусы</a><a href="#questions">Вопросы</a></nav>
+    <div class="systems"><span><svg aria-hidden="true"><use href="#windows"/></svg>Windows</span><span><svg aria-hidden="true"><use href="#mac"/></svg>MacBook</span></div>
+  </div>
+</header>
 <main>
-<section class="wrap hero" aria-labelledby="main-title">
-  <div class="pitch">
-    <div class="kicker">Навык для Codex</div>
-    <h1 id="main-title">Ты снимаешь.<br><em>ИИ монтирует.</em></h1>
-    <p class="lead">Запиши видео и&nbsp;скажи, как его собрать. ИИ‑монтажёр уберёт паузы, ускорит речь и&nbsp;приблизит кадр на&nbsp;важной фразе.</p>
-    <div class="choose">
-      <p>На чём будешь монтировать?</p>
-      <div class="systems">
-        <a href="#setup" data-pick="win"><svg><use href="#windows"/></svg>Windows</a>
-        <a href="#setup" data-pick="mac"><svg><use href="#mac"/></svg>MacBook</a>
-      </div>
+<section class="hero wrap" aria-labelledby="headline">
+  <div class="intro">
+    <p class="over"><i></i>Навык для ChatGPT</p>
+    <h1 id="headline">Своя студия<br>для <em>Reels</em></h1>
+    <p class="desc">Устал тратить лимит GPT на&nbsp;бесконечные «переделай»? Я&nbsp;тоже. Теперь я&nbsp;загружаю исходники, описываю монтаж своими словами и&nbsp;получаю готовый ролик.</p>
+    <div class="buy">
+      <button type="button" class="cta" disabled>Забрать e-монтажёра<span>490 ₽</span></button>
+      <p><svg aria-hidden="true"><use href="#present"/></svg>Два PDF в подарок</p>
     </div>
   </div>
-  <div class="demo" role="group" aria-label="Пример перехода через экран ноутбука">
-    <div class="fan">
-      <img class="wing left" src="media/light.webp" alt="">
-      <img class="wing right" src="media/door.webp" alt="">
-      <div class="main-clip">
-        <video playsinline preload="none" id="movie" poster="media/hero.webp" src="media/portal.mp4" aria-label="Монтаж с переходом через экран ноутбука"></video>
-        <button class="big-play" aria-label="Смотреть переход со звуком"><span><svg><use href="#play"/></svg></span></button>
-      </div>
+  <div class="reel"><img src="film/reel.webp" fetchpriority="high" width="1280" height="1280" alt="Серебряная катушка с оранжевой киноплёнкой"></div>
+</section>
+<section class="story" id="story" aria-labelledby="story-title">
+  <div class="wrap layout">
+    <div class="count">
+      <div class="leader" aria-hidden="true"><div class="ring"></div><strong>5</strong><i></i></div>
+      <div class="credit"><b>Евгений Шкуратов</b><span>Автор e-монтажёра</span></div>
     </div>
-    <div class="timeline">
-      <div class="transport">
-        <button class="small-play" aria-label="Воспроизвести"><svg><use href="#play"/></svg></button>
-        <span class="time"><b>00:00</b> / 00:09</span>
-        <span class="caption">Переход через экран</span>
-        <button class="expand" aria-label="Увеличить видео"><svg><use href="#expand"/></svg></button>
-      </div>
-      <div class="tracks">
-        <div class="film"></div><div class="wave"></div><i class="head"></i>
-        <input aria-label="Перемотка видео" type="range" min="0" max="8.8" step="0.01" value="0">
-      </div>
+    <div class="storytext">
+      <h2 id="story-title">Я потратил пять <em>недельных лимитов</em></h2>
+      <p>А у меня, на секундочку, подписка на&nbsp;ChatGPT за&nbsp;200&nbsp;долларов в&nbsp;месяц.</p>
+      <p>Сидишь вечером, ролик уже снят. Просишь GPT убрать паузы. Убрал. В&nbsp;том числе ту, которую ты специально выдержал перед самой важной фразой.</p>
+      <p>Просишь вернуть паузу. Потом поправить субтитры. Потом убрать очередной переход, где весь кадр улетает вбок. И&nbsp;вот ты опять объясняешь, как тебя монтировать.</p>
+      <p><strong>Я устал каждый раз начинать с&nbsp;нуля.</strong> Поэтому я&nbsp;сохранил удачные настройки звука, субтитров и&nbsp;переходов. Добавил команды, по&nbsp;которым GPT их повторяет. Так получился один навык «e-монтажёр».</p>
     </div>
   </div>
 </section>
-<section class="wrap section" id="examples" aria-labelledby="examples-title">
-  <div class="kicker">На моих роликах</div>
-  <h2 id="examples-title">Вот как это выглядит</h2>
-  <div class="grid">
-    <article>
-      <button class="cover" data-clip="before" aria-label="Сравнить оригинал и монтаж">
-        <img src="media/after.webp" alt="" loading="lazy">
-        <span class="badge">До / После</span>
-        <span class="watch"><svg><use href="#play"/></svg></span>
-        <span class="length">7,3 с <span>→</span> 5,5 с</span>
-      </button>
-      <h3>Паузы и крупность</h3>
-      <p>«Оставь щелчки, убери тишину после них. Ускорь речь в&nbsp;1,1&nbsp;раза и&nbsp;приблизь меня на&nbsp;последней фразе».</p>
-    </article>
-    <article>
-      <button class="cover" data-clip="intro" aria-label="Смотреть смену планов и субтитры">
-        <img src="media/intro.webp" alt="" loading="lazy">
-        <span class="badge">Субтитры</span>
-        <span class="watch"><svg><use href="#play"/></svg></span>
-        <span class="length">5,8 с</span>
-      </button>
-      <h3>Акценты в речи</h3>
-      <p>«Покажи крупным планом, что я&nbsp;делаю руками. Добавь субтитры, а&nbsp;главные слова выдели цветом».</p>
-    </article>
-    <article>
-      <button class="cover" data-clip="note" aria-label="Смотреть переход из блокнота в студию">
-        <img src="media/note.webp" alt="" loading="lazy">
-        <span class="badge">Переход</span>
-        <span class="watch"><svg><use href="#play"/></svg></span>
-        <span class="length">4,9 с</span>
-      </button>
-      <h3>Из кадра в кадр</h3>
-      <p>«Приблизь листок, на&nbsp;котором я&nbsp;пишу. Пусть камера пролетит сквозь него прямо в&nbsp;студию».</p>
-    </article>
+<section class="work wrap pad" id="process" aria-labelledby="process-title">
+  <div class="lead">
+    <h2 id="process-title">Опиши монтаж <em>своими словами</em></h2>
+    <div class="request">
+      <span class="attachment"><svg aria-hidden="true"><use href="#play"/></svg>Мой дубль.mov</span>
+      <blockquote>«Используй e-монтажёра. Убери заминки, чуть ускорь речь. Перед финальной фразой оставь паузу и&nbsp;плавно приблизь меня».</blockquote>
+    </div>
+  </div>
+  <ol class="steps">
+    <li><h3>Один раз устанавливаешь навык</h3><p>С твоего разрешения ChatGPT через Codex скачивает нужные программы и&nbsp;собирает на&nbsp;компьютере библиотеку приёмов монтажа.</p></li>
+    <li><h3>Загружаешь исходники</h3><p>Рассказываешь, что хочешь увидеть в&nbsp;ролике. Где ускориться, какую фразу подчеркнуть и&nbsp;в&nbsp;какой момент сменить план.</p></li>
+    <li><h3>Получаешь готовое видео</h3><p>GPT планирует монтаж и&nbsp;проверяет результат. Программы на&nbsp;твоём компьютере режут видео, обрабатывают звук и&nbsp;сохраняют ролик в&nbsp;MP4.</p></li>
+  </ol>
+</section>
+<section id="edit" class="edit" aria-labelledby="edit-title">
+  <div class="wrap pad feature">
+    <div class="copy">
+      <h2 id="edit-title">Встречают <br><em>по картинке.</em></h2>
+      <p class="standfirst">Когда листаешь ленту, сначала видишь кадр. И&nbsp;уже потом решаешь, кого послушать. Вот чем можно выделиться среди тех, кто снимает на&nbsp;ту&nbsp;же тему.</p>
+    </div>
+    <figure>
+      <div class="watch">
+        <video playsinline muted loop controls preload="none" poster="film/take.webp" src="film/edit.mp4" aria-label="Евгений Шкуратов. Субтитры в такт речи и переход через экран ноутбука к двери"></video>
+        <div class="tools" hidden>
+          <button type="button" id="start-stop" aria-label="Воспроизвести"><svg aria-hidden="true"><use href="#play"/></svg></button>
+          <button type="button" id="sound" aria-label="Включить звук"><svg aria-hidden="true"><use href="#mute"/></svg><span>Включить звук</span></button>
+        </div>
+      </div>
+      <figcaption>Фрагмент моего Reels <span>04 с</span></figcaption>
+    </figure>
+    <div class="benefits">
+      <div><div class="aa" aria-hidden="true">Аа</div><h3>Субтитры выделяют главное</h3><p>Короткие фразы появляются в&nbsp;такт речи. На&nbsp;главном слове меняются шрифт и&nbsp;цвет. Попробуй посмотреть фрагмент без звука.</p></div>
+      <div><svg aria-hidden="true"><use href="#zoom"/></svg><h3>Переход продолжает историю</h3><p>Вот я на&nbsp;экране ноутбука. Камера влетает в&nbsp;экран, и&nbsp;я&nbsp;уже стою у&nbsp;двери. Так можно связать две сцены в&nbsp;твоём сторителлинге.</p></div>
+      <div><svg aria-hidden="true"><use href="#beat"/></svg><h3>Склейки попадают в бит</h3><p>Кадр меняется на ударе музыки. Перед развязкой темп можно сбавить, оставить тишину и&nbsp;перейти на&nbsp;крупный план.</p></div>
+    </div>
   </div>
 </section>
-<section class="wrap section buy" id="access" aria-labelledby="buy-title">
-  <div class="offer">
-    <div class="kicker">Навык для Codex</div>
-    <h2 id="buy-title">ИИ-монтажёр</h2>
-    <p>Один раз добавляешь навык в&nbsp;Codex. Для каждого нового ролика даёшь ему исходники и&nbsp;описываешь монтаж своими словами.</p>
-    <div class="price">490 ₽ <span>за навык</span></div>
-    <a class="primary" target="_blank" rel="noopener" href="https://t.me/online_ekc"><svg><use href="#tg"/></svg>Открыть Telegram автора<svg><use href="#arrow"/></svg></a>
-    <p class="fine">О старте продаж расскажу в своём канале.</p>
-  </div>
-  <div class="install" id="setup">
-    <h3>Как установить</h3>
-    <div class="switch" role="group" aria-label="Выбери компьютер">
-      <button data-os="win" aria-pressed="true"><svg><use href="#windows"/></svg>Windows</button>
-      <button data-os="mac" aria-pressed="false"><svg><use href="#mac"/></svg>MacBook</button>
+<section class="gifts" id="gifts" aria-labelledby="gifts-title">
+  <div class="wrap pad">
+    <div class="gift-heading"><h2 id="gifts-title">А что снимать <em>завтра?</em></h2><p>Вместе с e-монтажёром ты получишь два PDF в&nbsp;подарок. Загрузи их в&nbsp;GPT, когда будешь готовить следующий ролик.</p></div>
+    <div class="books">
+      <article>
+        <div class="cover cover-one" aria-hidden="true">
+          <div class="book">
+            <div class="book-top">e-монтажёр <span>01 / PDF</span></div>
+            <div class="num">300</div><div class="book-name">залётных<br><em>хуков</em></div>
+            <div class="swirl"></div>
+            <div class="by">Евгений Шкуратов</div>
+          </div>
+        </div>
+        <div class="blurb">
+          <h3>300 залётных хуков</h3>
+          <p>Есть тема, а первая фраза никак не&nbsp;идёт? Попроси GPT выбрать из&nbsp;гайда пять подходящих начал и&nbsp;переписать их под твою манеру речи.</p>
+          <p class="example">«Почему в зеркале я красавчик, а&nbsp;на&nbsp;видео выгляжу так, будто меня только что задержали?»</p>
+        </div>
+      </article>
+      <article>
+        <div class="cover cover-two" aria-hidden="true">
+          <div class="book">
+            <div class="book-top">e-монтажёр <span>02 / PDF</span></div>
+            <div class="book-name">Формула<br>продающих<br><em>Reels</em></div>
+            <div class="rays"></div>
+            <div class="by">Евгений Шкуратов</div>
+          </div>
+        </div>
+        <div class="blurb">
+          <h3>Формула продающих Reels</h3>
+          <p>Когда начало выбрано, дай GPT второй PDF и&nbsp;расскажи о&nbsp;своём продукте. По&nbsp;формуле он соберёт сценарий от&nbsp;первой фразы до&nbsp;предложения купить.</p>
+          <p class="example">«Начни с моей истории про лимиты. Покажи, как я теперь монтирую ролики. В&nbsp;конце предложи забрать навык за&nbsp;490&nbsp;₽».</p>
+        </div>
+      </article>
     </div>
-    <div id="steps" aria-live="polite">
-      <ol>
-        <li><b>Открой Codex на <span id="platform">Windows</span></b><p>Установи <a href="https://chatgpt.com/download/" target="_blank" rel="noopener">ChatGPT для компьютера</a>, войди в&nbsp;аккаунт и&nbsp;открой Codex.</p></li>
-        <li><b>Распакуй навык</b><p id="unpack">В Проводнике нажми правой кнопкой на ZIP → «Извлечь всё». Открой распакованную папку в Codex и отправь ему команду.</p>
-          <div class="prompt"><p id="installer">Установи для меня навык «ИИ-монтажёр» из этой папки в %USERPROFILE%\.agents\skills. Создай нужные папки, если их нет. Проверь, что Codex видит навык.</p>
-          <button class="copytext" data-copy="installer"><svg><use href="#copy"/></svg>Скопировать для установки</button></div>
-        </li>
-        <li><b>Смонтируй первый ролик</b><p>Перезапусти Codex. Открой в нём папку с копией видео и отправь эту команду.</p></li>
-      </ol>
-    </div>
-    <div class="prompt"><p id="prompt">Используй навык «ИИ-монтажёр». Проверь FFmpeg и FFprobe. Если их нет, помоги с установкой. Убери длинные паузы, ускорь речь в 1,1 раза и слегка приблизь кадр на главной мысли. Сохрани отдельный MP4 для Reels.</p>
-    <button class="copytext" data-copy="prompt"><svg><use href="#copy"/></svg>Скопировать для монтажа</button></div>
-    <a class="to-offer" href="#access">Как получить навык за 490 ₽ <svg><use href="#arrow"/></svg></a>
   </div>
 </section>
-<section class="wrap section faq" id="faq" aria-labelledby="faq-title">
-  <div><div class="kicker">Перед стартом</div><h2 id="faq-title">Вопросы</h2></div>
-  <div>
-    <details><summary>Что именно я получу за 490 ₽?</summary><p>Архив с навыком для Codex и команды для монтажа. Навык задаёт правила работы с видео. Для запуска понадобится свой аккаунт с доступом к Codex. Его тариф и лимиты действуют отдельно.</p></details>
-    <details><summary>А если у меня слабая видеокарта?</summary><p>Нарезку, ускорение и приближение можно сделать на процессоре. Начни с&nbsp;короткого ролика в&nbsp;1080p. Для сложных переходов и&nbsp;4K компьютеру потребуется больше времени.</p></details>
-    <details><summary>Как снять переход через ноутбук?</summary><p>Сними отдельно экран ноутбука и&nbsp;себя у&nbsp;двери. Загрузи оба дубля и попроси вставить второй в&nbsp;экран, а&nbsp;затем приблизить его на весь кадр. Чем ровнее держишь камеру, тем проще совместить планы.</p></details>
-    <details><summary>Можно снимать на телефон?</summary><p>Да. Перенеси видео с телефона на компьютер и открой папку с дублями в Codex. Готовый MP4 можно отправить обратно на телефон.</p></details>
-    <details><summary>Что делать, если мне не нравится монтаж?</summary><p>Напиши, что поменять. Например, «Верни паузу перед последней фразой, убери второе приближение и сохрани ещё одну версию».</p></details>
+<section class="questions wrap pad" id="questions" aria-labelledby="questions-title">
+  <h2 id="questions-title">Остались <br><em>вопросы?</em></h2>
+  <div class="list">
+    <details><summary>Мне тоже нужен тариф за 200 долларов?</summary><p>Нет, это мой тариф. Тебе нужен доступ к&nbsp;Codex в&nbsp;ChatGPT. Подписка ChatGPT в&nbsp;490&nbsp;₽ не&nbsp;входит.</p></details>
+    <details><summary>На что теперь тратится лимит GPT?</summary><p>GPT разбирает запрос, работает с&nbsp;инструментами и&nbsp;проверяет результат. На&nbsp;это уходит часть лимита. Саму обработку кадров и&nbsp;сборку MP4 выполняет твой компьютер. Готовые настройки помогают сократить переписку о&nbsp;том, как монтировать.</p></details>
+    <details><summary>Подойдёт обычный ноутбук?</summary><p>Для нарезки, изменения темпа и&nbsp;крупности хватит процессора. Можно начать с&nbsp;видео в&nbsp;1080p на&nbsp;Windows или MacBook. Чем сложнее эффекты и&nbsp;выше разрешение, тем дольше займёт обработка.</p></details>
+    <details><summary>Можно снимать на телефон?</summary><p>Да. Снимай на&nbsp;телефон и&nbsp;переноси исходники на&nbsp;компьютер. Для перехода через экран, как в&nbsp;моём ролике, сними два плана отдельно. В&nbsp;одном покажи ноутбук, в&nbsp;другом сними себя у&nbsp;двери.</p></details>
+    <details><summary>А если захочу переделать часть ролика?</summary><p>Назови конкретный момент. Например, «Оставь первый переход, убери второе приближение и&nbsp;сделай музыку потише, когда я&nbsp;говорю». Остальные настройки уже есть в&nbsp;навыке.</p></details>
+  </div>
+</section>
+<section id="offer" class="final" aria-labelledby="offer-title">
+  <div class="wrap end">
+    <div>
+      <h2 id="offer-title">Твой <em>e-монтажёр</em></h2>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg>Навык для монтажа Reels на Windows и MacBook</li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg>PDF «300 залётных хуков»</li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg>PDF «Формула продающих Reels»</li>
+      </ul>
+    </div>
+    <div class="buy">
+      <button type="button" class="cta" disabled>Забрать e-монтажёра<span>490 ₽</span></button>
+      <p>Один платёж за весь комплект</p>
+    </div>
   </div>
 </section>
 </main>
-<footer><div class="wrap bar">
-  <a class="brand" href="#top"><img src="cut.svg" width="30" height="28" alt="">ИИ-монтажёр</a>
-  <span>Евгений Шкуратов</span>
-  <a target="_blank" rel="noopener" href="https://t.me/online_ekc">Telegram <svg><use href="#arrow"/></svg></a>
-</div></footer>
-<dialog id="viewer" aria-labelledby="viewer-title">
-  <div class="topline"><b id="viewer-title">Паузы и крупность</b><button aria-label="Закрыть видео" id="dismiss"><svg><use href="#close"/></svg></button></div>
-  <div class="switch" id="versions" role="group" aria-label="Вариант ролика">
-    <button data-version="before" aria-pressed="false">До · 7,3 с</button>
-    <button data-version="after" aria-pressed="true">После · 5,5 с</button>
-  </div>
-  <video id="full" controls playsinline preload="none"></video>
-</dialog>
-<div id="status" role="status"></div>
-</body></html>
+<footer><div class="wrap bar"><a class="brand" href="#start"><img src="mark.svg" alt="" width="32" height="30">e-монтажёр</a><span>Евгений Шкуратов</span></div></footer>
+</body>
+</html>
