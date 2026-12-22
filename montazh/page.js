@@ -63,8 +63,8 @@ const comparison = divider.closest('.split');
 function positionComparison() {
   const pos=divider.valueAsNumber;
   comparison.style.setProperty('--divide',pos+'%');
-  comparison.querySelector('.before').style.opacity=pos<24?0:1;
-  comparison.querySelector('.after').style.opacity=pos>73?0:1;
+  comparison.querySelector('.before').style.opacity=pos<23?0:1;
+  comparison.querySelector('.after').style.opacity=pos>69?0:1;
   divider.setAttribute('aria-valuetext','Исходный кадр '+pos+'%, с монтажом '+(100-pos)+'%');
 }
 divider.addEventListener('input',positionComparison);
