@@ -4,10 +4,38 @@
  const A=new TextEncoder(), D=new TextDecoder();
  const prefix='ii-studio-1.1/';
  async function read(name,key) {
-   const r=await fetch('./'+name+'.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
-   if (!r.ok) throw Error('network');
-   const b=new Uint8Array(await r.arrayBuffer());
-   return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:A.encode(prefix+name)},key,b.slice(12));
+   const controller=new AbortController();
+   let timer;
+   function refresh(){clearTimeout(timer);timer=setTimeout(()=>controller.abort(),90000)}
+   function show(text){
+     document.querySelectorAll('button[data-download="'+name+'"]:disabled').forEach(button=>{button.textContent=text});
+   }
+   refresh();
+   try{
+     const r=await fetch('./'+name+'.bin',{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+     if (!r.ok) throw Error('network');
+     let b;
+     if(!r.body?.getReader || name==='studio') b=new Uint8Array(await r.arrayBuffer());
+     else{
+       const reader=r.body.getReader(), chunks=[];
+       let received=0,last=0;
+       const length=Number(r.headers.get('Content-Length'));
+       for(;;){
+         const {done,value}=await reader.read();
+         if(done)break;
+         refresh();chunks.push(value);received+=value.length;
+         if(received>32000000)throw Error('size');
+         if(Date.now()-last>120){
+           last=Date.now();
+           show('Загружаю '+(name==='kit'?'комплект':'PDF')+' · '+(length>0?Math.min(99,Math.floor(received*100/length))+'%':Math.ceil(received/1024)+' КБ'));
+         }
+       }
+       b=new Uint8Array(await new Blob(chunks).arrayBuffer());
+       show('Открываю файл…');
+     }
+     return await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:A.encode(prefix+name)},key,b.slice(12));
+   }finally{clearTimeout(timer)}
+
  }
  function lock(reason='') {
    el('busy').hidden=true;el('lock').hidden=false;
