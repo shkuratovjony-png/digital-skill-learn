@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ИИ-монтажёр | Своя студия для Reels в ChatGPT</title>
-  <meta name="description" content="Запиши рилс одним дублем. ИИ-монтажёр соберёт твой Reels из исходников, уберёт запинки, добавит музыку и субтитры. Для Windows и MacBook.">
+  <meta name="description" content="Свой видеоредактор на компьютере. Направляй монтаж голосом в Codex. Склейки в бит, переходы, субтитры, цветокоррекция и 3D-графика для Reels. Windows и MacBook.">
   <meta name="theme-color" content="#090909">
   <meta property="og:url" content="https://learn.digital-skill.ru/montazh/">
   <meta property="og:title" content="ИИ-монтажёр · Своя студия для Reels">
@@ -14,8 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="mark.svg">
   <link rel="preload" as="font" type="font/woff" crossorigin href="fonts/Inter_700Bold.woff">
   <link rel="preload" as="font" type="font/woff" crossorigin href="fonts/Lora_400Regular_Italic.woff">
-  <link rel="stylesheet" href="page.css?v=6">
-  <script defer src="page.js?v=6"></script>
+  <link rel="stylesheet" href="page.css?v=7">
+  <script defer src="page.js?v=7"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -32,14 +32,14 @@
     <div class="over"><img src="mark.svg" alt="" width="34" height="31">ИИ-монтажёр</div>
     <h1 id="headline">Своя студия<br>для <em>Reels</em></h1>
     <p class="desc">Устал тратить лимит GPT на&nbsp;бесконечные «переделай»? Я&nbsp;тоже.</p>
-    <p class="desc">Теперь я&nbsp;загружаю исходники, голосом объясняю, какой хочу монтаж, и&nbsp;иду по&nbsp;своим делам. Через несколько минут возвращаюсь, а&nbsp;рилс уже готов. <strong>Можно выкладывать.</strong></p>
+    <p class="desc">Теперь я&nbsp;загружаю исходники и&nbsp;говорю, где приблизить лицо, какие слова выделить и&nbsp;на&nbsp;каком бите сменить кадр. Иду по&nbsp;своим делам. Возвращаюсь, а&nbsp;у&nbsp;меня <strong>рилс, который можно выкладывать.</strong></p>
   </div>
   <figure class="comparison">
     <div class="split">
       <img class="raw" src="media/flat.webp" width="1122" height="1402" fetchpriority="high" alt="До. Девушка у пустой стены под тусклой потолочной лампой">
       <div class="graded">
-        <img src="media/studio.webp" width="1122" height="1402" fetchpriority="high" alt="После. Та же девушка при мягком студийном свете. За ней полки и розовый неон. В кадре субтитры «Один дубль»">
-        <div class="subtitles" aria-hidden="true">Один<em>дубль</em></div>
+        <img src="media/studio.webp" width="1122" height="1402" fetchpriority="high" alt="После. Та же девушка при мягком студийном свете. За ней полки и розовый неон. В кадре субтитры «Моя студия»">
+        <div class="subtitles" aria-hidden="true">Моя<em>студия</em></div>
       </div>
       <span class="tag before">До</span><span class="tag after">После</span>
       <div class="guide" aria-hidden="true"><span><svg viewBox="0 0 32 20"><path d="M11 3 4 10l7 7M21 3l7 7-7 7" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -56,8 +56,8 @@
     <div class="storytext">
       <h2 id="story-title">Я потратил пять <em>недельных лимитов</em></h2>
 
-      <p>Сидишь вечером. Ролик уже снял. Просишь GPT убрать паузы. Убрал. В&nbsp;том числе ту, которую ты специально выдержал перед шуткой.</p>
-      <p>Просишь вернуть паузу. Потом правишь субтитры. Потом убираешь переход, где весь кадр улетает вбок. А&nbsp;со&nbsp;следующим роликом всё по&nbsp;кругу.</p>
+      <p>Сидишь вечером. Ролик уже снял. Просишь GPT смонтировать. Вроде всё сделал, но&nbsp;субтитры закрыли лицо, музыка забила голос, а&nbsp;склейка на&nbsp;полсекунды опоздала.</p>
+      <p>Полвечера объясняешь, как исправить. На&nbsp;следующий день открываешь новый проект и&nbsp;опять объясняешь то&nbsp;же самое.</p>
       <p><strong>Поэтому я&nbsp;собрал свой навык для GPT. Теперь он монтирует за&nbsp;меня.</strong> Нужен разговорный рилс, сторителлинг, рекламный ролик или моушн-дизайн? Я&nbsp;просто надиктовываю задачу и&nbsp;иду по&nbsp;своим делам.</p>
     </div>
   </div>
@@ -66,37 +66,77 @@
 <section class="pack wrap pad" id="pack" aria-labelledby="pack-title">
   <div class="pack-intro">
     <h2 id="pack-title">Что ты <em>получишь</em></h2>
-    <p>Я объединил все скиллы в&nbsp;один навык. ИИ-монтажёр уже знает, какие программы скачать, где их взять и&nbsp;как собрать из&nbsp;них твою студию.</p>
+    <p><strong>Свой видеоредактор на&nbsp;компьютере.</strong> Ты&nbsp;говоришь, какой хочешь ролик. ИИ-монтажёр в&nbsp;Codex подбирает инструменты из&nbsp;готовой библиотеки и&nbsp;собирает видео.</p>
   </div>
+  <ul class="capabilities" aria-label="Что умеет ИИ-монтажёр">
+      <li class="capability">
+        <svg class="tick" viewBox="0 0 48 42" aria-hidden="true"><rect x="3" y="7" width="32" height="32" rx="8"/><path pathLength="1" d="M5 22 Q12 24 16 34 Q26 14 43 4"/></svg>
+        <div><h3>Монтаж <span class="ink">речи<svg aria-hidden="true" viewBox="0 0 150 14" preserveAspectRatio="none"><path pathLength="1" d="M3 9 Q65 1 144 6 Q105 6 80 10"/></svg></span></h3>
+        <p>Вырежет «э-э», «ну», повторы и&nbsp;долгие паузы. Уберёт кашель между фразами. Паузы перед шутками можно оставить.</p></div>
+      </li>
+      <li class="capability">
+        <svg class="tick" viewBox="0 0 48 42" aria-hidden="true"><rect x="3" y="7" width="32" height="32" rx="8"/><path pathLength="1" d="M5 23 L17 33 Q30 12 43 6"/></svg>
+        <div><h3>Склейки и <span class="ink">переходы<svg aria-hidden="true" viewBox="0 0 150 14" preserveAspectRatio="none"><path pathLength="1" d="M3 8 C49 3 98 4 145 7 L113 9"/></svg></span></h3>
+        <p>Соединит кадры по&nbsp;движению. Например, камера влетает в&nbsp;экран телефона, а&nbsp;ты уже в&nbsp;другой комнате.</p></div>
+      </li>
+      <li class="capability">
+        <svg class="tick" viewBox="0 0 48 42" aria-hidden="true"><rect x="3" y="7" width="32" height="32" rx="8"/><path pathLength="1" d="M6 20 Q12 22 17 33 C24 20 34 8 44 5"/></svg>
+        <div><h3>Крупность и <span class="ink">ракурсы<svg aria-hidden="true" viewBox="0 0 150 14" preserveAspectRatio="none"><path pathLength="1" d="M3 9 Q73 1 144 6 Q110 6 90 9"/></svg></span></h3>
+        <p>Приблизит лицо на&nbsp;главной фразе. Если снял с&nbsp;двух точек, переключит ракурс в&nbsp;нужный момент.</p></div>
+      </li>
+      <li class="capability">
+        <svg class="tick" viewBox="0 0 48 42" aria-hidden="true"><rect x="3" y="7" width="32" height="32" rx="8"/><path pathLength="1" d="M5 22 Q12 24 16 34 Q26 14 43 4"/></svg>
+        <div><h3>Живые <span class="ink">субтитры<svg aria-hidden="true" viewBox="0 0 150 14" preserveAspectRatio="none"><path pathLength="1" d="M3 9 Q65 1 144 6 Q105 6 80 10"/></svg></span></h3>
+        <p>Подберёт шрифт и&nbsp;выделит ключевые слова цветом. Текст появится в&nbsp;такт речи и&nbsp;не&nbsp;закроет лицо.</p></div>
+      </li>
+      <li class="capability">
+        <svg class="tick" viewBox="0 0 48 42" aria-hidden="true"><rect x="3" y="7" width="32" height="32" rx="8"/><path pathLength="1" d="M5 23 L17 33 Q30 12 43 6"/></svg>
+        <div><h3>Музыка и <span class="ink">звук<svg aria-hidden="true" viewBox="0 0 150 14" preserveAspectRatio="none"><path pathLength="1" d="M3 8 C49 3 98 4 145 7 L113 9"/></svg></span></h3>
+        <p>Приглушит фон под голос, подчистит шум и&nbsp;положит склейки на&nbsp;бит. Добавит звуковой акцент на&nbsp;переходе.</p></div>
+      </li>
+      <li class="capability">
+        <svg class="tick" viewBox="0 0 48 42" aria-hidden="true"><rect x="3" y="7" width="32" height="32" rx="8"/><path pathLength="1" d="M6 20 Q12 22 17 33 C24 20 34 8 44 5"/></svg>
+        <div><h3>Цвет и <span class="ink">детали<svg aria-hidden="true" viewBox="0 0 150 14" preserveAspectRatio="none"><path pathLength="1" d="M3 9 Q73 1 144 6 Q110 6 90 9"/></svg></span></h3>
+        <p>Сделает цветокоррекцию, выровняет яркость соседних кадров, уменьшит зерно и&nbsp;добавит чёткость.</p></div>
+      </li>
+      <li class="capability">
+        <svg class="tick" viewBox="0 0 48 42" aria-hidden="true"><rect x="3" y="7" width="32" height="32" rx="8"/><path pathLength="1" d="M5 22 Q12 24 16 34 Q26 14 43 4"/></svg>
+        <div><h3>Свет и <span class="ink">эффекты<svg aria-hidden="true" viewBox="0 0 150 14" preserveAspectRatio="none"><path pathLength="1" d="M3 9 Q65 1 144 6 Q105 6 80 10"/></svg></span></h3>
+        <p>Зажжёт неон по&nbsp;щелчку, добавит дым за&nbsp;спиной или проявит заголовок из&nbsp;облака дыма.</p></div>
+      </li>
+      <li class="capability">
+        <svg class="tick" viewBox="0 0 48 42" aria-hidden="true"><rect x="3" y="7" width="32" height="32" rx="8"/><path pathLength="1" d="M5 23 L17 33 Q30 12 43 6"/></svg>
+        <div><h3>Графика и <span class="ink">3D<svg aria-hidden="true" viewBox="0 0 150 14" preserveAspectRatio="none"><path pathLength="1" d="M3 8 C49 3 98 4 145 7 L113 9"/></svg></span></h3>
+        <p>Нарисует стрелки и&nbsp;схемы. В&nbsp;Blender соберёт объекты для твоего кадра, от&nbsp;полки на&nbsp;стене до&nbsp;лампы на&nbsp;столе.</p></div>
+      </li>
+  </ul>
   <div class="modes">
     <article>
       <div class="mode-art"><svg aria-hidden="true"><use href="#windows"/></svg><svg aria-hidden="true"><use href="#mac"/></svg></div>
       <h3>Для Windows и MacBook</h3>
-      <p>Монтаж речи, смена крупности, музыка в&nbsp;бит, шрифты, субтитры и&nbsp;переходы. В&nbsp;Blender можно добавить в&nbsp;кадр полки, лампу и&nbsp;неоновую вывеску, как у&nbsp;девушки на&nbsp;первом экране.</p>
+      <p>Выбираешь свою систему и&nbsp;получаешь готовую команду для установки всех инструментов.</p>
     </article>
     <article>
       <div class="mode-art"><svg aria-hidden="true" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"><rect x="5" y="5" width="18" height="18" rx="3"/><rect x="10" y="10" width="8" height="8" rx="1"/><path d="M9 1v4m5-4v4m5-4v4M9 23v4m5-4v4m5-4v4M1 9h4m-4 5h4m-4 5h4m18-10h4m-4 5h4m-4 5h4"/></g></svg></div>
       <h3>Облегчённая версия</h3>
-      <p>Для старого ноутбука без отдельной видеокарты. Монтаж тот&nbsp;же, нагрузка на&nbsp;компьютер меньше.</p>
+      <p>Для ноутбука без отдельной видеокарты. Нагрузка на&nbsp;компьютер ниже. Обработка сложных эффектов может занять больше времени.</p>
     </article>
   </div>
 </section>
 <section class="work wrap pad" id="process" aria-labelledby="process-title">
   <div class="lead">
-    <h2 id="process-title">Сбился? <em>Не&nbsp;выключай камеру.</em></h2>
-    <p>Забыл слово, кашлянул, начал фразу заново? Продолжай снимать. Повтори мысль так, как хотел сказать, и&nbsp;иди дальше. Всё можно записать одним дублем.</p>
-    <div class="trim-card">
-      <p class="cut-label">Как она записала</p>
-      <p class="take">«<s>Я сегодня… Ой, заново.</s> Я запнулась <s>шесть… нет,</s> семь раз. Угадай, сколько было дублей?»</p>
-      <div class="trim-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 20M8.2 15.8 20 4"/></g></svg></div>
-      <p class="cut-label">Что осталось в ролике</p>
-      <p class="trimmed">«Я запнулась семь раз. Угадай, сколько было дублей?»</p>
-    </div>
+    <h2 id="process-title">Как дать задачу <em>голосом</em></h2>
+    <p>Я один раз собрал настройки для речи, цвета, музыки и&nbsp;графики. Теперь можешь просто надиктовать, как видишь свой рилс.</p>
+    <figure class="brief">
+      <figcaption><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></g></svg> Пример голосовой команды</figcaption>
+      <blockquote>«Собери рилс на&nbsp;30&nbsp;секунд. Начни с&nbsp;результата. На&nbsp;слове „смотри“ сделай крупный план, потом покажи экран телефона. Цифры выдели оранжевым. Склейки сделай в&nbsp;бит».</blockquote>
+      <div class="wave" aria-hidden="true"><i style="height:14%"></i><i style="height:22%"></i><i style="height:9%"></i><i style="height:38%"></i><i style="height:61%"></i><i style="height:89%"></i><i style="height:51%"></i><i style="height:26%"></i><i style="height:43%"></i><i style="height:78%"></i><i style="height:56%"></i><i style="height:28%"></i><i style="height:12%"></i><i style="height:23%"></i><i style="height:10%"></i><i style="height:49%"></i><i style="height:86%"></i><i style="height:67%"></i><i style="height:34%"></i><i style="height:41%"></i><i style="height:21%"></i><i style="height:36%"></i><i style="height:55%"></i><i style="height:91%"></i><i style="height:99%"></i><i style="height:51%"></i><i style="height:20%"></i><i style="height:11%"></i><i style="height:45%"></i><i style="height:73%"></i><i style="height:30%"></i><i style="height:18%"></i><i style="height:12%"></i><i style="height:32%"></i><i style="height:55%"></i><i style="height:36%"></i><i style="height:85%"></i><i style="height:91%"></i><i style="height:45%"></i><i style="height:17%"></i><i style="height:36%"></i><i style="height:52%"></i><i style="height:24%"></i><i style="height:16%"></i><i style="height:22%"></i><i style="height:14%"></i><i style="height:66%"></i><i style="height:79%"></i><i style="height:42%"></i><i style="height:32%"></i><i style="height:11%"></i><i style="height:39%"></i><i style="height:61%"></i><i style="height:78%"></i><i style="height:35%"></i><i style="height:13%"></i><i style="height:22%"></i><i style="height:10%"></i><i style="height:56%"></i><i style="height:42%"></i><i style="height:66%"></i><i style="height:30%"></i><i style="height:13%"></i><i style="height:20%"></i><i style="height:11%"></i><i style="height:6%"></i></div>
+    </figure>
   </div>
   <ol class="steps">
     <li><h3>Один раз устанавливаешь навык</h3><p>Скачиваешь пакет. Открываешь его в&nbsp;Codex и&nbsp;вставляешь готовую команду для Windows или MacBook. С&nbsp;твоего разрешения Codex скачивает программы и&nbsp;собирает библиотеку навыков на&nbsp;компьютере.</p></li>
-    <li><h3>Кладёшь видео в папку проекта</h3><p>Один раз указываешь, где брать исходники и&nbsp;куда сохранять готовые ролики. В&nbsp;следующий раз просто добавляешь новый дубль в&nbsp;ту&nbsp;же папку.</p></li>
-    <li><h3>Говоришь, как смонтировать</h3><p>«Включи ИИ-монтажёра. Где я&nbsp;запнулась, оставь вторую попытку. На&nbsp;словах „семь раз“ приблизь лицо. Перед ответом оставь короткую паузу».</p></li>
+    <li><h3>Кладёшь видео в папку проекта</h3><p>Один раз указываешь, где брать исходники и&nbsp;куда сохранять готовые ролики. В&nbsp;следующий раз просто добавляешь новые материалы в&nbsp;ту&nbsp;же папку.</p></li>
+    <li><h3>Задаёшь стиль монтажа</h3><p>Надиктуй задачу или приложи пример. Сохрани удачные настройки в&nbsp;библиотеку, чтобы следующие рилсы выходили в&nbsp;твоём стиле.</p></li>
     <li><h3>Смотришь и надиктовываешь правки</h3><p>«Сделай субтитры поменьше и&nbsp;приглуши музыку». Отправляешь эту фразу в&nbsp;том&nbsp;же чате и&nbsp;получаешь ещё одну версию.</p></li>
   </ol>
   <aside class="usage"><b>На что уходит лимит GPT</b><p>Настройку проходишь один раз. Дальше GPT берёт готовые команды из&nbsp;библиотеки и&nbsp;контролирует монтаж. На&nbsp;запросы, проверку и&nbsp;правки уходит часть лимита. Видео режут, обрабатывают и&nbsp;сохраняют программы на&nbsp;твоём компьютере.</p></aside>
@@ -105,22 +145,23 @@
   <div class="wrap pad feature">
     <div class="copy">
       <h2 id="edit-title">«Хочу так же, <em>только про&nbsp;меня»</em></h2>
-      <p class="standfirst">Вот та же девушка с&nbsp;первого экрана. Она сбилась семь раз и&nbsp;продолжила запись. Посмотри, как меняется крупность и&nbsp;как в&nbsp;такт музыке появляется ответ.</p>
+      <p class="standfirst">Включи звук. Она говорит «крупный план» и&nbsp;тут же оказывается ближе. Потом камера отъезжает, и&nbsp;ты видишь, что смотрел на&nbsp;экран телефона.</p>
+      <p class="credits">Героиню оживили с&nbsp;помощью ИИ. Переход, музыку и&nbsp;субтитры добавили при монтаже.</p>
     </div>
     <figure class="examples">
       <div class="watch">
-        <video playsinline muted loop controls preload="none" poster="media/one-take.webp" src="media/one-take.mp4" aria-label="Рилс из сгенерированных фотографий. Девушка запнулась семь раз и сняла всё одним дублем. Анимированные субтитры и музыка"></video>
+        <video playsinline muted loop controls preload="none" poster="media/studio-motion.webp" src="media/studio-motion.mp4" aria-label="Девушка говорит «Смотри! Крупный план. Теперь переход через телефон. И всё это я попросила сделать голосом». Камера отлетает от экрана 3D-телефона и возвращается. Речь сопровождают субтитры и музыка."></video>
         <div class="tools" hidden>
           <button type="button" id="start-stop" aria-label="Воспроизвести"><svg aria-hidden="true"><use href="#play"/></svg></button>
           <button type="button" id="sound" aria-label="Включить звук"><svg aria-hidden="true"><use href="#mute"/></svg><span>Включить звук</span></button>
         </div>
       </div>
-      <figcaption><span>Один дубль · монтаж из фото</span><span>08 с</span></figcaption>
+      <figcaption><span>Переход через телефон</span><span>08 с</span></figcaption>
     </figure>
     <div class="benefits" id="reference">
-      <p>Хочешь повторить монтаж из&nbsp;понравившегося Reels? Скопируй ссылку на&nbsp;публичный ролик в&nbsp;Instagram. Отправь её в&nbsp;<a href="https://t.me/save_xvideo_bot" target="_blank" rel="noopener noreferrer">Save Bot в&nbsp;Telegram <span aria-hidden="true">↗</span></a>, скачай видео и&nbsp;положи рядом со&nbsp;своими исходниками. Назови файл «Пример».</p>
+      <p>Понравился монтаж в&nbsp;чужом Reels? Скопируй ссылку на&nbsp;публичный ролик в&nbsp;Instagram. Отправь её в&nbsp;<a href="https://t.me/save_xvideo_bot" target="_blank" rel="noopener noreferrer">Save Bot в&nbsp;Telegram <span aria-hidden="true">↗</span></a>, скачай видео и&nbsp;положи рядом со&nbsp;своими исходниками. Назови файл «Пример».</p>
       <p>Дальше скажи своими словами, что именно тебе понравилось.</p>
-      <blockquote>«Собери мой рилс как в&nbsp;файле „Пример“. Когда я&nbsp;задаю вопрос, покажи меня на&nbsp;экране телефона. На&nbsp;слове „один“ дай крупный план. Выдели ответ цветом и&nbsp;попади склейкой в&nbsp;бит».</blockquote>
+      <blockquote>«Возьми из&nbsp;„Примера“ переход через телефон и&nbsp;темп музыки. Оставь мои шрифты. На&nbsp;последнем бите покажи мой продукт крупным планом».</blockquote>
     </div>
   </div>
 </section>
@@ -145,7 +186,7 @@
         <table aria-label="Пять примеров, как усилить начало ролика">
           <thead><tr><th scope="col">Слабый хук</th><th scope="col">Сильный хук</th></tr></thead>
           <tbody>
-            <tr><td>Как быстрее снять рилс.</td><td>Я запнулась <b>7&nbsp;раз</b>. Угадай, сколько было дублей?</td></tr>
+            <tr><td>Как сделать интересный переход.</td><td>Я сменила <b>3&nbsp;локации</b> за&nbsp;<b>5&nbsp;секунд</b>. Увидишь, где склейка?</td></tr>
             <tr><td>Как найти хороший свет.</td><td>Между этими кадрами <b>10&nbsp;секунд</b>. Я&nbsp;просто повернула стул к&nbsp;окну.</td></tr>
             <tr><td>Как перестать бояться камеры.</td><td>Подруге я&nbsp;записала голосовое на&nbsp;<b>7&nbsp;минут</b>. Включила камеру и&nbsp;<b>12&nbsp;раз</b> сказала «Привет».</td></tr>
             <tr><td>Как оформить фон для видео.</td><td>Видишь эти <b>2&nbsp;полки</b> у&nbsp;меня за&nbsp;спиной? Сейчас покажу, как на&nbsp;самом деле выглядит стена.</td></tr>
@@ -198,7 +239,7 @@
 <section id="offer" class="final" aria-labelledby="offer-title">
   <div class="wrap end">
     <h2 id="offer-title">Твой ИИ-монтажёр <em>тебя ждёт</em></h2>
-    <p class="closer">Сколько раз ты начинал ролик заново из-за одной запинки? В&nbsp;следующий раз просто повтори фразу. <strong>Лишнее вырежет ИИ-монтажёр.</strong></p>
+    <p class="closer">Ты снимаешь и&nbsp;задаёшь стиль. <strong>ИИ-монтажёр собирает рилс</strong> с&nbsp;музыкой, переходами, цветокоррекцией и&nbsp;субтитрами.</p>
     <p>Готовые скиллы для Windows и&nbsp;MacBook, облегчённая версия и&nbsp;два PDF в&nbsp;подарок.</p>
     <div class="buy">
       <button type="button" class="cta" disabled>Забрать за 490 ₽</button>

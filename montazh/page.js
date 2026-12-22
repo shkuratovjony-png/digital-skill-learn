@@ -94,3 +94,18 @@ dots.forEach((b,i)=>{
 });
 document.querySelector('#prev').onclick=()=>selectStage(focusedStage-1);
 document.querySelector('#next').onclick=()=>selectStage(focusedStage+1);
+
+// Показываем каждый штрих один раз, когда строка попадает в поле зрения.
+const benefitsList = document.querySelector('.capabilities');
+if (benefitsList && 'IntersectionObserver' in window && !reduced.matches) {
+  const marker = new IntersectionObserver((entries,observer) => {
+    const incoming = entries.filter(entry => entry.isIntersecting);
+    incoming.forEach(({target},index) => {
+      target.style.setProperty('--wait', Math.min(115 * index, 690) + 'ms');
+      target.classList.add('marked');
+      observer.unobserve(target);
+    });
+  }, {threshold:0.14,rootMargin:'0px 0px -6% 0px'});
+  benefitsList.classList.add('drawing');
+  benefitsList.querySelectorAll('li').forEach(item => marker.observe(item));
+}
