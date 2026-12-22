@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Свет в кадре — настройка ChatGPT для видео | Евгений Шкуратов</title>
+  <meta name="description" content="Посмотри один дубль с разным светом и попробуй поставить торшер в свой кадр. Прозрачный PNG и команда для ChatGPT бесплатно. Полный набор за 300 ₽.">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" href="assets/sun.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z" fill="currentColor" stroke-linejoin="round"/></symbol>
+  <symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="cmd" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h8M8 11l4 4L21 5"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+</svg>
+<header id="top"><div class="wrap bar">
+  <a class="brand" href="#top"><img src="assets/sun.svg" alt="">Свет в кадре</a>
+  <nav id="nav" aria-label="Разделы страницы"><a href="#examples">Примеры</a><a href="#trial">Попробовать</a><a href="#kit">Что внутри</a><a href="#faq">Вопросы</a></nav>
+  <a class="outline" href="#kit">Набор за 300 ₽</a>
+  <button class="burger" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span></span><span></span></button>
+</div></header>
+<main>
+<div class="light-field">
+<section class="wrap hero" aria-labelledby="main-title">
+  <div class="pitch">
+    <div class="intro">
+      <p class="kicker">Настройка ChatGPT для видео</p>
+      <h1 id="main-title">Снято дома.<br><em>Как в студии.</em></h1>
+      <p class="lead">За моей спиной была пустая стена. Я добавил свет, полки и лампу уже после съёмки. Сравни один и тот же кадр и попробуй на своём видео.</p>
+    </div>
+    <div class="hero-controls">
+      <div class="actions">
+        <a class="cta" href="#trial">Попробовать бесплатно</a>
+        <button class="watch" data-film="warm" data-title="Комната до и после" aria-label="Смотреть видео"><span class="play-ring"><svg class="ic"><use href="#play"/></svg></span><span class="long-label">Смотреть видео</span><span class="short-label">Видео</span></button>
+      </div>
+    </div>
+  </div>
+  <figure class="reveal" style="--split:48%">
+    <img class="shot" alt="На стене появились полки, книги и тёплая лампа." src="media/warm.webp" width="1080" height="956" fetchpriority="high">
+    <div class="after-label"><span class="tag">После</span></div>
+    <div class="original"><img class="shot" alt="Исходный кадр с пустой стеной за спиной." src="media/before.webp" width="1080" height="956" fetchpriority="high"><span class="tag">До</span></div>
+    <div class="divider" aria-hidden="true"><span><svg class="ic" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
+    <input id="split" type="range" min="0" max="100" value="48" aria-label="Сравнить до и после. Сдвинь влево, чтобы увидеть результат">
+  </figure>
+</section>
+</div>
+<section class="wrap gallery" id="examples" aria-labelledby="effects">
+  <div class="section-head"><h2 id="effects">Один дубль, три варианта</h2><span class="side-note">Снято на iPhone</span></div>
+  <div class="scenes">
+    <button class="scene" data-film="light" data-title="Свет на стене"><img loading="lazy" src="media/light.webp" alt=""><span class="play-ring"><svg class="ic"><use href="#play"/></svg></span><span class="caption"><strong>Свет на стене</strong><span>Из дневного в вечерний</span></span></button>
+    <button class="scene" data-film="decor" data-title="Полки и декор"><img loading="lazy" src="media/decor.webp" alt=""><span class="play-ring"><svg class="ic"><use href="#play"/></svg></span><span class="caption"><strong>Полки и декор</strong><span>Книги, лампа и мягкие тени</span></span></button>
+    <button class="scene" data-film="lamp" data-title="Торшер и дымка"><img loading="lazy" src="media/lamp.webp" alt=""><span class="play-ring"><svg class="ic"><use href="#play"/></svg></span><span class="caption"><strong>Торшер и дымка</strong><span>Лёгкая дымка в луче света</span></span></button>
+  </div>
+</section>
+<section class="wrap trialbox" id="trial" aria-labelledby="trial-name">
+  <div class="trial-visual" aria-hidden="true"></div>
+  <div class="trial-copy">
+    <p class="kicker">Бесплатная проба</p>
+    <h2 id="trial-name">Поставь торшер<br>в свой кадр</h2>
+    <p class="body">Выбери пять секунд видео с неподвижной камерой. Скачай торшер на прозрачном фоне и укажи, где у тебя свободная стена.</p>
+    <a class="cta" href="Svet-Proba.zip" download="Svet-Proba.zip"><svg class="ic"><use href="#dl"/></svg>Скачать бесплатно</a>
+    <span class="file-note">ZIP · 138 КБ · Без регистрации</span>
+  </div>
+</section>
+<section class="wrap lab" aria-labelledby="prompt-heading">
+  <div class="lab-intro">
+    <h2 id="prompt-heading">Команда под твой кадр</h2>
+    <p class="body">Распакуй архив. Считай стороны так, как их видит зритель. Выбери, где будешь работать, и скопируй команду.</p>
+    <fieldset><legend>Где свободная стена в кадре?</legend><div class="choice">
+      <label><input type="radio" name="side" value="left">Слева</label>
+      <label><input type="radio" name="side" value="right" checked>Справа</label>
+    </div></fieldset>
+    <fieldset><legend>Как будешь монтировать?</legend><div class="choice tools">
+      <label><input type="radio" name="tool" value="editor" checked>Сам в редакторе</label>
+      <label><input type="radio" name="tool" value="local">Через Codex</label>
+    </div></fieldset>
+  </div>
+  <div class="prompt-box">
+    <div class="prompt-heading"><svg class="ic"><use href="#cmd"/></svg><strong id="for-tool">Для ChatGPT</strong></div>
+    <p id="prompt" tabindex="0"></p>
+    <div class="copy-line"><button class="outline" id="copy">Скопировать команду</button><span id="copy-status" role="status"></span></div>
+  </div>
+</section>
+<section class="wrap kit" id="kit" aria-labelledby="pack">
+  <div class="kit-intro">
+    <p class="kicker">Полный набор</p>
+    <h2 id="pack">Свет в кадре</h2>
+    <p class="body">Если торшер уже на месте, попробуй изменить всю комнату. Я собрал настройки и файлы, с которыми работал в этих роликах.</p>
+    <button class="cta" id="want" aria-haspopup="dialog">Хочу набор за 300 ₽</button>
+    <span class="file-note">Продажи ещё не открыты</span>
+  </div>
+  <div class="features">
+    <article><svg class="ic"><use href="#cmd"/></svg><div><h3>Настройка GPT и три команды</h3><p>Как подсветить стену, добавить полки и пустить дымку в луче света. Начнёшь со стоп-кадра, затем проверишь эффект в движении.</p></div></article>
+    <article><svg class="ic"><use href="#layers"/></svg><div><h3>Слои для монтажа и сцены Blender</h3><p>Торшер без фона, видео с дымкой и три сцены. Можно сдвинуть лампу, изменить яркость или замедлить движение дыма.</p></div></article>
+    <article><svg class="ic"><use href="#check"/></svg><div><h3>Памятка перед экспортом</h3><p>Как заметить белый контур у волос, спрятать стойку за рукой и проверить, сохранился ли естественный цвет кожи.</p></div></article>
+  </div>
+</section>
+<section class="wrap faq" id="faq" aria-labelledby="qa">
+  <h2 id="qa">Вопросы</h2>
+  <div class="questions">
+    <details><summary>Что нужно установить?<svg class="ic"><use href="#plus"/></svg></summary><p>Для пробы хватит редактора, который умеет накладывать PNG поверх видео. ChatGPT подскажет шаги. Для автоматической сборки нужны Codex с доступом к папке проекта и FFmpeg. Для работы с 3D-сценами полного набора понадобится Blender.</p></details>
+    <details><summary>ChatGPT сам смонтирует ролик?<svg class="ic"><use href="#plus"/></svg></summary><p>В обычном чате ты получишь инструкцию для своего редактора. Чтобы собрать видео на компьютере, открой в Codex отдельную папку с копией ролика и файлом Lamp.png. Для общения с ИИ нужен интернет.</p></details>
+    <details><summary>А если я снимаю с рук?<svg class="ic"><use href="#plus"/></svg></summary><p>Начни с неподвижной камеры. Если она движется, торшер придётся привязать к стене с помощью трекинга. Когда рука проходит перед лампой, для неё потребуется маска.</p></details>
+    <details><summary>У меня получится так же?<svg class="ic"><use href="#plus"/></svg></summary><p>Эффект зависит от исходного света и свободного места в кадре. Проверь один стоп-кадр и короткий фрагмент. Проба поможет понять, подходит ли способ для твоей комнаты.</p></details>
+    <details><summary>Что входит в 300 ₽?<svg class="ic"><use href="#plus"/></svg></summary><p>Настройка для GPT, команды, монтажные слои, сцены Blender и памятка. Подписки и установка программ в цену не входят. Бесплатный архив с торшером можно скачать уже сейчас.</p></details>
+  </div>
+</section>
+</main>
+<footer><div class="wrap bar"><a class="brand" href="#top"><img src="assets/sun.svg" alt="">Свет в кадре</a><span>Евгений Шкуратов</span><a href="https://t.me/online_ekc" rel="noopener" target="_blank">Telegram автора</a></div></footer>
+<dialog id="film" aria-labelledby="film-title">
+  <div class="film-label"><span id="film-title"></span><button class="close" aria-label="Закрыть видео"><svg class="ic"><use href="#cross"/></svg></button></div>
+  <video id="video" playsinline controls muted loop preload="none" aria-label="Сравнение до и после, без звука"></video>
+  <p id="video-error" role="status" hidden>Не удалось загрузить видео. Проверь соединение и открой пример ещё раз.</p>
+</dialog>
+<dialog id="order" aria-labelledby="order-title">
+  <button class="close" aria-label="Закрыть"><svg class="ic"><use href="#cross"/></svg></button>
+  <p class="kicker">Свет в кадре · 300 ₽</p>
+  <h2 id="order-title">Набор готовится к выходу</h2>
+  <p class="body">Следить за стартом продаж можно в моём Telegram-канале. А пока попробуй поставить торшер в свой ролик бесплатно.</p>
+  <a class="cta" href="https://t.me/online_ekc" rel="noopener" target="_blank">Открыть канал автора</a>
+  <a class="outline" href="Svet-Proba.zip" download="Svet-Proba.zip">Скачать бесплатную пробу</a>
+</dialog>
+</body></html>
