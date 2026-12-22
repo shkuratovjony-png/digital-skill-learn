@@ -12,7 +12,7 @@
    }
    refresh();
    try{
-     const r=await fetch('./'+name+'.bin',{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+     const r=await fetch('./'+name+'.bin?v=12',{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
      if (!r.ok) throw Error('network');
      let b;
      if(!r.body?.getReader || name==='studio') b=new Uint8Array(await r.arrayBuffer());
@@ -55,7 +55,7 @@
      const run=(await import(script)).default;
      URL.revokeObjectURL(script);
      history.replaceState(null,'','#'+code);
-     const items={kit:['II-Montazher-Studio.zip','application/zip'],hooks:['300-hooks.pdf','application/pdf'],formula:['Formula-Reels.pdf','application/pdf']};
+     const items={kit:['II-Montazher-1.2.zip','application/zip'],hooks:['300-hooks.pdf','application/pdf'],formula:['Formula-Reels.pdf','application/pdf']};
      const cache={};
      function file(which){
        if(!items[which])throw Error('file');
