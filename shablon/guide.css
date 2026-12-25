@@ -99,10 +99,7 @@ h3 { font-weight:800; letter-spacing:-.03em; margin:0; line-height:1.28; font-si
 .how ol { padding-left:1.6em; margin:14px 0 0; color:var(--body) }
 .how li { padding-left:.28em; margin:8px 0; overflow-wrap:anywhere }
 .how li::marker { color:var(--link); font-weight:800; font-variant-numeric:tabular-nums }
-.how code { padding:1px 4px; background:#e9efdf; color:#183626; font-size:.91em }
 .how .note { font-size:15px; margin-top:18px }
-.jump { display:flex; flex-wrap:wrap; column-gap:18px; row-gap:10px; font-size:16px; font-weight:700; margin-top:18px }
-.jump a { padding-block:2px }
 .finish { background:#eaf1de; border-radius:14px; margin-top:32px; padding:23px }
 @media (max-width:760px) {
   .message ul { grid-template-columns:1fr; gap:9px }
@@ -128,7 +125,6 @@ h3 { font-weight:800; letter-spacing:-.03em; margin:0; line-height:1.28; font-si
   .how { margin-top:20px; padding-top:20px }
   .how p, .how ol, .how q, .finish p { font-size:16px }
   .how ol { padding-left:1.4em }
-  .jump { font-size:15px; gap:7px 14px }
   .finish { padding:17px }
 
   .note { font-size:15px }
@@ -151,4 +147,44 @@ h3 { font-weight:800; letter-spacing:-.03em; margin:0; line-height:1.28; font-si
   .back { font-size:11px }
   .brand { font-size:16px }
   .bar { gap:8px }
+}
+.intro{margin-bottom:22px}
+.lead{margin:0 0 32px;text-wrap:pretty;color:var(--ink)}
+h2{text-wrap:balance}
+.actions{margin:17px 0 13px;padding:0;list-style-type:none;color:var(--body)}
+.actions li{margin-top:13px;padding-left:23px;position:relative}
+.actions li::before{content:"";width:7px;height:7px;background:#508363;position:absolute;left:3px;top:.59em;border-radius:50%}
+.actions a b{color:var(--link)}
+.folder{background:#eaf1de;border-radius:16px;margin:18px 0;padding:16px 23px 10px}
+.folder-name{display:flex;align-items:center;gap:12px;letter-spacing:-.02em;font-weight:800;margin-bottom:9px}
+.folder-name svg{width:24px;fill:var(--link)}
+.folder dl{display:grid;grid-template-columns:30% auto}
+.folder dt,.folder dd{margin:0;border-top:1px solid #cbd9bb;padding:11px 0;font-size:16px}
+.folder dt{display:flex;align-items:baseline;gap:9px;padding-right:10px}
+.folder dt::before{content:"";flex:none;border:5px solid transparent;border-left:8px solid var(--link);margin-left:7px}
+.finish,.intro{scroll-margin-block:22px}
+.how ul{font-size:17px;padding-left:1.35em;margin:12px 0;color:var(--body)}
+.how ul li::marker{font-size:.92em}
+a[target="_blank"]{font-weight:680}
+.compare{margin:18px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compare div{isolation:isolate;text-align:center;position:relative;border-radius:15px;overflow:hidden;background:#dce7dc;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:13px 0 2px}
+.compare img{width:67%;max-width:235px;display:block;height:auto;object-fit:contain}
+.compare span{font-size:14px;color:#294a37;letter-spacing:-.025em;font-weight:750}
+.compare b{position:absolute;bottom:15%;background:black;color:#ffdc24;font:800 clamp(15px,3vw,26px)/1.22 Manrope,Arial,sans-serif;letter-spacing:-.025em;padding:.14em .36em;border-radius:.19em}
+.how .note,.finish .note{font-size:15px}
+@media (max-width:620px){
+  .intro{margin-bottom:16px}
+  .lead{margin-bottom:24px}
+  .actions li{padding-left:17px;margin-top:12px}
+  .actions li::before{left:1px;width:6px;height:6px}
+  .folder{padding:14px 16px 6px}
+  .folder dl{display:block}
+  .folder dt{padding:8px 0 2px;gap:6px}
+  .folder dt::before{margin-left:3px}
+  .folder dd{padding:0 0 10px 22px;font-size:15px;border:none}
+  .compare{gap:7px;margin:14px 0}
+  .compare div{border-radius:11px;padding-top:8px}
+  .compare span{font-size:12px}
+  .compare img{width:84%}
+  .how ul{font-size:16px}
 }
