@@ -4,182 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Свой шаблон монтажа Reels в ChatGPT · Digital Skill</title>
-<meta name="description" content="Как создать личные правила для монтажа Reels, сохранить их в ChatGPT и проверить в новом чате. Шесть сайтов с примерами и конструктор стиля.">
+<meta name="description" content="Один промпт для ChatGPT. Выбери один из трёх стилей в чате и сохрани правила для следующих роликов. Внутри шесть сайтов и навыки для монтажа.">
 <link rel="canonical" href="https://learn.digital-skill.ru/shablon/">
-<meta name="theme-color" content="#f8f9f4">
+<meta name="theme-color" content="#f7f8f2">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Digital Skill">
-<meta property="og:title" content="Как собрать свой шаблон монтажа Reels в ChatGPT">
-<meta property="og:description" content="Собери свои правила монтажа и сохрани их в ChatGPT. Внутри шесть сайтов, готовые команды и пример из моего рилса.">
+<meta property="og:title" content="Свой шаблон монтажа Reels в ChatGPT">
+<meta property="og:description" content="Скопируй промпт, выбери стиль в чате и сохрани правила для следующих роликов. Все шесть сайтов уже в промпте.">
 <meta property="og:url" content="https://learn.digital-skill.ru/shablon/">
-<meta property="og:image" content="https://learn.digital-skill.ru/shablon/hero.webp">
-<meta property="og:image:alt" content="Боря из ролика про монтаж держит телефон и поднимает руку">
+<meta property="og:image" content="https://learn.digital-skill.ru/shablon/stack.webp">
+<meta property="og:image:alt" content="Монтажные слои Reels">
 <link rel="icon" href="../first-reels/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../vzglyad/cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../vzglyad/latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../first-reels/lora.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="guide.css">
-<script src="guide.js" defer></script>
+<link rel="stylesheet" href="guide.css?v=2">
+<script src="guide.js?v=2" defer></script>
 </head>
 <body>
-<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
-<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
-<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
-<symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
-<symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></symbol>
-<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
-<symbol id="reload" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
-</defs></svg>
-<a class="skip" href="#start">Перейти к инструкции</a>
-<header><div class="wrap top">
-<a class="brand" href="../" aria-label="Digital Skill — все инструкции"><img src="../first-reels/mark.svg" alt="" width="34" height="34">digital skill</a>
-<nav aria-label="Содержание"><a href="#sites">6 сайтов</a><a href="#style">Конструктор</a><a href="#steps">Как сохранить</a><a href="#example">Мой пример</a></nav>
-<a class="channel" href="https://t.me/online_ekc" target="_blank" rel="noopener noreferrer">Мой Telegram <svg><use href="#out"/></svg></a>
-</div><div class="progress"></div></header>
-<main>
-<section class="wrap intro">
-<div class="opening">
-<div class="kicker"><i></i> Бесплатная инструкция</div>
-<h1>Как создать<br><em>свой шаблон</em><br>монтажа Reels</h1>
-<p>Я тратил на один рилс по три часа. Писал в GPT «сделай красиво» и потом по кругу менял шрифты, склейки и звук.</p>
-<p>За пять минут ты можешь собрать первые правила и сохранить их в ChatGPT. В следующий раз откроешь новый чат в том же проекте и сразу начнёшь с ролика.</p>
-<div class="actions"><a class="btn lime" href="#start">Создать свой шаблон <svg><use href="#down"/></svg></a><a class="under" href="#example">Мой пример</a></div>
+<header><div class="wrap bar">
+<a class="brand" href="../"><img src="../first-reels/mark.svg" width="31" height="31" alt="">digital skill</a>
+<a class="back" href="../">Все инструкции <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap">
+<article>
+<div class="intro">
+<p class="label">Бесплатное пособие</p>
+<h1>Свой шаблон монтажа<br>Reels <em>в ChatGPT</em></h1>
+<img src="stack.webp" width="320" height="264" alt="">
 </div>
-<div class="stage" aria-label="Анимированный пример монтажа с Борей из рилса">
-<div class="viewfinder" aria-hidden="true"></div>
-<div class="stageTop"><span><i></i> 9:16</span><span id="time">00:00:00</span></div>
-<div class="swoop" aria-hidden="true"><svg viewBox="0 0 520 470"><ellipse cx="261" cy="228" rx="252" ry="113" transform="rotate(-32 261 228)"/><circle cx="453" cy="89" r="6"/></svg></div>
-<img id="mascot" class="actor" src="hero.webp" alt="Боря с телефоном сидит на монтажной дорожке" width="640" height="640" fetchpriority="high">
-<div class="film" aria-hidden="true"><div class="rule"></div><div class="shots">
-<img src="type.webp" alt=""><img src="look.webp" alt=""><img src="knot.webp" alt=""><img src="hero.webp" alt=""><img src="hand.webp" alt=""><img src="stack.webp" alt=""><img src="type.webp" alt="">
-</div><div class="wave"></div><div class="needle"></div></div>
-<div class="transport"><button class="round" id="run" aria-label="Проиграть пример"><svg><use href="#play"/></svg></button><span>Боря из рилса</span><span>00:06</span></div>
+<section id="start" aria-labelledby="first">
+<h2 id="first"><span>1</span>Отправь промпт в ChatGPT</h2>
+<p>Скопируй текст целиком. В <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a> открой «Проекты» → «+», создай проект «Мои Reels» и вставь промпт в чат проекта. Нажми «Отправить».</p>
+<div class="copybar">
+<button id="copy" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span>Скопировать промпт</span></button>
+<span id="status" role="status">Все 6 сайтов уже внутри</span>
+</div>
+<div class="message" id="prompt">
+<p>Помоги выбрать стиль монтажа Reels. Оформи фразу «Вот с чего стоит начать» в трёх вариантах. 1 — спокойный, 2 — динамичный, 3 — журнальный. Покажи три эскиза 9:16 или опиши их словами. Для каждого предложи склейку и звук. Попроси выбрать номер и дождись ответа.</p>
+<p>По моему выбору напиши одним блоком «Мои правила монтажа» для инструкций проекта. Укажи шрифты с кириллицей, цвета, размер и место титров, темп, паузы, переходы и звук. Для каждого ролика придумывай свой заголовок по смыслу. Проверяй, что титры легко прочесть, а речь хорошо слышно.</p>
+<p>Включи в правила все ссылки ниже. Для каждой сложной сцены ищи пример на подходящем сайте. Если доступны HyperFrames или Remotion, используй их для титров и переходов. Если сайт недоступен, скажи об этом. Не загружай туда мои файлы. Чужие ролики используй как ориентир, шаблоны — по лицензии.</p>
+<ul>
+<li><a href="https://24fps.dev/video-editor" target="_blank" rel="noopener noreferrer">24fps</a> — шаблоны и титры</li>
+<li><a href="https://raivcoo.com/" target="_blank" rel="noopener noreferrer">Raivcoo</a> — склейки</li>
+<li><a href="https://www.motionindex.io/" target="_blank" rel="noopener noreferrer">Motion Index</a> — движение камеры</li>
+<li><a href="https://www.cosmos.so/" target="_blank" rel="noopener noreferrer">Cosmos</a> — цвет и композиция</li>
+<li><a href="https://designspells.com/" target="_blank" rel="noopener noreferrer">Design Spells</a> — анимация деталей</li>
+<li><a href="https://ui.aceternity.com/" target="_blank" rel="noopener noreferrer">Aceternity UI</a> — анимация интерфейсов</li>
+</ul>
 </div>
 </section>
-<section id="start" class="story"><div class="wrap split">
-<div><span class="over">Евгений Шкуратов · Digital Skill</span><h2>Одна фраза<br><em>меняет монтаж</em></h2></div>
-<div class="explain"><p>Представь, ты говоришь на камеру «Я убрал лишние паузы». Что значит «сделать красиво» в этот момент?</p><blockquote>«Покажи дорожку под моими руками. На слове “убрал” вырежи из неё пустой кусок. Когда края сомкнутся, добавь тихий щелчок».</blockquote>
-<p>Для следующего ролика оставь общее правило. <strong>Эффект появляется на слове, которое он объясняет.</strong> Остальное время зритель видит тебя. Из таких решений и складывается шаблон.</p>
-<p>Открой <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>. В боковом меню выбери «Проекты» → «+» → «Новый проект». Назови его «Мои рилсы» и начни в нём чат. Все сообщения ниже отправляй туда.</p></div></div></section>
-<noscript><p class="wrap">Для конструктора и кнопок копирования включи JavaScript. Готовые сообщения можно выделить вручную.</p></noscript>
-<section id="sites" class="wrap pad"><div class="kicker step">01 <span></span> Найди ориентиры</div>
-<h2>Выбери два примера <em>под себя</em></h2>
-<p class="lead">Возьми один пример для текста, второй для движения. Можно взять свои любимые рилсы. Если пока идей нет, <a href="#style">переходи к вопросам</a> — GPT поможет с выбором.</p>
-<div class="catalog">
-<a href="https://24fps.dev/video-editor" target="_blank" rel="noopener noreferrer"><span>01</span><strong>24fps</strong><div><b>Готовые переходы и титры</b>Открой Transitions. Найди Punch zoom in, 0.2 s. Для короткого наезда возьми команду из пресета или ссылку.</div><svg><use href="#out"/></svg></a>
-<a href="https://raivcoo.com/" target="_blank" rel="noopener noreferrer"><span>02</span><strong>Raivcoo</strong><div><b>Склейки</b>Посмотри, на каком движении меняется план. Например, рука поднимается в первом кадре, а опускается уже во втором.</div><svg><use href="#out"/></svg></a>
-<a href="https://www.motionindex.io/" target="_blank" rel="noopener noreferrer"><span>03</span><strong>Motion Index</strong><div><b>Движение камеры</b>Выбери рекламу телефона. Проследи, как камера приближается к экрану, и повтори движение на своём ноутбуке.</div><svg><use href="#out"/></svg></a>
-<a href="https://www.cosmos.so/" target="_blank" rel="noopener noreferrer"><span>04</span><strong>Cosmos</strong><div><b>Цвет и композиция</b>Попробуй поиск editorial typography. Заметь, какую часть кадра оставили свободной для заголовка.</div><svg><use href="#out"/></svg></a>
-<a href="https://designspells.com/" target="_blank" rel="noopener noreferrer"><span>05</span><strong>Design Spells</strong><div><b>Мелкие движения</b>Найди кнопку, которая отвечает на клик. Попроси так же коротко выделить одно ключевое слово в титрах.</div><svg><use href="#out"/></svg></a>
-<a href="https://ui.aceternity.com/" target="_blank" rel="noopener noreferrer"><span>06</span><strong>Aceternity UI</strong><div><b>Анимация интерфейсов</b>Найди Macbook Scroll. Посмотри, как разворачивается экран. Для ролика пригодится сама идея движения.</div><svg><use href="#out"/></svg></a>
-</div>
-
-<div class="refbox"><div><h3>Как разобрать пример</h3><p>Запиши, что понравилось и что мешало. «На 00:04 мне нравится, как крупно появляется сумма. А вот вспышку между кадрами я бы убрал».</p>
-<p>В чате нажми «+», выбери «Добавить фото и файлы» и прикрепи скриншоты. Для движения покажи момент до и после склейки и опиши, что между ними. Можно просто вставить ссылки и заметки. Закрытое видео GPT может не увидеть.</p>
-<p>Код с сайтов для этого шага не нужен. Чужие ролики оставь примерами. Если решишь взять готовый эффект, проверь условия автора.</p></div>
-<div class="prompt"><p class="eyebrow">Первое сообщение в GPT</p>
-<pre id="reference">Помоги определить мой стиль монтажа по примерам, которые я приложил. Если не видишь материал, попроси скриншот или описание. Не додумывай.
-
-Для каждого примера разбери размер и положение текста, цвет, смену планов и момент появления эффекта. По статичному кадру не угадывай движение и звук.
-
-Спроси, что мне нравится и что убрать. Преврати мои ответы в три коротких правила по схеме «когда → что сделать → чего избегать». Чужой ролик не копируй.</pre>
-<button class="btn lime" data-copy="reference"><svg><use href="#copy"/></svg>Скопировать для разбора</button></div></div></section>
-<section class="paper pad" id="style"><div class="wrap">
-<div class="kicker step">02 <span></span> Опиши свой стиль</div>
-<h2>Какой монтаж <em>тебе нравится?</em></h2>
-<p class="lead">Выбирай только то, в чём уверен. Если сомневаешься, оставь «Подобрать с GPT». Получишь вопросы с примерами, а после ответов — свой текст для сохранения.</p>
-<div class="workbench"><div class="visual">
-<div id="screen"><img class="poster" src="hero.webp" width="640" height="640" alt=""><video id="video" playsinline muted loop hidden preload="metadata"></video>
-<div class="format">9:16</div><div class="caption"><strong id="headline">Твой заголовок</strong><em id="accent">Пример подписи</em></div><button class="miniPlay round" id="playVideo" hidden aria-label="Воспроизвести без звука"><svg><use href="#play"/></svg></button></div>
-<div class="filebox"><input class="sr" id="clip" type="file" accept="video/*" aria-label="Выбрать видео для примерки"><label for="clip" id="pick">Примерить титры на видео</label><button class="textbtn" id="remove" hidden>Вернуть пример</button><small id="clipStatus" role="status">По желанию. Видео откроется только на устройстве. Страница его никуда не отправляет.</small></div></div>
-<form id="builder" autocomplete="off">
-<div class="formhead"><strong>Твои решения</strong><button class="textbtn" type="reset"><svg><use href="#reload"/></svg>Сбросить</button></div>
-<label>Что ты снимаешь и для кого?<input name="theme" placeholder="Например, обзоры квартир для молодых семей" maxlength="125"></label>
-<div class="cols"><label>Визуальный стиль<select name="font"><option value="">Подобрать с GPT</option><option value="house">Manrope + Lora</option><option value="classic">Arial + Georgia</option><option value="simple">Только Manrope</option><option value="custom">Свои шрифты</option></select></label>
-<label>Где поставить текст?<select name="pos"><option value="">Подобрать с GPT</option><option value="low">Ниже лица</option><option value="mid">По центру</option><option value="top">Над головой</option></select></label></div>
-<div class="cols" id="customBox" hidden><label>Заголовок<input name="fontTitle" maxlength="48" placeholder="Название шрифта"></label><label>Подпись<input name="fontAccent" maxlength="48" placeholder="Название шрифта"></label></div>
-<small class="note" id="fontNote">Так выглядит пробный кадр. Пока ты не сделал выбор, оформление примера не попадёт в твои правила.</small>
-<div class="cols pickers"><label>Цвет заголовка<span class="color"><input type="color" name="mainColor" value="#ebffaf"><output id="mainHex">#EBFFAF</output></span></label>
-<label>Цвет подписи<span class="color"><input type="color" name="subColor" value="#ffffff"><output id="subHex">#FFFFFF</output></span></label></div>
-<label class="check"><input type="checkbox" name="colors"><span>Сохранить эту пару цветов</span></label>
-<small class="warn" id="contrast" hidden>На тёмном фоне один из цветов плохо виден. Попробуй более светлый оттенок.</small>
-<fieldset><legend>Темп речи</legend><div class="choices"><label><input type="radio" name="speed" value="" checked><span>Подобрать</span></label><label><input type="radio" name="speed" value="1.0"><span>1×</span></label><label><input type="radio" name="speed" value="1.1"><span>1,1×</span></label><label><input type="radio" name="speed" value="1.2"><span>1,2×</span></label><label><input type="radio" name="speed" value="1.3"><span>1,3×</span></label></div></fieldset>
-<div class="cols"><label>Склейки<select name="cuts"><option value="">Подобрать с GPT</option><option value="soft">По жесту</option><option value="push">Наезд на акценте</option><option value="plain">Прямые</option></select></label>
-<label>Звук<select name="sound"><option value="">Подобрать с GPT</option><option value="click">Щелчки и райзер</option><option value="voice">Только речь</option><option value="music">Мой трек и голос</option></select></label></div>
-<label>Что взять из примеров, а что убрать?<textarea name="notes" rows="3" maxlength="360" placeholder="Цену показывать крупно, пока называю сумму. Не перекрывать планировку. Без вспышек."></textarea></label>
-<label class="check"><input type="checkbox" name="catalog"><span>Добавить в правила 6 сайтов из статьи, чтобы GPT мог подбирать примеры при монтаже</span></label>
-<details class="inspect"><summary>Заменить слова в пробном кадре</summary><div class="cols"><label>Заголовок<input name="headline" maxlength="37" placeholder="Твой заголовок"></label><label>Подпись<input name="accent" maxlength="36" placeholder="Пример подписи"></label></div><small>Слова нужны только для примерки. В каждом новом видео будет свой текст.</small></details>
-</form></div>
-<div class="refbox result"><div><div class="over" id="decisionCount"></div><h3>Пусть GPT уточнит детали</h3><p>Скопируй сообщение из этого раздела и отправь в чат проекта «Мои рилсы». На телефоне удерживай поле ввода и нажми «Вставить». На компьютере используй ⌘ V или Ctrl V.</p><p>Если тебе покажут два варианта, выбери один и скажи почему. В конце скопируй из ответа только блок с постоянными правилами.</p><a class="under" href="#steps">Куда их вставить ↓</a></div>
-<div class="prompt"><p class="eyebrow">Сообщение с твоими ответами</p><pre id="interview"></pre><button class="btn lime" data-copy="interview"><svg><use href="#copy"/></svg>Скопировать для GPT</button></div></div>
-</div></section>
-<section id="steps" class="wrap pad">
-<div class="kicker step">03 <span></span> Сохрани правила</div>
-<h2>Куда вставить <em>готовый текст</em></h2>
-<p class="lead">Выбери один способ. Я бы начал с проекта. Его инструкции действуют во всех чатах внутри него. Остальные чаты останутся со своими настройками.</p>
-<div class="ways" role="group" aria-label="Где действуют правила"><button aria-pressed="true" aria-controls="project" data-way="project">В проекте</button><button aria-pressed="false" aria-controls="global" data-way="global">В разных чатах</button><button aria-pressed="false" aria-controls="skill" data-way="skill">Как навык</button></div>
-<div class="route" id="project">
-<div><h3>В каждом чате проекта «Мои рилсы»</h3><ol>
-<li>В ответе GPT выдели и скопируй раздел «Мои правила монтажа». Вопросы и объяснения оставь в переписке.</li>
-<li>Открой сам проект «Мои рилсы». Вверху нажми <b>••• → Настройки проекта → Инструкции</b>.</li>
-<li>Вставь правила из ответа GPT и сохрани. Если в этом поле уже есть полезные указания, дополни их и убери противоречия.</li>
-<li>Создай <b>новый чат внутри «Моих рилсов»</b>. Перейди к проверке ниже.</li></ol></div>
-<div class="mock" aria-label="Схема настроек проекта">
-<div class="mocktop"><span>Мои рилсы</span><strong>•••</strong></div><div class="mockinner"><small>Настройки проекта</small><b>Инструкции</b><div class="dashed">Сюда вставь свои правила монтажа из ответа GPT</div><div class="savemock">Сохранить</div></div><small>Схема · Вид меню может отличаться</small></div>
-</div>
-<div class="route" id="global" hidden><div><h3>Если рилсы в разных чатах</h3>
-<p>Применяй стиль только к запросам про монтаж. Иначе GPT может предложить тебе склейки даже при работе над обычным письмом.</p>
-<ol><li>Скопируй команду из этого раздела и отправь в тот чат, где собрал свои правила.</li>
-<li>В браузере открой <b>Настройки → Персонализация → Пользовательские инструкции → ChatGPT</b>. В мобильном приложении ищи «Настроить ChatGPT» в настройках. Включи персонализацию, если она выключена.</li>
-<li>Сохрани короткий ответ рядом с важными для тебя указаниями. Открой обычный новый чат и проверь. В проектах приоритет у собственных инструкций проекта.</li></ol></div>
-<div class="prompt"><p class="eyebrow">Для общих настроек</p><pre id="scope">Сожми утверждённые правила монтажа до 800 знаков. Начни со слов «Только когда я прошу смонтировать видео или составить монтажный план, применяй следующие правила». Сохрани выбранные числа, шрифты, цвета и ограничения. Не добавляй тему конкретного ролика. Верни только текст для пользовательских инструкций.</pre><button data-copy="scope" class="btn lime"><svg><use href="#copy"/></svg>Скопировать команду</button></div></div>
-<div class="route" id="skill" hidden>
-<div><h3>Если доступен раздел Skills</h3><p>Навык нужен, когда ты хочешь повторять целый процесс, от разбора дублей до проверки звука. Для начала достаточно правил в проекте.</p><ol>
-<li>Останься в том чате, где уже утвердил стиль. Отправь GPT сообщение из этого раздела. Если в меню есть <b>Skills → Add → Create with chat</b>, можно начать там и приложить свои правила.</li>
-<li>Прочитай, что получилось. Убедись, что в навык не попали личные данные и лишние действия. Подтверди установку, если приложение предложит.</li>
-<li>Открой новый чат. Набери <b>@</b> и выбери <b>my-reels</b>, если он появился в списке. Дай команду для проверки ниже. Доступность навыков и их перенос между приложениями зависят от аккаунта.</li></ol></div>
-<div class="prompt"><p class="eyebrow">Для личного навыка</p><pre id="buildSkill">Создай со мной навык my-reels для монтажа моих разговорных роликов. Возьми утверждённые правила из этой переписки. Если не видишь их, попроси вставить.
-
-Применяй навык, когда я прошу смонтировать рилс или составить монтажный план. Сначала проверь исходники и доступные инструменты. Затем убери повторы, примени мой стиль, проверь речь, титры и стыки. Не меняй оригинал и не публикуй ролик.
-
-Покажи мне содержание навыка и помоги сохранить его в доступном интерфейсе. Если такой функции здесь нет, скажи об этом и верни текст для инструкций проекта.</pre><button class="btn lime" data-copy="buildSkill"><svg><use href="#copy"/></svg>Скопировать для навыка</button></div></div>
+<section id="style" aria-labelledby="choice">
+<h2 id="choice"><span>2</span>Выбери стиль в чате</h2>
+<p>Сравни три варианта и ответь цифрой. Можно уточнить свой выбор одной фразой, например «Второй, но без музыки». GPT соберёт твой шаблон в блоке <strong>«Мои правила монтажа»</strong>.</p>
 </section>
-<section class="again" id="test"><div class="wrap">
-<div class="kicker step">04 <span></span> Проверь на новом ролике</div>
-<h2>Узнал ли GPT <em>твой стиль?</em></h2>
-<div class="split checkstep"><div><h3>Начни с чистого чата</h3><p>Открой новый чат там, где сохранил правила. Пока ничего не прикрепляй. Отправь короткую проверку. Сверь ответ с тем, что сохранил.</p>
-<div class="checklist"><label class="check"><input type="checkbox"><span>Узнал мои шрифты, цвета и положение текста</span></label><label class="check"><input type="checkbox"><span>Верно назвал темп, склейки и звук</span></label><label class="check"><input type="checkbox"><span>Учёл, чего стоит избегать</span></label></div><p id="verified" aria-live="polite">Если ответ расходится с настройками, проверь, где создан чат и сохранился ли текст в инструкциях.</p></div>
-<div class="prompt"><p class="eyebrow">Проверка без подсказок</p><pre id="verify">Подготовься к монтажу нового рилса. Назови мои сохранённые правила титров, темпа, склеек и звука. Что ты не будешь делать? Каких решений в правилах ещё нет? Если мои настройки тебе недоступны, так и скажи. Пока ничего не монтируй.</pre><button class="btn lime" data-copy="verify"><svg><use href="#copy"/></svg>Скопировать проверку</button></div></div>
-<div class="split checkstep"><div><h3>Теперь добавь исходник</h3><p>На компьютере открой проект с доступом к папке. В ней оставь копию одного короткого дубля. В <a href="https://learn.chatgpt.com/docs/quickstart" target="_blank" rel="noopener noreferrer">приложении ChatGPT</a> для работы с локальными файлами выбери нужную папку. Если для этого пришлось сменить проект, перенеси туда свои правила и проверь их ещё раз.</p>
-<p>В чате без доступа к видео вставь расшифровку или надиктуй реплики. Получишь монтажный план для своего редактора. Для готового MP4 понадобятся доступ к исходнику и инструментам обработки.</p></div>
-<div class="prompt"><p class="eyebrow">Каждый следующий ролик</p><pre id="trial">Собери рилс по моим сохранённым правилам. Сначала проверь, что видишь исходник и можешь его обработать. Заголовок возьми из смысла новой истории. Убери повторы и неудачные дубли, сохрани естественные паузы и финальный призыв.
-
-Сделай первые 10 секунд отдельным MP4 и покажи мне. Оригинал оставь без изменений. Если здесь нельзя создать видео, попроси текст речи и дай монтажный план по фразам, без выдуманных таймкодов.</pre><button data-copy="trial" class="btn lime"><svg><use href="#copy"/></svg>Скопировать для пробы</button></div></div>
-<div class="split checkstep"><div><h3>Сохрани удачную правку</h3><p>Скажи точно, что мешает. Например, «Когда я показываю квартиру, убирай текст с окон. Покажи тот же кусок ещё раз».</p><p>Если правило пригодится в следующих роликах, попроси «Перепиши это одной строкой для моего шаблона». Добавь строку в те же инструкции и сохрани. Разовую правку можно оставить в чате.</p></div>
-<div class="prompt"><p class="eyebrow">Когда проба понравилась</p><pre id="finish">Собери весь ролик с теми же настройками, что в одобренном фрагменте. Проверь начало, склейки, синхронность речи и финал. Сохрани отдельный вертикальный MP4 и покажи, где его открыть. Если мы работаем только с текстом, дополни до конца монтажный план.</pre><button data-copy="finish" class="btn lime"><svg><use href="#copy"/></svg>Скопировать для финала</button></div></div>
-</div></section>
-<section class="wrap pad split" id="example"><div><div class="kicker step">Бонус <span></span> Мой рилс</div><h2>Как выглядит<br><em>мой шаблон</em></h2><p>Это мои правила для спокойной версии ролика. Сравни со своими. Если возьмёшь их за основу, замени то, что тебе не подходит.</p><p>Это текст настроек. Сами шрифты, модель Бори и 3D-сцены хранятся у меня отдельно.</p></div>
-<div class="faqs"><details id="author"><summary>Посмотреть настройки Евгения</summary>
-<pre id="sample">Когда я прошу смонтировать разговорный рилс, оставляй меня главным в кадре. Вертикальный формат 9:16, 30 кадров в секунду. Убирай дубли и затянутые паузы. Ускоряй видео и голос синхронно до 1,2× с сохранением высоты голоса.
-
-Покажи заголовок с первого кадра. Дай около двух секунд на чтение. Возьми тему и финальный призыв из текущей речи. Выделяй только ключевые мысли.
-
-Для заголовков используй DIN Condensed Bold, мятный #62F2B9. Для коротких акцентов — SignPainter, молочный #FCF8F1. Проверь кириллицу. Если шрифта нет, предложи близкую замену. Не перекрывай глаза, рот и важные жесты.
-
-Режь по движению. Когда я говорю о склейках, покажи объёмную дорожку внизу. На словах о сайтах покажи их названия и примеры. Используй моего персонажа только при наличии моей модели. Если материала нет, предложи простой вариант.
-
-Голос на первом плане. На действии тихий щелчок, перед важной сменой плана короткий нарастающий звук. Музыка только из разрешённых для ролика треков. Сохраняй результат отдельно. Проверь первый кадр, звук, склейки и финал.</pre>
-<button class="btn dark" data-copy="sample"><svg><use href="#copy"/></svg>Скопировать пример</button></details>
-<details><summary>Что такое райзер?</summary><p>Короткий нарастающий звук перед сменой кадра. Например, звук усиливается, пока камера приближается к экрану, и обрывается, когда начинается демонстрация.</p></details>
-<details><summary>Как добавить седьмой сайт?</summary><p>Добавь в инструкции проекта одну фразу. «Когда нужна анимация текста, смотри примеры по этой ссылке. Бери только принцип движения и подстраивай его под мои шрифты». Рядом вставь адрес. Если у чата нет доступа к странице, приложи скриншот.</p></details>
-<details><summary>Сколько это занимает?</summary><p>На первые настройки заложи около пяти минут. Подбор примеров, монтаж и просчёт видео займут отдельное время. Статья бесплатная. Возможности ChatGPT и самих каталогов зависят от твоего доступа.</p></details>
-<div class="sources">Справка OpenAI · <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">Проекты</a> · <a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions" target="_blank" rel="noopener noreferrer">Персонализация</a> · <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt" target="_blank" rel="noopener noreferrer">Навыки</a></div>
-</div></section>
+<section id="steps" aria-labelledby="save">
+<h2 id="save"><span>3</span>Сохрани шаблон</h2>
+<p>Скопируй блок из ответа GPT. В проекте «Мои Reels» открой <strong>••• → Настройки проекта → Инструкции</strong>. Вставь правила и сохрани.</p>
+<p>Следующий ролик начинай в новом чате <strong>этого же проекта</strong>. Дай доступ к исходнику и напиши «Смонтируй по моему шаблону». Если в чате нет видеоредактора, GPT сможет составить план монтажа по тексту речи.</p>
+</section>
+<aside id="skills" aria-labelledby="tools">
+<h2 id="tools">Какие навыки установить</h2>
+<p>Для выбора стиля и сохранения шаблона ничего устанавливать не нужно.</p>
+<dl>
+<dt>Для монтажа в ChatGPT</dt>
+<dd>В <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">каталоге плагинов</a> найди <strong>HyperFrames by HeyGen</strong>. Если он доступен, нажми «Установить» и выбери его через <strong>@</strong> в чате. В <a href="https://github.com/heygen-com/hyperframes#readme" target="_blank" rel="noopener noreferrer">наборе</a> уже есть навыки <b>hyperframes</b> для титров и анимации и <b>hyperframes-registry</b> для готовых переходов.</dd>
+<dt>Если монтируешь в Codex с Remotion</dt>
+<dd>Попроси Codex установить из <a href="https://github.com/remotion-dev/skills" target="_blank" rel="noopener noreferrer">remotion-dev/skills</a> два навыка. <b>remotion-best-practices</b> помогает с композицией и анимацией, <b>remotion-captions</b> — с субтитрами. Передай ему свои правила из ChatGPT.</dd>
+<dt>Как сделать личный навык</dt>
+<dd>Если в ChatGPT есть раздел «Навыки», в чате с готовыми правилами напиши «Создай навык my-reels из моих правил и применяй его, когда я прошу смонтировать Reels». Проверь текст и подтверди установку. В других чатах навык можно вызвать через <strong>@my-reels</strong>.</dd>
+</dl>
+</aside>
+</article>
 </main>
-<footer><div class="wrap"><a href="../">← Все инструкции</a><a href="#style">Собрать шаблон ↑</a><a href="https://t.me/online_ekc" target="_blank" rel="noopener noreferrer">Мой Telegram ↗</a></div></footer>
-<div id="toast" role="status" aria-live="polite"></div>
-<dialog id="manual" aria-labelledby="modalHeading"><h3 id="modalHeading">Скопируй текст вручную</h3><p>Выдели текст и выбери «Скопировать» или нажми ⌘ C на Mac, Ctrl C на Windows.</p><textarea id="copyText" aria-label="Готовое сообщение" readonly></textarea><div class="actions"><button id="selectAll" class="btn dark">Выделить всё</button><button class="btn outline" id="close">Закрыть</button></div></dialog>
-</body></html>
+<footer class="wrap"><span>Справка OpenAI</span><a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">Проекты</a><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt" target="_blank" rel="noopener noreferrer">Навыки</a><a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt" target="_blank" rel="noopener noreferrer">Плагины</a></footer>
+</body>
+</html>
