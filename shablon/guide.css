@@ -45,7 +45,7 @@ h1 { font-size:clamp(36px,6.12vw,52px); line-height:1.04; letter-spacing:-.058em
 em { font:italic 400 1.02em/1.08 Lora,Georgia,serif; color:var(--link); letter-spacing:-.055em }
 h2 { display:flex; align-items:baseline; gap:12px; font-size:clamp(23px,3.8vw,30px); line-height:1.22; letter-spacing:-.045em; font-weight:800 }
 h2 span { display:inline-grid; place-items:center; align-self:flex-start; flex:none; margin-top:.09em; width:1.74em; height:1.74em; font-size:.62em; line-height:1; font-weight:800; letter-spacing:0; border-radius:50%; background:var(--lime) }
-section,aside { scroll-margin-block:28px }
+section,aside,.how,.copybar { scroll-margin-block:24px }
 section+section,aside { margin-top:34px; padding-top:34px; border-top:1px solid var(--line) }
 p,dd { color:var(--body); margin-top:12px; overflow-wrap:anywhere }
 strong,b { color:var(--ink); font-weight:800 }
@@ -67,26 +67,43 @@ button svg { width:20px; height:20px }
 .message { background:var(--ink); padding:22px 26px 26px; margin-top:20px;border-radius:20px; font-size:16px; line-height:1.56; letter-spacing:.002em; overflow-wrap:anywhere; color:#e8f0ea }
 .message p { color:inherit; margin:0 0 14px }
 .message ul { list-style:none; margin:19px 0 0; padding:17px 0 0; border-top:1px solid #3b5246; display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; font-size:14px }
-.message a { font-weight:750; color:var(--lime); white-space:nowrap; text-decoration-color:#9bb869 }
+.message a { font-weight:750; color:var(--lime); text-decoration-color:#9bb869 }
 dt { margin-top:22px; font-weight:800; letter-spacing:-.02em }
 dd { margin-top:4px; font-size:17px }
 footer { margin-top:40px; padding:21px 0 40px; border-top:1px solid var(--line); font-size:14px; flex-wrap:wrap; gap:8px 18px }
 footer span { font-weight:750; margin-right:auto }
 .back { font-size:clamp(11px,2.95vw,14px) }
-.copybar a { color:#f1f7e9; font-size:15px; font-weight:650 }
-.copybar p { margin:2px 0 0; width:100%; color:#d5e4d7; font-size:14px }
+
+.copybar > p { margin:2px 0 0; width:100%; color:#d5e4d7; font-size:14px }
 .note { font-size:16px; color:#475e50 }
 .replies { display:grid; grid-template-columns: minmax(0, 0.9fr) minmax(0,1.3fr); margin-top:17px }
 .replies dt,.replies dd { margin:0; border-top:1px solid var(--line); padding:12px 0; font-size:17px }
 .replies dt { padding-right:16px }
-.examples dt { font-size:19px; margin-top:21px; padding-top:21px; border-top:1px solid var(--line) }
-.examples dd { margin-top:7px }
 q { display:block; margin-top:12px; border-left:3px solid #87b64b; padding-left:15px; color:var(--ink); font-weight:650; quotes:"«" "»" }
 .message { scroll-margin-block:20px }
 .message ul { margin:14px 0 18px; padding:14px 0; border-bottom:1px solid #3b5246 }
 .message .packs { grid-template-columns:1fr; font-size:15px }
 .message p:last-child { margin-bottom:0 }
 footer a:first-child { margin-right:auto }
+.copybar { align-items:center; gap:12px 20px; padding:20px 24px 12px }
+.copybar > p { flex:1 1 270px; margin:0; width:auto }
+.copybar details { width:100%; min-width:0; border-top:1px solid #3b5246 }
+.copybar summary { cursor:pointer; padding:11px 1px 5px; font-size:14px; font-weight:700 }
+.copybar summary::marker { color:var(--lime) }
+.copybar summary:focus-visible { outline-color:var(--lime) }
+.copybar .message { margin:0; padding:13px 0; border-radius:0 }
+#manual-notice:not(:empty) { background:var(--lime); color:var(--ink); margin-top:10px; padding:9px; scroll-margin-top:12px }
+.how { margin:24px 0 0; padding-top:24px; border-top:1px solid var(--line) }
+h3 { font-weight:800; letter-spacing:-.03em; margin:0; line-height:1.28; font-size:22px; text-wrap:balance }
+.how p, .how ol, .how q, .finish p { font-size:17px }
+.how ol { padding-left:1.6em; margin:14px 0 0; color:var(--body) }
+.how li { padding-left:.28em; margin:8px 0; overflow-wrap:anywhere }
+.how li::marker { color:var(--link); font-weight:800; font-variant-numeric:tabular-nums }
+.how code { padding:1px 4px; background:#e9efdf; color:#183626; font-size:.91em }
+.how .note { font-size:15px; margin-top:18px }
+.jump { display:flex; flex-wrap:wrap; column-gap:18px; row-gap:10px; font-size:16px; font-weight:700; margin-top:18px }
+.jump a { padding-block:2px }
+.finish { background:#eaf1de; border-radius:14px; margin-top:32px; padding:23px }
 @media (max-width:760px) {
   .message ul { grid-template-columns:1fr; gap:9px }
   .intro img { right:-3%; width:27% }
@@ -104,13 +121,20 @@ footer a:first-child { margin-right:auto }
   .brand { font-size:18px; gap:7px }
   .brand img { width:26px;height:auto }
   .back { gap:3px }
-  .copybar p { font-size:13px; text-align:center }
-  .copybar a { font-size:14px; padding:5px 0 }
+  .copybar > p { flex:auto; font-size:14px; text-align:center; text-wrap:balance }
+  .copybar summary { text-align:center; padding:10px 0 2px }
+  .copybar .message { padding:15px 0 6px; font-size:15px }
+  h3 { font-size:20px }
+  .how { margin-top:20px; padding-top:20px }
+  .how p, .how ol, .how q, .finish p { font-size:16px }
+  .how ol { padding-left:1.4em }
+  .jump { font-size:15px; gap:7px 14px }
+  .finish { padding:17px }
+
   .note { font-size:15px }
   .replies { display:block }
   .replies dt { padding:12px 0 0 }
   .replies dd { border:0; padding:3px 0 12px; font-size:16px }
-  .examples dt { font-size:18px; line-height:1.35 }
   .message .packs { font-size:14px }
   footer a:first-child { margin-right:0 }
   h2 { font-size:clamp(19px,5.4vw,25px); gap:8px }

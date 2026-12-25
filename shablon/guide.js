@@ -1,5 +1,5 @@
 'use strict';
-const promptBox = document.getElementById('prompt');
+const promptBox = document.getElementById('message');
 const copyButton = document.getElementById('copy');
 const statusLine = document.getElementById('status');
 
@@ -13,18 +13,18 @@ const message = Array.from(promptWithLinks.querySelectorAll('p, li'),
 ).join('\n').trim();
 
 function manualCopy() {
+  document.getElementById('preview').open = true;
   const view = promptWithLinks.cloneNode(true);
   view.removeAttribute('id');
   promptBox.replaceChildren(...view.childNodes);
-  promptBox.scrollIntoView({block: 'start'});
   const range = document.createRange();
   range.selectNodeContents(promptBox);
   const selection = window.getSelection();
   selection.removeAllRanges();
   selection.addRange(range);
-  statusLine.textContent = 'Текст выделен. Выбери «Копировать».';
+  statusLine.textContent = 'Текст выделен. Выберите «Копировать».';
   const notice = document.getElementById('manual-notice');
-  notice.textContent = 'Выделен весь промпт со ссылками. Выбери «Копировать» или нажми Ctrl+C (на Mac ⌘C).';
+  notice.textContent = 'Выделен весь промпт со ссылками. Выберите «Копировать» или нажмите Ctrl+C (на Mac ⌘C).';
   notice.scrollIntoView({block: 'start'});
 }
 
@@ -32,7 +32,7 @@ copyButton.hidden = false;
 copyButton.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(message);
-    statusLine.textContent = 'Скопировано. Вставь в чат Codex в папке «Мои Reels».';
+    statusLine.textContent = 'Скопировано. Вставьте в чат Codex в папке «Мои Reels».';
   } catch {
     manualCopy();
   }
