@@ -166,6 +166,8 @@ h2{text-wrap:balance}
 .how ul{font-size:17px;padding-left:1.35em;margin:12px 0;color:var(--body)}
 .how ul li::marker{font-size:.92em}
 a[target="_blank"]{font-weight:680}
+a[href="#parts"]{display:inline-block;padding-block:9px;font-weight:700;line-height:1.45}
+.how a,.actions a{line-height:1.63}
 .compare{margin:18px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .compare div{isolation:isolate;text-align:center;position:relative;border-radius:15px;overflow:hidden;background:#dce7dc;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:13px 0 2px}
 .compare img{width:67%;max-width:235px;display:block;height:auto;object-fit:contain}
