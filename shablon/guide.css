@@ -51,12 +51,12 @@ p,dd { color:var(--body); margin-top:12px; overflow-wrap:anywhere }
 strong,b { color:var(--ink); font-weight:800 }
 .copybar {
   margin-top:22px;
-  padding:18px 26px 0;
+  
   background:var(--ink);
   color:#e4eedf;
   gap:10px 20px;
   flex-wrap:wrap;
-  border-radius:20px 20px 0 0;
+  border-radius:20px; padding:22px 24px;
   font-size:14px;
 }
 button { background:var(--lime); color:#10241a; min-height:50px; border:none; gap:9px; justify-content:center; padding:12px 19px; border-radius:10px; cursor:pointer; font:800 16px/1.24 Manrope,Arial,sans-serif; letter-spacing:-.025em }
@@ -64,7 +64,7 @@ button[hidden] { display:none }
 button:hover { background:#e1ff90 }
 button:focus-visible,.message a:focus-visible { outline-color:var(--lime) }
 button svg { width:20px; height:20px }
-.message { background:var(--ink); padding:22px 26px 26px; border-radius:0 0 20px 20px; font-size:16px; line-height:1.56; letter-spacing:.002em; overflow-wrap:anywhere; color:#e8f0ea }
+.message { background:var(--ink); padding:22px 26px 26px; margin-top:20px;border-radius:20px; font-size:16px; line-height:1.56; letter-spacing:.002em; overflow-wrap:anywhere; color:#e8f0ea }
 .message p { color:inherit; margin:0 0 14px }
 .message ul { list-style:none; margin:19px 0 0; padding:17px 0 0; border-top:1px solid #3b5246; display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; font-size:14px }
 .message a { font-weight:750; color:var(--lime); white-space:nowrap; text-decoration-color:#9bb869 }
@@ -72,6 +72,21 @@ dt { margin-top:22px; font-weight:800; letter-spacing:-.02em }
 dd { margin-top:4px; font-size:17px }
 footer { margin-top:40px; padding:21px 0 40px; border-top:1px solid var(--line); font-size:14px; flex-wrap:wrap; gap:8px 18px }
 footer span { font-weight:750; margin-right:auto }
+.back { font-size:clamp(11px,2.95vw,14px) }
+.copybar a { color:#f1f7e9; font-size:15px; font-weight:650 }
+.copybar p { margin:2px 0 0; width:100%; color:#d5e4d7; font-size:14px }
+.note { font-size:16px; color:#475e50 }
+.replies { display:grid; grid-template-columns: minmax(0, 0.9fr) minmax(0,1.3fr); margin-top:17px }
+.replies dt,.replies dd { margin:0; border-top:1px solid var(--line); padding:12px 0; font-size:17px }
+.replies dt { padding-right:16px }
+.examples dt { font-size:19px; margin-top:21px; padding-top:21px; border-top:1px solid var(--line) }
+.examples dd { margin-top:7px }
+q { display:block; margin-top:12px; border-left:3px solid #87b64b; padding-left:15px; color:var(--ink); font-weight:650; quotes:"«" "»" }
+.message { scroll-margin-block:20px }
+.message ul { margin:14px 0 18px; padding:14px 0; border-bottom:1px solid #3b5246 }
+.message .packs { grid-template-columns:1fr; font-size:15px }
+.message p:last-child { margin-bottom:0 }
+footer a:first-child { margin-right:auto }
 @media (max-width:760px) {
   .message ul { grid-template-columns:1fr; gap:9px }
   .intro img { right:-3%; width:27% }
@@ -88,14 +103,28 @@ footer span { font-weight:750; margin-right:auto }
   h1 { font-size:clamp(27px,7.88vw,43px) }
   .brand { font-size:18px; gap:7px }
   .brand img { width:26px;height:auto }
-  .back { font-size:12px }
+  .back { gap:3px }
+  .copybar p { font-size:13px; text-align:center }
+  .copybar a { font-size:14px; padding:5px 0 }
+  .note { font-size:15px }
+  .replies { display:block }
+  .replies dt { padding:12px 0 0 }
+  .replies dd { border:0; padding:3px 0 12px; font-size:16px }
+  .examples dt { font-size:18px; line-height:1.35 }
+  .message .packs { font-size:14px }
+  footer a:first-child { margin-right:0 }
   h2 { font-size:clamp(19px,5.4vw,25px); gap:8px }
   p { margin-top:10px }
-  .copybar { margin-top:18px; padding:16px 16px 0; flex-direction:column; gap:8px }
+  .copybar { margin-top:18px; padding:16px; flex-direction:column; gap:8px }
   button { width:100% }
   .message { padding:15px 17px 20px; font-size:15px; line-height:1.55 }
   .message ul { font-size:14px; gap:10px }
   section+section,aside { margin-top:26px; padding-top:26px }
   footer { margin-top:28px; font-size:13px; gap:9px 13px }
   footer span { width:100% }
+}
+@media (max-width:365px) {
+  .back { font-size:11px }
+  .brand { font-size:16px }
+  .bar { gap:8px }
 }

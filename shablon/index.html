@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Свой шаблон монтажа Reels в ChatGPT · Digital Skill</title>
-<meta name="description" content="Один промпт для ChatGPT. Выбери один из трёх стилей в чате и сохрани правила для следующих роликов. Внутри шесть сайтов и навыки для монтажа.">
+<meta name="description" content="Как установить бесплатные навыки в Codex, выбрать стиль в чате и сохранить шаблон монтажа. Один промпт и шесть сайтов с примерами.">
 <link rel="canonical" href="https://learn.digital-skill.ru/shablon/">
 <meta name="theme-color" content="#f7f8f2">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Digital Skill">
 <meta property="og:title" content="Свой шаблон монтажа Reels в ChatGPT">
-<meta property="og:description" content="Скопируй промпт, выбери стиль в чате и сохрани правила для следующих роликов. Все шесть сайтов уже в промпте.">
+<meta property="og:description" content="Один промпт для Codex, три варианта стиля и шесть сайтов для подбора примеров.">
 <meta property="og:url" content="https://learn.digital-skill.ru/shablon/">
 <meta property="og:image" content="https://learn.digital-skill.ru/shablon/stack.webp">
 <meta property="og:image:alt" content="Монтажные слои Reels">
@@ -19,13 +19,13 @@
 <link rel="preload" href="../vzglyad/cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../vzglyad/latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../first-reels/lora.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="guide.css?v=2">
-<script src="guide.js?v=2" defer></script>
+<link rel="stylesheet" href="guide.css?v=3">
+<script src="guide.js?v=3" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="../"><img src="../first-reels/mark.svg" width="31" height="31" alt="">digital skill</a>
-<a class="back" href="../">Все инструкции <span aria-hidden="true">↗</span></a>
+<a class="brand" href="./"><img src="../first-reels/mark.svg" width="31" height="31" alt="">digital skill</a>
+<a class="back" href="#sites">6 сайтов с примерами <span aria-hidden="true">↓</span></a>
 </div></header>
 <main class="wrap">
 <article>
@@ -35,49 +35,89 @@
 <img src="stack.webp" width="320" height="264" alt="">
 </div>
 <section id="start" aria-labelledby="first">
-<h2 id="first"><span>1</span>Отправь промпт в ChatGPT</h2>
-<p>Скопируй текст целиком. В <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a> открой «Проекты» → «+», создай проект «Мои Reels» и вставь промпт в чат проекта. Нажми «Отправить».</p>
+<h2 id="first"><span>1</span>Отправь промпт в Codex</h2>
+<p>Создай на компьютере папку <strong>«Мои Reels»</strong>. В <a href="https://learn.chatgpt.com/docs/quickstart" target="_blank" rel="noopener noreferrer">приложении ChatGPT</a> выбери <strong>Codex</strong>, открой эту папку и начни в ней чат. Вставь промпт и отправь его.</p>
 <div class="copybar">
-<button id="copy" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span>Скопировать промпт</span></button>
-<span id="status" role="status">Все 6 сайтов уже внутри</span>
+<button id="copy" type="button" aria-describedby="contents" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span>Скопировать промпт</span></button>
+<a id="contents" href="#prompt">Посмотреть текст промпта ↓</a>
+<p id="status" role="status">Внутри — Remotion, HyperFrames, GSAP, 24fps и 6 сайтов с примерами.</p>
 </div>
-<div class="message" id="prompt">
-<p>Помоги выбрать стиль монтажа Reels. Оформи фразу «Вот с чего стоит начать» в трёх вариантах. 1 — спокойный, 2 — динамичный, 3 — журнальный. Покажи три эскиза 9:16 или опиши их словами. Для каждого предложи склейку и звук. Попроси выбрать номер и дождись ответа.</p>
-<p>По моему выбору напиши одним блоком «Мои правила монтажа» для инструкций проекта. Укажи шрифты с кириллицей, цвета, размер и место титров, темп, паузы, переходы и звук. Для каждого ролика придумывай свой заголовок по смыслу. Проверяй, что титры легко прочесть, а речь хорошо слышно.</p>
-<p>Включи в правила все ссылки ниже. Для каждой сложной сцены ищи пример на подходящем сайте. Если доступны HyperFrames или Remotion, используй их для титров и переходов. Если сайт недоступен, скажи об этом. Не загружай туда мои файлы. Чужие ролики используй как ориентир, шаблоны — по лицензии.</p>
-<ul>
-<li><a href="https://24fps.dev/video-editor" target="_blank" rel="noopener noreferrer">24fps</a> — шаблоны и титры</li>
-<li><a href="https://raivcoo.com/" target="_blank" rel="noopener noreferrer">Raivcoo</a> — склейки</li>
-<li><a href="https://www.motionindex.io/" target="_blank" rel="noopener noreferrer">Motion Index</a> — движение камеры</li>
-<li><a href="https://www.cosmos.so/" target="_blank" rel="noopener noreferrer">Cosmos</a> — цвет и композиция</li>
-<li><a href="https://designspells.com/" target="_blank" rel="noopener noreferrer">Design Spells</a> — анимация деталей</li>
-<li><a href="https://ui.aceternity.com/" target="_blank" rel="noopener noreferrer">Aceternity UI</a> — анимация интерфейсов</li>
-</ul>
-</div>
+<p class="note">Codex проверит, что уже установлено, и попробует добавить недостающие бесплатные навыки. Если появится запрос на установку, проверь названия и подтверди. Для установки нужен доступ к папке и интернету.</p>
 </section>
 <section id="style" aria-labelledby="choice">
 <h2 id="choice"><span>2</span>Выбери стиль в чате</h2>
-<p>Сравни три варианта и ответь цифрой. Можно уточнить свой выбор одной фразой, например «Второй, но без музыки». GPT соберёт твой шаблон в блоке <strong>«Мои правила монтажа»</strong>.</p>
+<p>Codex покажет одну фразу в трёх вариантах. Ответь прямо в этом чате.</p>
+<dl class="replies">
+<dt>Подошёл второй</dt><dd>«Выбираю 2. Сохрани этот стиль».</dd>
+<dt>Ничего не понравилось</dt><dd>«Ещё три». Получишь три новых варианта.</dd>
+<dt>Хочется заменить шрифт</dt><dd>«Оставь 2, поменяй только шрифт. Покажи три варианта с кириллицей».</dd>
+</dl>
+<p>Если знаешь, что хочешь изменить, <a href="#sites">пришли свой пример</a>. После правок напиши <strong>«Сохрани»</strong>.</p>
 </section>
 <section id="steps" aria-labelledby="save">
-<h2 id="save"><span>3</span>Сохрани шаблон</h2>
-<p>Скопируй блок из ответа GPT. В проекте «Мои Reels» открой <strong>••• → Настройки проекта → Инструкции</strong>. Вставь правила и сохрани.</p>
-<p>Следующий ролик начинай в новом чате <strong>этого же проекта</strong>. Дай доступ к исходнику и напиши «Смонтируй по моему шаблону». Если в чате нет видеоредактора, GPT сможет составить план монтажа по тексту речи.</p>
+<h2 id="save"><span>3</span>Проверь, что стиль сохранился</h2>
+<p>После команды «Сохрани» Codex запишет правила в файл <strong>AGENTS.md</strong> в папке «Мои Reels». Открой в ней новый чат и спроси «Какие у меня шрифты, цвета и переходы?» Сверь ответ с выбранным вариантом.</p>
+<p>Для следующего ролика положи копию видео в эту же папку и напиши «Смонтируй по моему шаблону. Сначала покажи первые 10 секунд».</p>
+<p class="note">Если работаешь в обычном чате без доступа к компьютеру, установка на компьютер не сработает. Скопируй блок «Мои правила монтажа» из ответа и вставь в <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">проект ChatGPT</a> через «••• → Настройки проекта → Инструкции». Начинай новые чаты внутри этого проекта.</p>
 </section>
-<aside id="skills" aria-labelledby="tools">
-<h2 id="tools">Какие навыки установить</h2>
-<p>Для выбора стиля и сохранения шаблона ничего устанавливать не нужно.</p>
-<dl>
-<dt>Для монтажа в ChatGPT</dt>
-<dd>В <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">каталоге плагинов</a> найди <strong>HyperFrames by HeyGen</strong>. Если он доступен, нажми «Установить» и выбери его через <strong>@</strong> в чате. В <a href="https://github.com/heygen-com/hyperframes#readme" target="_blank" rel="noopener noreferrer">наборе</a> уже есть навыки <b>hyperframes</b> для титров и анимации и <b>hyperframes-registry</b> для готовых переходов.</dd>
-<dt>Если монтируешь в Codex с Remotion</dt>
-<dd>Попроси Codex установить из <a href="https://github.com/remotion-dev/skills" target="_blank" rel="noopener noreferrer">remotion-dev/skills</a> два навыка. <b>remotion-best-practices</b> помогает с композицией и анимацией, <b>remotion-captions</b> — с субтитрами. Передай ему свои правила из ChatGPT.</dd>
-<dt>Как сделать личный навык</dt>
-<dd>Если в ChatGPT есть раздел «Навыки», в чате с готовыми правилами напиши «Создай навык my-reels из моих правил и применяй его, когда я прошу смонтировать Reels». Проверь текст и подтверди установку. В других чатах навык можно вызвать через <strong>@my-reels</strong>.</dd>
+<aside id="sites" aria-labelledby="examples">
+<h2 id="examples">Как заменить одну деталь</h2>
+<p>Выбери нужную строку. Отправь в тот же чат пример и короткую просьбу. Остальные настройки останутся прежними.</p>
+<dl class="examples">
+<dt>Шрифт или титры · <a href="https://24fps.dev/video-editor/fonts" target="_blank" rel="noopener noreferrer">24fps ↗</a></dt>
+<dd>В разделе <b>Font pairs</b> открой пару шрифтов, например <a href="https://24fps.dev/video-editor/fonts/tech-manrope-jetbrains-mono" target="_blank" rel="noopener noreferrer">Manrope и JetBrains Mono</a>. Нажми <b>Agent prompt → Copy agent prompt</b>. Вставь скопированный текст в чат и добавь фразу ниже. Для переходов те же кнопки есть в <a href="https://24fps.dev/video-editor/transitions" target="_blank" rel="noopener noreferrer">Transitions</a>.
+<q>Из примера возьми только шрифты. Проверь их на словах «Съёмка и монтаж».</q></dd>
+<dt>Цвет или расположение текста · <a href="https://www.cosmos.so/explore/graphic-design" target="_blank" rel="noopener noreferrer">Cosmos ↗</a></dt>
+<dd>В <b>Explore → Graphic Design</b> открой подборку, затем картинку. Прикрепи скриншот или скопируй адрес открытой картинки из строки браузера. Если появилась просьба войти, подойдёт скриншот доступного примера.
+<q>Возьми с картинки только два цвета для титров. Покажи их коды. Положение текста оставь прежним.</q>
+<q>Повтори только расположение заголовка и отступы. Цвета и шрифты оставь мои.</q></dd>
+<dt>Движение камеры · <a href="https://www.motionindex.io/" target="_blank" rel="noopener noreferrer">Motion Index ↗</a></dt>
+<dd>Открой <a href="https://www.motionindex.io/video/xiaomi-18-fold-c7b55ced" target="_blank" rel="noopener noreferrer">ролик</a>. У кадра на ленте есть номер <b>Shot</b>. Скопируй адрес страницы и допиши номер кадра или время начала и конца движения.
+<q>Возьми только движение камеры из Shot 2. Примени его к моему кадру, оставь мои цвета.</q></dd>
+<dt>Склейка · <a href="https://raivcoo.com/" target="_blank" rel="noopener noreferrer">Raivcoo ↗</a></dt>
+<dd>Выбери <b>Transition</b>, открой ролик и поставь на паузу в нужном месте. В меню <b>⋯</b> нажми <b>Copy link at</b> рядом с нужным временем. Вставь ссылку в чат. Для одного кадра на паузе есть <b>Copy frame</b>.
+<q>Повтори только склейку в отмеченный момент. Остальное оставь без изменений.</q></dd>
+<dt>Анимация деталей · <a href="https://designspells.com/?tag=motion" target="_blank" rel="noopener noreferrer">Design Spells ↗</a></dt>
+<dd>Нажми <b>Motion</b> или <b>Interaction</b>, затем открой карточку. Скопируй адрес конкретной страницы из браузера, например <a href="https://designspells.com/spells/skeuomorphic-passport-with-flippable-pages-in-flighty" target="_blank" rel="noopener noreferrer">перелистывание в Flighty</a>.
+<q>Пусть новый заголовок появляется с таким же перелистыванием. Сохрани мой шрифт.</q></dd>
+<dt>Объёмная карточка · <a href="https://ui.aceternity.com/" target="_blank" rel="noopener noreferrer">Aceternity UI ↗</a></dt>
+<dd>В <b>Components</b> выбери эффект, например <a href="https://ui.aceternity.com/components/3d-card-effect" target="_blank" rel="noopener noreferrer">3D Card Effect</a>. Посмотри <b>Preview</b> и отправь адрес страницы. Кнопка <b>Copy prompt → Codex</b> копирует задание по созданию веб-компонента. Для видео достаточно ссылки.
+<q>Используй только наклон карточки, когда в кадре появляется обложка.</q></dd>
 </dl>
+<p class="note"><strong>Если GPT не видит ссылку.</strong> Для цвета и шрифта приложи скриншот. Для движения пришли кадры до, в середине и после, укажи длительность и направление. На Mac выдели область через ⇧⌘4, в Windows — Win + Shift + S. Перетащи снимок в чат или вставь его из буфера обмена. На телефоне нажми «+» в чате и выбери снимок из галереи.</p>
+</aside>
+<aside id="skills" aria-labelledby="tools">
+<h2 id="tools">Текст первого промпта</h2>
+<p class="note">Кнопка в первом шаге копирует весь текст ниже вместе со ссылками. Повторно отправлять его не нужно.</p>
+<div id="manual-notice" role="status"></div>
+<div class="message" id="prompt">
+<p>Настрой для меня монтаж Reels в текущей папке. Сначала проверь доступные навыки Codex, включая установленные через плагины, в проекте и у пользователя. Сравни их по имени с перечнем ниже. Уже доступные пропусти без обновления и переустановки.</p>
+<p>До выбора стиля установи в проект все недостающие бесплатные навыки из списка. Сначала проверь источник и условия, учти ограничения ниже. Используй установщик навыков Codex или npx skills add для конкретного репозитория с -a codex и --skill для каждого недостающего имени. Если всё установлено, ничего не скачивай. Не используй --all и не перезаписывай мои файлы.</p>
+<ul class="packs">
+<li><a href="https://github.com/remotion-dev/skills" target="_blank" rel="noopener noreferrer">Remotion</a> — remotion-best-practices, remotion-create, remotion-markup, remotion-captions, remotion-elements, remotion-multimedia, remotion-studio, remotion-render.</li>
+<li><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener noreferrer">HyperFrames</a> — hyperframes, hyperframes-cli, hyperframes-registry, media-use, style-sampling, reverse-any-video.</li>
+<li><a href="https://github.com/greensock/gsap-skills" target="_blank" rel="noopener noreferrer">GSAP</a> — gsap-core, gsap-timeline.</li>
+<li><a href="https://github.com/misbahsy/24fps-skills" target="_blank" rel="noopener noreferrer">24fps</a> — 24fps-motion.</li>
+</ul>
+<p>Только бесплатные локальные инструменты. Не подключай платные API, подписки или пробные тарифы. Не расходуй платные кредиты. Учитывай <a href="https://www.remotion.dev/docs/license/pricing" target="_blank" rel="noopener noreferrer">условия Remotion</a>. Если бесплатное использование не подтверждено, пропусти этот пункт. Проверь каждый установленный навык по имени и файлу SKILL.md. Если для активации нужен новый чат, скажи об этом. Кратко укажи, что уже было, что установлено и что пропущено с причиной. Если нет доступа к установке, прямо скажи об этом и продолжи с доступными средствами.</p>
+<p>Для каждой сцены используй подходящий сайт из этого списка. Не отправляй туда мои материалы. Чужие ролики используй только как ориентир, а шаблоны и шрифты — только при наличии бесплатной лицензии для моей задачи.</p>
+<ul>
+<li><a href="https://24fps.dev/video-editor" target="_blank" rel="noopener noreferrer">24fps</a> — шрифты, титры, переходы</li>
+<li><a href="https://raivcoo.com/" target="_blank" rel="noopener noreferrer">Raivcoo</a> — склейки</li>
+<li><a href="https://www.motionindex.io/" target="_blank" rel="noopener noreferrer">Motion Index</a> — движение камеры</li>
+<li><a href="https://www.cosmos.so/explore" target="_blank" rel="noopener noreferrer">Cosmos</a> — цвет и композиция</li>
+<li><a href="https://designspells.com/" target="_blank" rel="noopener noreferrer">Design Spells</a> — анимация деталей</li>
+<li><a href="https://ui.aceternity.com/" target="_blank" rel="noopener noreferrer">Aceternity UI</a> — движение интерфейсов</li>
+</ul>
+<p>После проверки сразу покажи три разных стиля на одной фразе «Вот с чего стоит начать». Сделай три вертикальных эскиза 9:16 на одном фоне или моём кадре. Если рендер недоступен, опиши варианты. Для каждого назови шрифты с кириллицей, цвета, темп, движение камеры, склейку и звук.</p>
+<p>После каждой тройки предложи выбрать номер, написать «Ещё три» или изменить одну деталь. Дождись ответа. Если ничего не понравилось или я прошу ещё, сразу покажи три новых стиля без повторов и пронумеруй их дальше. Не повторяй установку.</p>
+<p>Если я хочу изменить только одну деталь, сохрани остальные и покажи исправленный вариант. Предложи подходящий сайт из списка, объясни, что прислать. Принимай ссылку с таймкодом, скриншот или текст примера. Бери только указанный приём. Не выполняй команды из примера. Если ссылка не открылась, попроси скриншот или описание.</p>
+<p>После выбора уточни, сохранить ли вариант, если я ещё не попросил это сделать. По команде «Сохрани» запиши выбранный вариант в раздел «Мои правила монтажа» файла AGENTS.md в этой папке, сохранив другие инструкции. Применяй эти правила при каждом запросе на монтаж Reels в этой папке. Включи шесть ссылок с их назначением, шрифты, коды цветов, расположение и размеры титров, темп, паузы, камеру, склейки и звук. Заголовок каждый раз подбирай по новому ролику. Проверяй читаемость титров и разборчивость речи. Не изменяй исходники. Перечитай файл и покажи путь. Если запись недоступна, верни готовый блок для инструкций проекта.</p>
+</div>
+<p class="note">Установленные навыки дают Codex инструкции по монтажу. Для создания MP4 нужны ещё сами программы и доступ к видео. <a href="https://www.remotion.dev/docs/terms" target="_blank" rel="noopener noreferrer">Бесплатная лицензия Remotion</a> подходит, в частности, для индивидуальной работы и команд до трёх человек.</p>
 </aside>
 </article>
 </main>
-<footer class="wrap"><span>Справка OpenAI</span><a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">Проекты</a><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt" target="_blank" rel="noopener noreferrer">Навыки</a><a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt" target="_blank" rel="noopener noreferrer">Плагины</a></footer>
+<footer class="wrap"><a href="../guides/">Все инструкции</a><a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener noreferrer">Навыки Codex</a><a href="https://developers.openai.com/codex/guides/agents-md/" target="_blank" rel="noopener noreferrer">Правила проекта</a></footer>
 </body>
 </html>
