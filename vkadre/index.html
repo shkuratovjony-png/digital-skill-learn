@@ -68,7 +68,7 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 #feed{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 #prompt{padding:calc(var(--top) + 8px) 15px 26px;background:linear-gradient(#000e 0%,#000b 75%,transparent);width:100%}
 #prompt{text-align:center;--row:calc(var(--size) * 1.26);padding-bottom:12px}
-#window{height:calc(var(--row) * 3.68);overflow:hidden;mask-image:linear-gradient(transparent,#000 8%,#000 64%,#000c 82%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 64%,#000c 82%,transparent)}
+#window{height:min(calc(var(--row) * 4.65),32dvh);overflow:hidden;mask-image:linear-gradient(transparent,#000 5%,#000 70%,#000d 88%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 70%,#000d 88%,transparent)}
 #tape{font:680 var(--size)/var(--row) -apple-system,system-ui,sans-serif;font-variant-ligatures:none;letter-spacing:-.02em;text-shadow:0 1px 7px #000c;white-space:nowrap;will-change:transform}
 #tape>div{height:var(--row)}
 #meter{height:4px;border-radius:9px;background:#ffffff30;overflow:hidden;width:108px;margin:8px auto}
@@ -88,7 +88,7 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 #rec{width:70px;height:70px;border:3px solid white;padding:4px;background:transparent}
 #rec span{background:#ff514d;display:block;width:100%;height:100%;border-radius:50%}#rec.live span{width:48%;height:48%;border-radius:5px}
 #rec.practice span{background:var(--lime);clip-path:polygon(35% 20%,85% 50%,35% 80%);border-radius:0}#rec.practice.live span{clip-path:none;border-radius:5px}
-#speed{font-size:14px}#runtime button{color:#e5ebe8}
+#speed{font-size:14px}#runtime button{color:var(--lime);background:#ffffff12;min-width:76px;font-variant-numeric:tabular-nums}
 #result,#movie{width:100%;margin-top:16px;max-height:54dvh;background:black;border-radius:14px;display:block}
 #saveHelp{color:#e1d7bc}
 @media(max-width:370px){.page{padding-inline:12px}.pair button,#tabs button{font-size:13px}.transport button{width:44px}#rec{width:60px;height:60px}dialog{padding:12px}}
@@ -134,7 +134,7 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <div id="palette"></div>
 </section>
 <div id="tabs" role="group" aria-label="Прокрутка"><button data-mode="voice" aria-pressed="true">По голосу</button><button data-mode="timer" aria-pressed="false">По времени</button><button data-mode="hand" aria-pressed="false">Вручную</button></div>
-<p class="hint" id="how">Silero VAD · В тишине текст ждёт, запись идёт.</p>
+<p class="hint" id="how">Silero VAD · Темп подстраивается под речь.</p>
 <div class="capture" role="group" aria-label="Настройки камеры">
 <label>Разрешение<select id="quality"><option value="4k">4K</option><option value="hd">1080p</option><option value="lite">720p</option></select></label>
 <label>Частота кадров<select id="fps"><option value="24">24 кадра/с</option><option value="25">25 кадров/с</option><option value="30" selected>30 кадров/с</option><option value="60">60 кадров/с</option></select></label>
@@ -143,7 +143,7 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <button class="main" id="camera"><svg><use href="#cam"/></svg>Открыть фронтальную камеру</button>
 <div class="pair"><button id="practice">Репетиция</button><button id="floating"><svg><use href="#fl"/></svg>Плавающее окно</button></div>
 <div class="options">
-<label class="slider">Темп<input type="range" min="65" max="235" step="5" id="wpm" value="150"><output for="wpm" id="wpmOut"></output></label>
+<label class="slider">Темп<input type="range" min="65" max="320" step="5" id="wpm" value="200"><output for="wpm" id="wpmOut"></output></label>
 <label class="slider">Шрифт<input type="range" min="19" max="43" step="1" id="font" value="28"><output for="font" id="fontOut"></output></label>
 </div>
 <details id="more"><summary>Микрофон и отсчёт</summary>
@@ -165,7 +165,7 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <div id="signal"><div id="meter" hidden><div></div></div></div>
 <button id="restartMic" hidden>Восстановить микрофон</button><button id="switchMode" hidden>Продолжить по времени</button>
 <div class="transport"><button id="prev" aria-label="Предыдущая строка">‹</button><button id="scrollOn" aria-label="Пауза текста">Ⅱ</button><button id="rec" aria-label="Начать запись"><span></span></button><button id="again" aria-label="К началу фразы">↶</button><button id="forward" aria-label="Следующая строка">›</button></div>
-<div class="between" id="runtime"><button id="slower">− Темп</button><span id="speed"></span><button id="faster">Темп +</button></div>
+<div class="between" id="runtime"><button id="slower" aria-label="Замедлить прокрутку">−20</button><span id="speed"></span><button id="faster" aria-label="Ускорить прокрутку">+20</button></div>
 </div>
 </section>
 <section class="page" hidden id="review">
@@ -243,7 +243,7 @@ function spokenText(block){
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 function wordWeight(word){
   const syllables=word.match(/[ауоыиэяюёеaeiouy]/giu)?.length||1;
-  return clamp(.4+.29*syllables,.68,2.25);
+  return clamp(.70+.14*syllables,.84,1.30);
 }
 function makeLines(blocks,size=28,width=350,measure=s=>s.length*size*.53){
   const out=[],max=Math.min(width-38,size*13.4);
@@ -264,7 +264,7 @@ function makeLines(blocks,size=28,width=350,measure=s=>s.length*size*.53){
     l.offset=offset;offset+=l.words.length;l.weights=l.words.map(wordWeight);
     l.scale=Math.min(1,max/Math.max(1,measure(l.text)));total+=l.weights.reduce((a,b)=>a+b,0);
   }
-  for(const l of out)l.weights=l.weights.map(x=>x*offset/total);
+  for(const l of out)l.weights=l.weights.map(x=>clamp(x*offset/total,.8,1.22));
   return out;
 }
 
@@ -374,8 +374,15 @@ function registerCapture(){
   registerProcessor('vkadre-mic',Capture);
 }
 function listenBlock(model,block){
-  let sum=0;for(let i=0;i<512;i++)sum+=block[i]*block[i];
-  return {db:10*Math.log10(sum/512+1e-12),prob:model.predict(block)};
+  // Measure four short envelopes inside the same Silero frame. The longer
+  // window alone merges neighbouring syllables when a reader speeds up.
+  const levels=[];let sum=0;
+  for(let start=0;start<512;start+=128){
+    let energy=0;
+    for(let i=start;i<start+128;i++)energy+=block[i]*block[i];
+    levels.push(10*Math.log10(energy/128+1e-12));sum+=energy;
+  }
+  return {db:10*Math.log10(sum/512+1e-12),prob:model.predict(block),levels};
 }
 function startDetector(){
   self.onmessage=e=>{
@@ -389,8 +396,9 @@ class SpeechPulse {
   constructor(){
     this.open=false;this.grace=0;this.hot=0;this.speed=1;this.quiet=0;
     this.valley=-95;this.peak=-95;this.since=1;this.rise=false;this.hz=0;
+    this.envelope=-95;this.beats=[];this.spoken=0;
   }
-  step({prob,db},sensitivity){
+  step({prob,db,levels},sensitivity){
     // Hysteresis bridges consonants and breath gaps. The threshold is a
     // probability of speech, independent of absolute recording loudness.
     const threshold=clamp(.40+(52-sensitivity)*.014,.20,.84);
@@ -399,16 +407,30 @@ class SpeechPulse {
       this.open=true;this.grace=5;
     }else if(this.open&&--this.grace<=0){this.open=false}
     this.quiet=this.open?0:this.quiet+1;
-    this.since+=.032;
-    // Energy peaks only shape pacing. They cannot veto detected speech.
-    this.valley=Math.min(this.valley,db);this.peak=Math.max(this.peak,db);
-    if(this.rise&&db<this.peak-4){this.rise=false;this.valley=db}
-    if(this.open&&!this.rise&&db>this.valley+4&&this.since>.108){
-      if(this.since<.58)this.hz=this.hz ? this.hz*.75+.25/this.since : 1/this.since;
-      this.peak=db;this.since=0;this.rise=true;
+    // Time is measured in speech, excluding deliberate pauses. Hold the
+    // reader's established pace across breaths instead of starting over.
+    for(const level of levels||[db,db,db,db]){
+      if(this.open)this.spoken+=.008;
+      this.since+=.008;
+      this.envelope+=(level-this.envelope)*.35;
+      this.valley=Math.min(this.valley,this.envelope);
+      this.peak=Math.max(this.peak,this.envelope);
+      if(this.rise&&this.envelope<this.peak-4){this.rise=false;this.valley=this.envelope}
+      if(this.open&&!this.rise&&this.envelope>this.valley+4&&this.since>=.095){
+        if(this.since<.52)this.hz=this.hz ? this.hz*.64+.36/this.since : 1/this.since;
+        this.beats.push(this.spoken);
+        this.peak=this.envelope;this.since=0;this.rise=true;
+      }
     }
-    if(this.quiet>=10){this.hz=0;this.since=1;this.rise=false;this.valley=-95}
-    this.speed+=((this.hz?clamp(this.hz/4.5,.89,1.38):1)-this.speed)*.065;
+    if(this.quiet===6){this.rise=false;this.since=1;this.valley=-95}
+    if(this.quiet===125){this.hz=0;this.beats=[];this.spoken=0;this.speed=1}
+    if(this.open){
+      while(this.beats.length&&this.spoken-this.beats[0]>1.65)this.beats.shift();
+      const density=this.spoken>=1.65?this.beats.length/1.65:3.05;
+      const tempo=this.hz&&this.since<.65
+        ? clamp(1+.19*(this.hz-4)+.225*(density-3.05),.78,1.52) : 1;
+      this.speed+=(tempo-this.speed)*(tempo>this.speed ? .16 : .085);
+    }
     return this.open;
   }
 }
@@ -578,8 +600,15 @@ const $=id=>document.getElementById(id);
 const demo="Я снял семнадцать дублей…\nУгадаешь, какой я выложил?\nПервый!\nТам я просто улыбался. А потом пытался вспомнить, как я это сделал.";
 const screenEdit=$('edit'),script=$('script'),studio=$('studio'),feed=$('feed'),alertBox=$('alert');
 const result=$('result'),review=$('review'),rec=$('rec'),movie=$('movie');
-const saveFields=['wpm','font','level','delay','quality','fps'];
-const labels={voice:'Silero VAD · В тишине текст ждёт, запись идёт.',timer:'Текст идёт с заданной скоростью, учитывая паузы.',hand:'Переключай строки стрелками под текстом.'};
+const saveFields=['font','level','delay','quality','fps'];
+const rates={voice:200,timer:150};
+function tempoKey(){return mode==='voice'?'voice':'timer'}
+function selectRate(){
+  $('wpm').max=mode==='voice'?'320':'235';
+  $('wpm').value=rates[tempoKey()];
+}
+function setRate(){rates[tempoKey()]=num('wpm')}
+const labels={voice:'Silero VAD · Темп подстраивается под речь.',timer:'Текст идёт с заданной скоростью, учитывая паузы.',hand:'Переключай строки стрелками под текстом.'};
 let mode='voice',blocks=[],lines=[],tg,releaseLock,reading=false,recording=false,practice=false,facing='user',stream,ctx,recorder;
 let phase='edit',attempt=0,raf=0,beginTime=0,last=0,pos=0,beat=0,wait=0,ended=false,gate,detected=false,format='',countEnd=0;
 let savedClip,clipUrl,clipName,movieUrl,work,wasCut=false,streamNote='',warningTimer,stopTimer,tapeY=0,windowStart=-1,moveNow=false;
@@ -616,6 +645,12 @@ function restore(){
     let data=JSON.parse(localStorage.getItem('vkadre.1'));
     if(!data||typeof data.text!=='string')throw Error();
     script.value=data.text;mode=Object.hasOwn(labels,data.mode)?data.mode:'voice';
+    // One-time upgrade of older slow presets. Keep the timer independent,
+    // honour quicker voice setups and save subsequent manual adjustments.
+    const oldRate=Number(data.wpm)||150;
+    rates.voice=clamp(Number(data.rates?.voice)||Math.max(200,oldRate),65,320);
+    rates.timer=clamp(Number(data.rates?.timer)||oldRate,65,235);
+    selectRate();
     for(let id of saveFields)if(data[id]!=null){
       if(![2,3].includes(data.version)&&(id==='quality'||id==='fps'))continue;
       if(data.version!==3&&id==='level')continue;
@@ -625,7 +660,7 @@ function restore(){
   }catch{script.value=demo;blocks=parseText(demo)}
 }
 function save(){
-  const data={version:3,text:script.value,mode,styles:blocks.map(b=>[b.mood,b.pause,!!b.mark])};
+  const data={version:3,text:script.value,mode,rates,wpm:num('wpm'),styles:blocks.map(b=>[b.mood,b.pause,!!b.mark])};
   for(let id of saveFields)data[id]=$(id).value;
   try{localStorage.setItem('vkadre.1',JSON.stringify(data))}catch{document.querySelector('.fine').textContent='Черновик доступен до закрытия страницы. Видео остаётся на устройстве.'}
 }
@@ -639,6 +674,10 @@ function switches(){
   $('how').textContent=labels[mode];
   $('wpmOut').textContent=num('wpm')+' сл/мин';$('fontOut').textContent=num('font')+' px';$('levelOut').textContent=num('level');
   $('speed').textContent=num('wpm')+' сл/мин';
+  $('slower').textContent=mode==='voice'?'−20':'− Темп';
+  $('faster').textContent=mode==='voice'?'+20':'Темп +';
+  $('faster').disabled=num('wpm')>=Number($('wpm').max);
+  $('slower').disabled=num('wpm')<=Number($('wpm').min);
   document.documentElement.style.setProperty('--size',num('font')+'px');
 }
 function typeset(){
@@ -647,11 +686,15 @@ function typeset(){
   lines=makeLines(blocks,num('font'),Math.min(505,window.innerWidth),s=>measure.measureText(s).width);
 
 }
+function estimate(){
+  const words=lines.reduce((n,l)=>n+l.words.length,0);
+  const dur=60*words/num('wpm')+(mode==='timer'?lines.reduce((n,l)=>n+l.pause,0):0);
+  $('estimate').textContent=words+' сл. · ≈ '+time(Math.round(dur));
+}
 function update(){
   switches();
   if(phase==='edit')typeset();
-  const words=lines.reduce((n,l)=>n+l.words.length,0),dur=60*words/num('wpm')+lines.reduce((n,l)=>n+l.pause,0);
-  $('estimate').textContent=words+' сл. · ≈ '+time(Math.round(dur));
+  estimate();
   let l=lines[0];
   for(const id of ['tones','camera','practice','floating'])$(id).disabled=!l||phase==='loading';
   $('clear').textContent=script.value?'Очистить':'Пример';
@@ -661,12 +704,13 @@ function parseEdit(){
   blocks=parseText(script.value).map(b=>existing.get(b.text)||b);
   report('');save();update();
 }
-restore();update();
+restore();selectRate();update();
 script.addEventListener('input',parseEdit);
 script.addEventListener('focus',()=>{if(script.value===demo)script.select()});
 $('clear').onclick=()=>{script.value=script.value?'':demo;parseEdit();script.focus()};
 for(const id of saveFields)$(id).oninput=()=>{update();save()};
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;update();save()});
+$('wpm').oninput=()=>{setRate();switches();estimate();save()};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;selectRate();update();save()});
 window.addEventListener('resize',()=>{
   if(phase==='edit')update();
   else if(!studio.hidden&&screenWidth!==window.innerWidth){
@@ -845,8 +889,8 @@ function moveTo(to){
 }
 $('prev').onclick=()=>moveTo(pos-1);$('forward').onclick=()=>moveTo(pos+1);$('again').onclick=()=>moveTo(lines[pos].start);
 $('scrollOn').onclick=()=>{if(ended)moveTo(0);else reading=!reading;controls()};
-function stepTempo(n){$('wpm').value=num('wpm')+n;switches();save()}
-$('slower').onclick=()=>stepTempo(-5);$('faster').onclick=()=>stepTempo(5);
+function stepTempo(n){$('wpm').value=num('wpm')+n*(mode==='voice'?20:5);setRate();switches();save()}
+$('slower').onclick=()=>stepTempo(-1);$('faster').onclick=()=>stepTempo(1);
 $('leave').onclick=()=>{if(phase==='ready')toEdit()};
 function resumeAudio(){
   if(ctx&&ctx.state!=='running'&&ctx.state!=='closed')ctx.resume().catch(()=>{});
@@ -927,14 +971,16 @@ function paint(dt){
   // One continuous position across line breaks. Freeze both the target and
   // the interpolation on silence so even the last line stays readable.
   const location=pos+beat/l.words.length;
-  const targetY=Math.min(lines.length-1,location-.48*Math.min(1,location));
+  const voice=sessionMode==='voice';
+  const targetY=Math.min(lines.length-1,location-(voice ? .25 : .48)*Math.min(1,location));
   if(moveNow){tapeY=pos;moveNow=false}
   else if((reading||ended)&&detected&&sessionMode!=='hand'){
     const distance=Math.max(0,targetY-tapeY);
     // Avoid a fixed line-rate limit. One-word lines at high speed would
     // eventually overrun the render window and leave a blank screen.
-    const softLimit=Math.max(2.1,num('wpm')/60*1.15)+Math.max(0,distance-.95)*6;
-    tapeY+=Math.min(distance*(1-Math.exp(-dt/.135)),dt*softLimit);
+    const rate=voice?Math.max(1,gate.speed):1;
+    const softLimit=Math.max(2.1,num('wpm')/60*rate*1.15)+Math.max(0,distance-.85)*6;
+    tapeY+=Math.min(distance*(1-Math.exp(-dt/(voice ? .082 : .135))),dt*softLimit);
   }
   const transform='translate3d(0,'+((windowStart-tapeY+.13)*1.26*num('font')).toFixed(2)+'px,0)';
   if(tape.style.transform!==transform)tape.style.transform=transform;
@@ -966,7 +1012,7 @@ function readFrame(dt){
   let pace=num('wpm')/60;
   if(sessionMode==='voice'){
     const index=Math.min(l.weights.length-1,Math.floor(beat));
-    pace*=gate.speed/l.weights[index];
+    pace=Math.min(pace*gate.speed,5.5)/l.weights[index];
   }
   beat+=pace*dt;
   if(beat<l.words.length)return;
