@@ -32,11 +32,17 @@ h2{font-size:19px;letter-spacing:-.5px}
 textarea{display:block;width:100%;height:clamp(115px,17dvh,200px);padding:10px;border:none;resize:vertical;line-height:1.42;background:transparent;border-radius:12px;font-size:17px}
 .paper .between{border-top:1px solid var(--line);margin-top:5px}
 #tones,.accent{color:var(--lime)}
-.sample,#prompt{text-align:center;overflow-wrap:anywhere;--ink:#ffdb90}
-.sample{padding:10px 6px 12px;background:#070908;border-radius:17px;min-height:103px;display:flex;flex-direction:column;justify-content:center}
-.sample strong,#current{font-size:var(--size,28px);line-height:1.15;letter-spacing:-.025em;font-weight:680;color:var(--ink);text-wrap:balance}
-.cuehead{font-size:13px;color:var(--ink);font-weight:550;letter-spacing:.1px;margin-block:2px 6px}
-#sampleNext,#next{font-size:16px;color:#b1b8b5;margin-top:5px;line-height:1.2}
+ .legend{padding:1px 2px 5px}
+.legend h2{font-size:15px;letter-spacing:-.2px;font-weight:600}
+.legend .between>span{font-size:14px;color:#dee4e0}
+.legend b{letter-spacing:.08em;font-size:20px;line-height:1;color:var(--lime);vertical-align:2px}
+#palette{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-top:9px}
+#palette span{font-size:13px;display:flex;align-items:center;gap:8px;font-weight:510}
+#palette span:before{content:"";height:9px;width:9px;background:currentColor;border-radius:50%}
+.capture{display:flex;gap:10px;margin-bottom:14px}
+.capture label{flex:1;display:grid;gap:5px;color:var(--muted);font-size:13px}
+.capture select{width:100%;min-width:0;color:#fff;font-weight:600;padding-inline:12px;min-height:44px}
+.capture select:focus{outline-color:var(--lime)}
 #tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);padding:4px;border-radius:14px;margin-top:15px;gap:2px}
 #tabs button{padding:0 3px;min-height:39px;font-size:14px;font-weight:500}
 #tabs button[aria-pressed=true]{background:#364231;color:#daffab}
@@ -61,11 +67,17 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 #studio{position:fixed;inset:0;background:#080a09;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:auto;overscroll-behavior:contain}
 #feed{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 #prompt{padding:calc(var(--top) + 8px) 15px 26px;background:linear-gradient(#000e 0%,#000b 75%,transparent);width:100%}
-#current{max-width:16em;margin:auto}#current .read{color:#b4bab6}#current .word{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:2px}
-#next{font-size:clamp(16px,calc(var(--size) * .68),24px);max-width:24em;margin:4px auto;color:#d5d9d7}#cue{margin:7px 0 0;font-size:14px}
-#track,#meter{background:#ffffff33;height:3px;border-radius:9px;overflow:hidden;max-width:420px;margin:12px auto 0;width:80%}
-#progress,#meter div{height:100%;background:var(--ink);width:0}
-#meter{margin:8px auto;width:70px}#meter div{background:var(--lime)}
+#prompt{text-align:center;--row:calc(var(--size) * 1.26);padding-bottom:12px}
+#window{height:calc(var(--row) * 3.12);overflow:hidden;mask-image:linear-gradient(transparent,#000 8%,#000 52%,#000a 80%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 52%,#000a 80%,transparent)}
+#tape{font:680 var(--size)/var(--row) -apple-system,system-ui,sans-serif;font-variant-ligatures:none;letter-spacing:-.02em;text-shadow:0 1px 7px #000c;white-space:nowrap;will-change:transform}
+#tape>div{height:var(--row)}
+#meter{height:4px;border-radius:9px;background:#ffffff30;overflow:hidden;width:108px;margin:8px auto}
+#meter div{height:100%;background:#b1bab6;transform-origin:left;transform:scaleX(0)}
+#meter.heard div{background:var(--lime)}
+#switchMode{margin:auto;display:flex;color:var(--lime)}
+#format.lower{color:#ffd182;font-weight:600}
+#format.lower:before{content:"△ ";font-weight:bold}
+#dock .statusline{line-height:1.35;gap:3px 10px}
 #count{position:absolute;top:45%;font-size:65px;color:white;font-weight:700;text-shadow:0 2px 12px #000b}
 #dock{width:100%;background:linear-gradient(transparent,#000b 22%,#000d);padding:30px 12px calc(4px + var(--bot))}
 #dock>*{max-width:420px;margin-inline:auto}#dock button{min-width:44px}
@@ -80,24 +92,22 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 #result,#movie{width:100%;margin-top:16px;max-height:54dvh;background:black;border-radius:14px;display:block}
 #saveHelp{color:#e1d7bc}
 @media(max-width:370px){.page{padding-inline:12px}.pair button,#tabs button{font-size:13px}.transport button{width:44px}#rec{width:60px;height:60px}dialog{padding:12px}}
-@media(max-height:500px) and (orientation:landscape){#dock{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 15px;align-items:center;padding-top:5px}#prompt{padding-block:5px 10px}#dock>*{margin:0}#meter,#runtime,#track{display:none}.transport{order:3}#rec{width:54px;height:54px}.statusline{max-width:145px!important}}
+@media(max-height:500px) and (orientation:landscape){#dock{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 15px;align-items:center;padding-top:5px}#prompt{padding-block:5px 10px}#dock>*{margin:0}#meter,#runtime{display:none}.transport{order:3}#rec{width:54px;height:54px}.statusline{max-width:145px!important}}
 
 #retryBrowser{margin:-4px 0 12px;color:var(--lime)}
 #camera{min-height:54px;box-shadow:0 3px 15px #0a120d32}
 .options{padding:9px 0 3px}
 #tabs{margin-top:11px}
 #prompt{padding-top:calc(var(--top) + 5px);pointer-events:none}
-#current{font-variant-ligatures:none;text-shadow:0 1px 10px #000b}
-#cue{font-weight:620}
 #status{font-weight:550}
-#studio.pausing #cue{color:#ffd492}
-#studio.pausing #next{color:#fff}
 #feed{pointer-events:none}
 #edit header{margin-bottom:13px}
 #outside{color:var(--lime)}
 #more{margin-bottom:4px}
-@media(max-width:375px){#camera{font-size:15px}#outside{font-size:12px}#edit header{margin-bottom:6px}.page{padding-inline:14px}.sample{min-height:95px}#tabs button{font-size:13px}}
-@media(max-height:720px){.sample{padding-block:6px;min-height:86px}#edit header{margin-bottom:6px}textarea{height:105px}#tabs{margin-top:8px}.paper{margin-block:6px 9px}}
+@media(max-width:375px){#camera{font-size:15px}#outside{font-size:12px}#edit header{margin-bottom:6px}.page{padding-inline:14px}#tabs button{font-size:13px}}
+@media(max-height:720px){#edit header{margin-bottom:6px}textarea{height:105px}#tabs{margin-top:8px}.paper{margin-block:6px 9px}}
+@media(max-width:360px){#palette{gap:5px}#palette span{font-size:12px;gap:6px}.capture select{font-size:15px;padding-inline:6px}}
+@media(orientation:landscape) and (max-height:440px){#window{height:min(calc(var(--row)*3),39dvh)}#prompt{padding-bottom:0}}
 
 </style>
 <script>if(location.hash.includes('tgWebApp') || window.TelegramWebviewProxy){let s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';document.head.append(s)}</script>
@@ -119,9 +129,16 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <textarea id="script" rows="5" maxlength="16000" aria-label="Сценарий" placeholder="Вставь свой текст сюда…" autocapitalize="sentences"></textarea>
 <div class="between"><button id="tones"><svg><use href="#wave"/></svg>Интонации</button><button id="clear" class="muted">Очистить</button></div>
 </div>
-<div class="sample" id="sample"><div class="cuehead" id="sampleHint"></div><strong id="sampleLine"></strong><p id="sampleNext"></p></div>
+<section class="legend" aria-label="Цвета интонаций">
+<div class="between"><h2>Как читать</h2><span><b>…</b> пауза</span></div>
+<div id="palette"></div>
+</section>
 <div id="tabs" role="group" aria-label="Прокрутка"><button data-mode="voice" aria-pressed="true">По голосу</button><button data-mode="timer" aria-pressed="false">По времени</button><button data-mode="hand" aria-pressed="false">Вручную</button></div>
 <p class="hint" id="how">Пока ты молчишь, текст ждёт. Запись продолжается.</p>
+<div class="capture" role="group" aria-label="Настройки камеры">
+<label>Разрешение<select id="quality"><option value="4k">4K</option><option value="hd">1080p</option><option value="lite">720p</option></select></label>
+<label>Частота кадров<select id="fps"><option value="24">24 кадра/с</option><option value="25">25 кадров/с</option><option value="30" selected>30 кадров/с</option><option value="60">60 кадров/с</option></select></label>
+</div>
 <div id="alert" role="alert" hidden></div><button id="retryBrowser" class="wide" hidden>Открыть в браузере ↗</button>
 <button class="main" id="camera"><svg><use href="#cam"/></svg>Открыть фронтальную камеру</button>
 <div class="pair"><button id="practice">Репетиция</button><button id="floating"><svg><use href="#fl"/></svg>Плавающее окно</button></div>
@@ -129,25 +146,24 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <label class="slider">Темп<input type="range" min="65" max="235" step="5" id="wpm" value="135"><output for="wpm" id="wpmOut"></output></label>
 <label class="slider">Шрифт<input type="range" min="19" max="43" step="1" id="font" value="28"><output for="font" id="fontOut"></output></label>
 </div>
-<details id="more"><summary>Камера, микрофон и отсчёт</summary>
-<label class="between">Видео<select id="quality"><option value="hd">1080p · 30</option><option value="high">4K · 60, если доступно</option><option value="lite">720p · 30</option></select></label>
+<details id="more"><summary>Микрофон и отсчёт</summary>
 <label class="between">До записи<select id="delay"><option value="3">3 секунды</option><option value="5">5 секунд</option><option value="0">Сразу</option></select></label>
-<label class="slider">Чувствительность<input type="range" min="20" max="65" id="level" value="44"><output id="levelOut" for="level"></output></label>
-<p class="hint">Если текст движется от шума, сдвинь ползунок влево. Если не слышит тихую речь — вправо. Слова не распознаются.</p>
+<label class="slider">Чувствительность<input type="range" min="20" max="65" id="level" value="52"><output id="levelOut" for="level"></output></label>
+<p class="hint">Если текст движется от шума, сдвинь ползунок влево. Если не слышит тихую речь — вправо. Анализ звука работает на устройстве.</p>
 </details>
-<p class="fine">В записи останутся только видео и звук. Текст и подсказки видишь только ты.</p>
+<p class="fine">В записи останутся только видео и звук. Цветной текст видишь только ты.</p>
 </main>
 <section id="studio" hidden>
 <video id="feed" autoplay playsinline muted disablepictureinpicture></video>
 <div id="prompt">
-<div id="current"></div><div class="cuehead" id="cue" aria-live="off"></div><p id="next"></p>
-<div id="track"><div id="progress"></div></div>
+<div id="window"><div id="tape"></div></div>
 </div>
 <div id="count" hidden></div>
 <div id="dock">
 <div class="between"><button id="leave" aria-label="К сценарию"><svg><use href="#back"/></svg>Текст</button><span id="clock">00:00</span><button id="flip" aria-label="Сменить камеру"><svg><use href="#swap"/></svg></button></div>
 <div class="statusline"><span id="status" role="status"></span> <span id="format"></span></div>
-<div id="meter" hidden><div></div></div>
+<div id="signal"><div id="meter" hidden><div></div></div></div>
+<button id="switchMode" hidden>Продолжить по времени</button>
 <div class="transport"><button id="prev" aria-label="Предыдущая строка">‹</button><button id="scrollOn" aria-label="Пауза текста">Ⅱ</button><button id="rec" aria-label="Начать запись"><span></span></button><button id="again" aria-label="К началу фразы">↶</button><button id="forward" aria-label="Следующая строка">›</button></div>
 <div class="between" id="runtime"><button id="slower">− Темп</button><span id="speed"></span><button id="faster">Темп +</button></div>
 </div>
@@ -161,7 +177,7 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <button id="return" class="wide">К сценарию</button>
 </section>
 <dialog id="intonation"><form method="dialog" class="between"><h2>Интонации</h2><button class="accent">Готово</button></form>
-<p class="hint">Подсказки расставлены по словам и пунктуации. Меняй интонацию и паузу после каждой фразы.</p>
+<p class="hint">Цвет задаёт интонацию. Выбери паузу, чтобы добавить многоточие. Её длительность действует при чтении по времени.</p>
 <div id="rows"></div><button id="restore" class="wide">Вернуть автоматическую разметку</button>
 </dialog>
 <dialog id="pip"><form class="between" method="dialog"><h2>Плавающее окно</h2><button class="accent">Закрыть</button></form>
@@ -169,7 +185,7 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <p class="hint">Включи окно, перейди в «Камеру» и начни запись. Скорость постоянная. Микрофон остаётся у камеры. iOS может прервать показ или переместить окно в угол.</p>
 <video id="movie" controls playsinline hidden></video>
 <p role="status" id="movieNote"></p>
-<button id="make" class="main">Подготовить подсказки</button><button class="main" id="showPip" hidden>Включить окно</button>
+<button id="make" class="main">Подготовить текст</button><button class="main" id="showPip" hidden>Включить окно</button>
 <a class="wide" id="savePip" download="Vkadre-cues.mp4" hidden>Скачать видео с текстом</a><button class="wide" id="goSafari">Открыть в браузере ↗</button>
 </dialog>
 <dialog id="browser"><form method="dialog" class="between"><h2>Съёмка в браузере</h2><button class="accent">Готово</button></form><p>Если камера или сохранение недоступны, скопируй сценарий и открой ссылку в Safari. Данные разных браузеров хранятся отдельно.</p><input id="webUrl" type="text" readonly aria-label="Ссылка на приложение"><button id="copyText" class="wide">Скопировать сценарий</button><button id="copyLink" class="wide">Скопировать ссылку</button><button id="launch" class="main">Открыть ссылку ↗</button></dialog>
@@ -177,9 +193,9 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 (()=>{
 'use strict';
 const tones=[
- ['Спокойно','#a5d6ff'],['С любопытством','#81e9f2'],['С улыбкой','#b9f786'],
- ['Уверенно','#ffcb72'],['Энергичнее','#ff9991'],['Тише','#dfbaff'],['Без подсказки','#f7f8f6'],
- ['С удивлением','#ffa5de'],['Серьёзно','#ffb490'],['С теплом','#ffdc9e']
+ ['Спокойно','#8abaff'],['С любопытством','#53f2ed'],['С улыбкой','#aff67f'],
+ ['Уверенно','#ffda54'],['Энергично','#ff797f'],['Тише','#ca9aff'],['Нейтрально','#f7f8f6'],
+ ['С удивлением','#ff93df'],['Серьёзно','#ff9e54'],['С теплом','#ffcfb7']
 ];
 function annotate(text,index) {
   const part=text.toLowerCase();
@@ -196,37 +212,107 @@ function parseText(s){
   const blocks=s.replace(/([.!?…][»”"]?)[ \t]+/gu,'$1\n').split(/\r?\n+/).map(x=>x.trim()).filter(Boolean);
   return blocks.map(annotate);
 }
+function spokenText(block){
+  let s=block.text.replace(/\.{3,}/gu,'…');
+  if(block.pause&&(block.mark||block.pause>=1)&&!s.includes('…'))s=s.replace(/\.([»”"]?)$/u,'$1')+'…';
+  return s;
+}
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+function wordWeight(word){
+  const syllables=word.match(/[ауоыиэяюёеaeiouy]/giu)?.length||1;
+  return clamp(.4+.29*syllables,.68,2.25);
+}
 function makeLines(blocks,size=28,width=350,measure=s=>s.length*size*.53){
   const out=[],max=Math.min(width-38,size*13.4);
-  blocks.forEach(({text,mood,pause},group)=>{
+  blocks.forEach((block,group)=>{
+    const {mood,pause}=block,text=spokenText(block);
     let row=[],start=out.length;
     const flush=()=>{if(!row.length)return;out.push({text:row.join(' '),words:row,group,start,mood,pause:0});row=[]};
     for (const word of text.split(/\s+/)){
       if(row.length>=5||measure([...row,word].join(' '))>max)flush();
       row.push(word);
-      if(row.length>=2&&/[,;:—]$/.test(word))flush();
+      
     }
     flush();
     out.at(-1).pause=pause;
   });
+  let offset=0,total=0;
+  for(const l of out){
+    l.offset=offset;offset+=l.words.length;l.weights=l.words.map(wordWeight);
+    l.scale=Math.min(1,max/Math.max(1,measure(l.text)));total+=l.weights.reduce((a,b)=>a+b,0);
+  }
+  for(const l of out)l.weights=l.weights.map(x=>x*offset/total);
   return out;
 }
-// Score the microphone signal locally. No transcription, upload or additional stream.
+// Sound is analysed on this device. Silence never advances the voice timeline.
 class VoiceGate {
-  constructor(){this.hold=0;this.attack=0;this.open=false}
-  step(db,ratio,sensitivity,dt){
-    const limit=-sensitivity-(this.open?4:0);
-    const enough=db>limit && ratio>.30;
+  constructor(){
+    this.hold=0;this.attack=0;this.open=false;this.floor=-78;this.envelope=-90;
+    this.valley=-90;this.peak=-90;this.rising=false;this.sincePeak=2;this.hz=0;
+    this.speed=1;this.frames=0;this.gap=0;this.flux=0;this.prevDb=-90;this.flat=0;
+  }
+  step(db,ratio,sensitivity,dt,contrast=1){
+    dt=clamp(dt,0,.1);
+    this.sincePeak+=dt;
+    // Estimate the floor quickly on falling edges, very slowly during speech.
+    const snr=this.open?4:8;
+    const threshold=Math.max(-sensitivity-(this.open?5:0),this.floor+snr);
+    this.flux+=(Math.min(12,Math.abs(db-this.prevDb))-this.flux)*(1-Math.exp(-dt/.12));
+    this.prevDb=db;
+    const activeBand=ratio>(this.open ? .29 : .38)&&contrast>.055;
+    this.flat=activeBand&&this.flux<.32&&db< -39?this.flat+dt:0;
+    const enough=db>threshold&&activeBand&&this.flat<1.35;
+    const tau=db<this.floor ? .1 : enough ? 40 : !activeBand ? .55 : 2;
+    this.floor=clamp(this.floor+(db-this.floor)*(1-Math.exp(-dt/tau)),-85,-33);
+    this.frames=enough?this.frames+1:0;
     this.attack=enough?this.attack+dt:0;
-    if(this.attack>=.045){this.open=true;this.hold=.19}
-    if(!enough){this.hold=Math.max(0,this.hold-dt);if(!this.hold)this.open=false}
+    if(enough&&(this.open||(this.frames>=2&&this.attack>=.043))){
+      this.open=true;this.hold=.16;this.gap=0;
+    }else if(!enough){
+      this.hold=Math.max(0,this.hold-dt);this.gap+=dt;
+      if(!this.hold)this.open=false;
+    }
+    // Count rises following a distinct energy dip. Use the cadence as a bounded
+    // correction, not as a command to skip a word on every peak.
+    this.envelope+=(db-this.envelope)*(1-Math.exp(-dt/.032));
+    this.peak=Math.max(this.peak,this.envelope);
+    this.valley=Math.min(this.valley,this.envelope);
+    if(this.rising&&this.peak-this.envelope>=4){
+      this.rising=false;this.valley=this.envelope;
+    }
+    if(!this.rising&&enough&&this.envelope-this.valley>=4&&this.sincePeak>.105){
+      if(this.sincePeak<.62){
+        const rate=1/this.sincePeak;this.hz=this.hz ? .73*this.hz+.27*rate : rate;
+      }
+      this.sincePeak=0;this.rising=true;this.peak=this.envelope;
+    }
+    if(this.gap>.5){this.hz=0;this.sincePeak=2;this.rising=false}
     return this.open;
   }
+  cadence(dt){
+    const target=this.hz?clamp(this.hz/4.65,.63,1.5):this.sincePeak>.48 ? .78 : 1;
+    this.speed+=(target-this.speed)*(1-Math.exp(-dt/.58));
+    return this.speed*(this.gap>.045?clamp(this.hold/.115,0,1):1);
+  }
 }
-function hintFor(line){
-  return [line.mood===6?'':tones[line.mood][0],line.pause?'Пауза '+String(line.pause).replace('.',',')+' с':''].filter(Boolean).join('  ·  ');
+function tokens(text){
+  return text.toLowerCase().replace(/ё/g,'е').match(/[а-яa-z0-9]+/g)||[];
 }
-if(typeof module!=='undefined')module.exports={makeLines,parseText,VoiceGate,hintFor};
+// Local recognition is optional. Require a sequence of matching words in a
+// bounded neighbourhood and ignore unrelated speech and ambiguous repeats.
+function anchorFor(words,transcript,at){
+  const heard=tokens(transcript).slice(-6);
+  if(heard.length<2)return null;
+  let best=1,anchor=null;
+  for(let end=Math.max(2,Math.floor(at)-4);end<=Math.min(words.length,Math.ceil(at)+7);end++){
+    let n=0;
+    while(n<heard.length&&n<end&&words[end-1-n]===heard[heard.length-1-n])n++;
+    if(n<2||heard.slice(-n).join('').length<5)continue;
+    if(n>best){best=n;anchor=end}else if(n===best)anchor=null;
+  }
+  return anchor;
+}
+if(typeof module!=='undefined')module.exports={makeLines,parseText,VoiceGate,spokenText,anchorFor};
 
 'use strict';
 // One silent AVC track. Every cue is a keyframe with its own MP4 sample duration.
@@ -274,23 +360,22 @@ async function produceCues(lines,wpm,notice,signal){
     g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';
     g.font='650 '+size+'px -apple-system, system-ui, sans-serif';g.fillText(str,w/2,y,w-52);
   }
-  function frame(line,hint,second,color,ms){
+  function frame(line,second,color,nextColor,ms){
     g.fillStyle='#0c100e';g.fillRect(0,0,w,h);
-    draw(hint,77,45,color);draw(line,202,85,'#ffffff');draw(second,335,54,'#bcc6c2');
+    draw(line,151,85,color);draw(second,294,65,nextColor);
     const f=new VideoFrame(canvas,{timestamp:ts,duration:ms*1000});
     timing.set(ts,ms);try{enc.encode(f,{keyFrame:true})}finally{f.close()}ts+=ms*1000;
   }
   try{
     enc.configure(settings);
-    for(let i=8;i>0;i--) frame(String(i),'Открой камеру',lines[0].text,'#cbfa87',1000);
+    for(let i=8;i>0;i--) frame(String(i),lines[0].text,'#cbfa87',tones[lines[0].mood][1],1000);
     for(let i=0;i<lines.length;i++){
       if(signal.aborted)throw Error('Подготовка отменена.');
       let l=lines[i],next=lines[i+1]?.text||'';
-      frame(l.text,hintFor(l),next,tones[l.mood][1],Math.max(350,Math.round(60000*l.words.length/wpm)));
-      if(l.pause>0)frame('Пауза',String(l.pause).replace('.',',')+' с',next,'#e1c4ff',Math.round(l.pause*1000));
+      frame(l.text,next,tones[l.mood][1],tones[lines[i+1]?.mood??6][1],Math.round(60000*l.words.length/wpm+l.pause*1000));
       if(i%20===0){await enc.flush();notice(i,lines.length)}
     }
-    frame('Готово','В кадре','Заверши запись','#cbfa87',2200);
+    frame('','','#ffffff','#ffffff',1200);
     await enc.flush();
     if(broken||!config||samples.length!==timing.size||samples.some(s=>!s.ms))throw Error('Не удалось собрать видео. Попробуй Safari или встроенную съёмку.');
     return muxAvc(samples.sort((a,b)=>a.ts-b.ts),config,w,h);
@@ -300,14 +385,20 @@ if(typeof module!=='undefined')module.exports={muxAvc};
 
 'use strict';
 const $=id=>document.getElementById(id);
-const demo="Я снял семнадцать дублей.\nУгадаешь, какой я выложил?\nПервый!\nТам я просто улыбался. А потом пытался вспомнить, как я это сделал.";
+const demo="Я снял семнадцать дублей…\nУгадаешь, какой я выложил?\nПервый!\nТам я просто улыбался. А потом пытался вспомнить, как я это сделал.";
 const screenEdit=$('edit'),script=$('script'),studio=$('studio'),feed=$('feed'),alertBox=$('alert');
 const result=$('result'),review=$('review'),rec=$('rec'),movie=$('movie');
-const saveFields=['wpm','font','level','delay','quality'];
-const labels={voice:'Пока ты молчишь, текст ждёт. Запись продолжается.',timer:'Текст идёт с заданной скоростью, учитывая паузы.',hand:'Переключай строки стрелками под текстом.'};
+const saveFields=['wpm','font','level','delay','quality','fps'];
+const labels={voice:'Текст идёт за голосом. В тишине останавливается.',timer:'Текст идёт с заданной скоростью, учитывая паузы.',hand:'Переключай строки стрелками под текстом.'};
 let mode='voice',blocks=[],lines=[],tg,releaseLock,reading=false,recording=false,practice=false,facing='user',stream,analyser,ctx,source,recorder;
 let phase='edit',attempt=0,raf=0,beginTime=0,last=0,pos=0,beat=0,wait=0,ended=false,gate,detected=false,format='',countEnd=0;
-let savedClip,clipUrl,clipName,movieUrl,work,wasCut=false,streamNote='',warningTimer,display='',previousWord=-1;
+let savedClip,clipUrl,clipName,movieUrl,work,wasCut=false,streamNote='',warningTimer,sink,stopTimer,tapeY=0,windowStart=-1,moveNow=false;
+let speech=null,anchors=[],drift=0,wordEngine=false,staleAudio=0,resumeIn=0,meterLast=-1,cameraInfo='',clockSecond=-1;
+let sessionMode='voice',voiceProblem=false,screenWidth=0;
+const put=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text};
+for(const [name,color] of tones){
+  const tile=document.createElement('span');tile.textContent=name;tile.style.color=color;$('palette').append(tile);
+}
 const watch=new Float32Array(1024),bands=new Float32Array(512);
 const measure=document.createElement('canvas').getContext('2d');
 const num=id=>Number($(id).value);
@@ -335,13 +426,15 @@ function restore(){
     let data=JSON.parse(localStorage.getItem('vkadre.1'));
     if(!data||typeof data.text!=='string')throw Error();
     script.value=data.text;mode=Object.hasOwn(labels,data.mode)?data.mode:'voice';
-    for(let id of saveFields)if(data[id]!=null){let value=$(id).value;$(id).value=data[id];if(!$(id).value)$(id).value=value}
+    for(let id of saveFields)if(data[id]!=null){
+      if(data.version!==2&&(id==='quality'||id==='fps'||(id==='level'&&String(data.level)==='44')))continue;
+      let value=$(id).value;$(id).value=data[id];if(!$(id).value)$(id).value=value}
     blocks=parseText(script.value);
-    blocks.forEach((b,i)=>{const a=data.styles?.[i];if(a&&Number.isInteger(a[0])&&tones[a[0]]&&[0,.4,.7,1,1.5,2].includes(a[1])){b.mood=a[0];b.pause=a[1]}});
+    blocks.forEach((b,i)=>{const a=data.styles?.[i];if(a&&Number.isInteger(a[0])&&tones[a[0]]&&[0,.4,.7,1,1.5,2].includes(a[1])){b.mood=a[0];b.pause=a[1];b.mark=!!a[2]}});
   }catch{script.value=demo;blocks=parseText(demo)}
 }
 function save(){
-  const data={text:script.value,mode,styles:blocks.map(b=>[b.mood,b.pause])};
+  const data={version:2,text:script.value,mode,styles:blocks.map(b=>[b.mood,b.pause,!!b.mark])};
   for(let id of saveFields)data[id]=$(id).value;
   try{localStorage.setItem('vkadre.1',JSON.stringify(data))}catch{document.querySelector('.fine').textContent='Черновик доступен до закрытия страницы. Видео остаётся на устройстве.'}
 }
@@ -357,18 +450,18 @@ function switches(){
   $('speed').textContent=num('wpm')+' сл/мин';
   document.documentElement.style.setProperty('--size',num('font')+'px');
 }
-function update(){
-  switches();
+function typeset(){
+  screenWidth=window.innerWidth;
   measure.font='680 '+num('font')+'px -apple-system,system-ui,sans-serif';
   lines=makeLines(blocks,num('font'),Math.min(505,window.innerWidth),s=>measure.measureText(s).width);
+  anchors=lines.flatMap(l=>l.words.map(word=>tokens(word).join('')));
+}
+function update(){
+  switches();
+  if(phase==='edit')typeset();
   const words=lines.reduce((n,l)=>n+l.words.length,0),dur=60*words/num('wpm')+lines.reduce((n,l)=>n+l.pause,0);
   $('estimate').textContent=words+' сл. · ≈ '+time(Math.round(dur));
   let l=lines[0];
-  $('sample').hidden=!l;
-  if(l){
-    $('sample').style.setProperty('--ink',tones[l.mood][1]);
-    $('sampleHint').textContent=hintFor(l);$('sampleLine').textContent=l.text;$('sampleNext').textContent=lines[1]?.text||'';
-  }
   for(const id of ['tones','camera','practice','floating'])$(id).disabled=!l||phase==='loading';
   $('clear').textContent=script.value?'Очистить':'Пример';
 }
@@ -383,16 +476,23 @@ script.addEventListener('focus',()=>{if(script.value===demo)script.select()});
 $('clear').onclick=()=>{script.value=script.value?'':demo;parseEdit();script.focus()};
 for(const id of saveFields)$(id).oninput=()=>{update();save()};
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;update();save()});
-window.addEventListener('resize',()=>{if(phase==='edit')update()});
+window.addEventListener('resize',()=>{
+  if(phase==='edit')update();
+  else if(!studio.hidden&&screenWidth!==window.innerWidth){
+    const at=(lines[pos]?.offset||0)+beat;
+    typeset();pos=Math.max(0,lines.findLastIndex(l=>l.offset<=at));beat=at-lines[pos].offset;
+    windowStart=-1;moveNow=true;paint(0);
+  }
+});
 function showStyles(){
   $('rows').replaceChildren();
   blocks.forEach((b,i)=>{
     const row=document.createElement('article'),p=document.createElement('p'),wrap=document.createElement('div');
-    wrap.className='between';p.textContent=b.text;p.style.color=tones[b.mood][1];
+    wrap.className='between';p.textContent=spokenText(b);p.style.color=tones[b.mood][1];
     const select=(key,values,name)=>{
       const el=document.createElement('select');el.setAttribute('aria-label',name+' · фраза '+(i+1));
       for(const [v,s] of values)el.add(new Option(s,v));el.value=String(b[key]);
-      el.onchange=()=>{b[key]=Number(el.value);p.style.color=tones[b.mood][1];save();update()};wrap.append(el);
+      el.onchange=()=>{b[key]=Number(el.value);if(key==="pause")b.mark=!!b.pause;p.textContent=spokenText(b);p.style.color=tones[b.mood][1];save();update()};wrap.append(el);
     };
     select('mood',tones.map(([s],i)=>[i,s]),'Интонация');select('pause',[0,.4,.7,1,1.5,2].map(x=>[x,x?'Пауза '+String(x).replace('.',',')+' с':'Без паузы']),'Пауза');
     row.append(p,wrap);$('rows').append(row);
@@ -414,24 +514,83 @@ function copyOn(id,val){
 copyOn('copyText',()=>script.value);copyOn('copyLink',()=>webUrl);
 function page(el){for(let x of [screenEdit,studio,review])x.hidden=el!==x;window.scrollTo(0,0)}
 function releaseMedia(){
-  clearTimeout(warningTimer);cancelAnimationFrame(raf);raf=0;releaseLock?.release().catch(()=>{});releaseLock=null;
-  source?.disconnect();source=null;analyser=null;
+  stopWords();clearTimeout(stopTimer);clearTimeout(warningTimer);cancelAnimationFrame(raf);raf=0;releaseLock?.release().catch(()=>{});releaseLock=null;
+  source?.disconnect();sink?.disconnect();sink=null;source=null;analyser=null;
   if(ctx){ctx.close().catch(()=>{});ctx=null}
   if(stream)stream.getTracks().forEach(t=>{t.onended=t.onmute=t.onunmute=null;t.stop()});
   stream=null;feed.srcObject=null;feed.hidden=true;
 }
-function toEdit(){try{if(tg?.isOrientationLocked)tg.unlockOrientation()}catch{}attempt++;releaseMedia();phase='edit';reading=recording=false;protect(false);page(screenEdit);update()}
+function toEdit(){script.readOnly=false;$('camera').innerHTML='<svg><use href="#cam"/></svg>Открыть фронтальную камеру';try{if(tg?.isOrientationLocked)tg.unlockOrientation()}catch{}attempt++;releaseMedia();phase='edit';reading=recording=false;protect(false);page(screenEdit);update()}
 function endStream(){
   if(!['ready','running','countdown'].includes(phase))return;
   if(recording){wasCut=true;finish()}else{toEdit();report('Камера или микрофон отключены. Открой съёмку ещё раз.')}
 }
-function getSettings(){
-  const q=$('quality').value;const max=q==='high'?3840:q==='lite'?1280:1920;
-  return {audio:{noiseSuppression:{ideal:true},echoCancellation:{ideal:false},autoGainControl:{ideal:false}},video:practice?false:{facingMode:{ideal:facing},width:{ideal:max},height:{ideal:max*9/16},aspectRatio:{ideal:16/9},frameRate:{ideal:q==='high'?60:30}}};
+function target(){
+  const w=({'4k':3840,hd:1920,lite:1280})[$('quality').value];
+  return {w,h:w*9/16,fps:num('fps'),title:(w===3840?'4K':w*9/16+'p')+' · '+num('fps')+' к/с'};
+}
+function constraints(strict=false,rotate=false){
+  let {w,h,fps}=target();if(rotate)[w,h]=[h,w];
+  const choice=value=>strict?{exact:value}:{ideal:value};
+  return {width:choice(w),height:choice(h),frameRate:strict?{min:fps-.6,ideal:fps,max:fps+.6}:{ideal:fps,max:fps+.6}};
+}
+function videoDetails(track){
+  const settings=track.getSettings?.()||{};
+  const attached=stream&&feed.srcObject===stream&&stream.getVideoTracks()[0]===track;
+  const width=(attached&&feed.videoWidth)||settings.width||0,height=(attached&&feed.videoHeight)||settings.height||0;
+  const fps=settings.frameRate||0,desired=target(),size=Math.max(width,height);
+  const lower=size<desired.w||Math.min(width,height)<desired.h||Math.abs(fps-desired.fps)>.65;
+  let label=width&&height?width+'×'+height:'Размер неизвестен';
+  if(size>=3840&&Math.min(width,height)>=2160)label='4K · '+label;
+  return {width,height,fps,lower,label:label+' · '+(fps?Math.round(fps)+' к/с':'частота неизвестна')};
+}
+function reportVideo(){
+  if(!stream||practice)return;
+  const details=videoDetails(stream.getVideoTracks()[0]);
+  format=details.label;cameraInfo=details.lower?'Выбрано '+target().title+'. Камера даёт '+format:format;
+  $('format').classList.toggle('lower',details.lower);
+  put('format',phase==='ready'?cameraInfo:format);
+}
+function deadline(promise,ms,message,onLate){
+  let timer,expired=false;
+  const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(Error(message))},ms)});
+  return Promise.race([Promise.resolve(promise).then(value=>{if(expired)onLate?.(value);return value}),timeout]).finally(()=>clearTimeout(timer));
+}
+async function accessMedia(my){
+  const audio={noiseSuppression:{ideal:true},echoCancellation:{ideal:false},autoGainControl:{ideal:false}};
+  const mobile=/iPhone|iPad|Android/i.test(navigator.userAgent)||navigator.maxTouchPoints>1;
+  const side=mobile?{exact:facing}:{ideal:facing};
+  const options=practice?[false]:[{...constraints(true),facingMode:side},{...constraints(),facingMode:side},
+    {...constraints(),frameRate:{ideal:num('fps')},facingMode:{ideal:facing}},{facingMode:{ideal:facing}}];
+  let error;
+  for(const video of options){
+    if(my!==attempt)throw Error('Отменено');
+    try{
+      const media=await deadline(navigator.mediaDevices.getUserMedia({audio,video}),30000,
+        'Камера не ответила. Проверь разрешения и открой ещё раз.',m=>m.getTracks().forEach(t=>t.stop()));
+      if(video){
+        const track=media.getVideoTracks()[0],s=track?.getSettings?.()||{};
+        if(!track||s.facingMode&&s.facingMode!==facing){
+          media.getTracks().forEach(t=>t.stop());throw Error('Нужная камера недоступна. Открой суфлёр в браузере.');
+        }
+        // Some portrait WebViews apply width and height in display coordinates.
+        if(track.applyConstraints&&s.width&&s.height&&videoDetails(track).lower){
+          try{await deadline(track.applyConstraints(constraints(true,s.height>s.width)),2300,'Нет ответа')}catch{}
+        }
+      }
+      return media;
+    }catch(e){
+      error=e;if(!['OverconstrainedError','ConstraintNotSatisfiedError','TypeError','NotFoundError'].includes(e.name))throw e;
+    }
+  }
+  throw error;
 }
 async function startStudio(isPractice){
   if(!lines.length||!['edit','ready'].includes(phase))return;
-  report('');releaseMedia();phase='loading';practice=isPractice;streamNote='';format='';pos=0;beat=wait=0;reading=false;ended=false;wasCut=false;display='';gate=new VoiceGate();detected=false;
+  report('');releaseMedia();phase='loading';practice=isPractice;streamNote='';format='';pos=0;beat=wait=0;reading=false;ended=false;wasCut=false;gate=new VoiceGate();detected=false;
+  sessionMode=mode;windowStart=-1;tapeY=0;moveNow=true;meterLast=-1;cameraInfo='';clockSecond=-1;voiceProblem=false;staleAudio=0;resumeIn=0;
+  script.readOnly=true;rec.disabled=true;$('flip').disabled=true;
+  $('switchMode').hidden=true;$('format').classList.remove('lower');
   const my=++attempt;update();$('camera').textContent='Подключение…';
   let needMic=mode==='voice'||!practice;
   try{
@@ -443,50 +602,48 @@ async function startStudio(isPractice){
       ctx.resume().catch(()=>{});
     }
     if(needMic){
-      let media;
-      try{media=await navigator.mediaDevices.getUserMedia(getSettings())}
-      catch(e){
-        if(!['OverconstrainedError','TypeError'].includes(e.name))throw e;
-        media=await navigator.mediaDevices.getUserMedia({video:practice?false:{facingMode:facing},audio:true});
-      }
+      const media=await accessMedia(my);
       if(my!==attempt){media.getTracks().forEach(t=>t.stop());return}
       stream=media;
-      if(mode==='voice' && stream.getAudioTracks && !stream.getAudioTracks().length)throw Error('Нет сигнала с микрофона. Проверь доступ Telegram к микрофону или открой ссылку в Safari.');
+      if(stream.getAudioTracks && !stream.getAudioTracks().length)throw Error('Нет сигнала с микрофона. Проверь доступ Telegram к микрофону или открой ссылку в Safari.');
       if(!practice&&!window.MediaRecorder)throw Error('Здесь нельзя записывать видео. Открой суфлёр в Safari.');
       stream.getTracks().forEach(t=>{
         t.onended=endStream;
-        t.onmute=()=>{clearTimeout(warningTimer);warningTimer=setTimeout(()=>{if(stream?.getTracks().some(tr=>tr.muted))endStream()},1700)};
+        t.onmute=()=>{clearTimeout(warningTimer);warningTimer=setTimeout(()=>{if(stream?.getTracks().some(tr=>tr.muted))endStream()},5000)};
         t.onunmute=()=>{if(ctx?.state!=='running')ctx?.resume().catch(()=>{})};
       });
       if(!practice){
         const s=stream.getVideoTracks()[0].getSettings?.()||{};
-        format=[s.width&&s.height?s.width+'×'+s.height:'',s.frameRate?Math.round(s.frameRate)+' к/с':''].filter(Boolean).join(' · ');
         feed.hidden=false;feed.style.transform=(s.facingMode||facing)==='user'?'scaleX(-1)':'none';feed.srcObject=stream;feed.muted=true;
       }
       if(mode==='voice'){
         source=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();
-        analyser.fftSize=1024;analyser.smoothingTimeConstant=.24;source.connect(analyser);
+        analyser.fftSize=1024;analyser.smoothingTimeConstant=.14;source.connect(analyser);
+        if(ctx.createGain){
+          sink=ctx.createGain();sink.gain.value=0;analyser.connect(sink);sink.connect(ctx.destination);
+        }
         if(ctx.state!=='running')ctx.resume().catch(()=>{});
       }
     }
     if(my!==attempt)return;
-    $('format').textContent=format;phase='ready';page(studio);
+    $('format').textContent='';page(studio);
     if(!practice){
-      try{await feed.play()}catch(e){
+      try{await deadline(feed.play(),8500,'Нет изображения. Закрой другие приложения с камерой и повтори.')}catch(e){
         if(e.name!=='NotAllowedError')throw e;
         throw Error('Камера подключена, но предпросмотр не запустился. Открой суфлёр в Safari.')
       }
     }
     if(my!==attempt)return;
-    keepAwake();$('meter').hidden=mode!=='voice';$('runtime').hidden=mode==='hand';$('clock').textContent='00:00';$('count').hidden=true;
+    phase='ready';typeset();reportVideo();$('flip').disabled=false;keepAwake();$('meter').classList.remove('heard');$('meter').hidden=mode!=='voice';$('runtime').hidden=mode==='hand';$('clock').textContent='00:00';$('count').hidden=true;
     $('clock').classList.remove('on');rec.className=practice?'practice':'';rec.disabled=false;
-    controls();last=performance.now();raf=requestAnimationFrame(loop);
+    controls();paint(0);last=performance.now();raf=requestAnimationFrame(loop);
   }catch(e){
     if(my!==attempt)return;
     toEdit();
     report(({NotAllowedError:'Доступ не выдан. Разреши микрофон и камеру в настройках Telegram или открой ссылку в Safari.',NotFoundError:'Не нашёл камеру или микрофон. Попробуй репетицию по времени.',NotReadableError:'Камера занята. Закрой другие приложения с камерой и попробуй снова.'})[e.name]||e.message||'Не удалось открыть камеру. Попробуй Safari.');
   }finally{if(my===attempt||phase==='edit'){$('camera').innerHTML='<svg><use href="#cam"/></svg>Открыть фронтальную камеру';update()}}
 }
+feed.addEventListener('resize',()=>{if(['ready','countdown','running'].includes(phase))reportVideo()});
 $('camera').onclick=()=>{facing='user';return startStudio(false)};
 $('practice').onclick=()=>startStudio(true);
 $('flip').onclick=()=>{if(phase==='ready'){facing=facing==='user'?'environment':'user';startStudio(false)}};
@@ -494,96 +651,186 @@ function controls(){
   let run=phase==='running',timer=phase==='countdown';
   rec.classList.toggle('live',run||timer);rec.setAttribute('aria-label',timer?'Отменить отсчёт':practice?(run?'Остановить репетицию':'Начать репетицию'):(run?'Остановить запись':'Начать запись'));
   $('flip').hidden=practice||phase!=='ready';$('leave').disabled=phase!=='ready';
-  $('scrollOn').disabled=!run;$('scrollOn').hidden=mode==='hand';
+  $('scrollOn').disabled=!run;$('scrollOn').hidden=sessionMode==='hand';
+  put('format',phase==='ready'?cameraInfo:format);
   $('scrollOn').textContent=ended?'↺':reading?'Ⅱ':'▶';$('scrollOn').setAttribute('aria-label',ended?'Текст сначала':reading?'Пауза текста':'Продолжить текст');
   $('clock').classList.toggle('on',recording);
 }
 function moveTo(to){
-  pos=Math.max(0,Math.min(lines.length-1,to));beat=wait=0;ended=false;display='';if(phase==='running')reading=true;controls();
+  pos=Math.max(0,Math.min(lines.length-1,to));beat=wait=0;ended=false;drift=0;moveNow=true;if(phase==='running')reading=true;controls();paint(0);
 }
 $('prev').onclick=()=>moveTo(pos-1);$('forward').onclick=()=>moveTo(pos+1);$('again').onclick=()=>moveTo(lines[pos].start);
 $('scrollOn').onclick=()=>{if(ended)moveTo(0);else reading=!reading;controls()};
 function stepTempo(n){$('wpm').value=num('wpm')+n;switches();save()}
 $('slower').onclick=()=>stepTempo(-5);$('faster').onclick=()=>stepTempo(5);
 $('leave').onclick=()=>{if(phase==='ready')toEdit()};
+function stopWords(){
+  const reader=speech;speech=null;drift=0;wordEngine=false;
+  if(reader){reader.onend=reader.onresult=reader.onerror=null;try{reader.abort()}catch{}}
+}
+async function startWords(){
+  stopWords();
+  const Engine=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const audio=stream?.getAudioTracks?.()[0];
+  if(sessionMode!=='voice'||!audio||!Engine?.available||!('processLocally' in Engine.prototype))return;
+  // No cloud fallback, language download, or separate microphone request.
+  const my=attempt;
+  try{
+    const available=await Engine.available({langs:['ru-RU'],processLocally:true});
+    if(available!=='available'||phase!=='running'||my!==attempt||sessionMode!=='voice'||speech)return;
+    const reader=new Engine();reader.lang='ru-RU';reader.continuous=true;reader.interimResults=true;
+    reader.processLocally=true;if(reader.processLocally!==true)return;
+    reader.onresult=e=>{
+      if(!reading||!lines[pos]||speech!==reader)return;
+      let txt='';
+      for(let i=Math.max(0,e.results.length-3);i<e.results.length;i++)txt+=' '+e.results[i][0].transcript;
+      const at=lines[pos].offset+beat,match=anchorFor(anchors,txt,at);
+      if(match!==null){drift=clamp(match-at,-2,4);wordEngine=true}
+    };
+    reader.onend=reader.onerror=()=>{if(speech===reader)stopWords()};
+    speech=reader;reader.start(audio);
+  }catch{if(my===attempt)stopWords()}
+}
+function resumeAudio(){
+  if(ctx&&ctx.state!=='running'&&ctx.state!=='closed')ctx.resume().catch(()=>{});
+}
 function listen(dt){
-  if(!analyser)return true;
-  if(ctx.state!=='running')return false;
-  analyser.getFloatTimeDomainData(watch);analyser.getFloatFrequencyData(bands);
-  let p=0,all=0,vocal=0;for(let v of watch)p+=v*v;
-  for(let j=1;j<bands.length;j++){let hz=j*ctx.sampleRate/1024,power=10**(bands[j]/10);all+=power;if(hz>=80&&hz<=4100)vocal+=power}
+  if(sessionMode!=='voice')return true;
+  resumeIn-=dt;
+  if(!analyser||ctx?.state!=='running'){
+    if(resumeIn<=0){resumeAudio();resumeIn=1}
+    staleAudio+=dt;voiceProblem=staleAudio>1.5;return false;
+  }
+  try{
+    analyser.getFloatTimeDomainData(watch);analyser.getFloatFrequencyData(bands);
+  }catch{voiceProblem=true;return false}
+  let p=0,all=0,vocal=0,peak=0;
+  for(let i=0;i<watch.length;i++)p+=watch[i]*watch[i];
   const db=10*Math.log10(p/watch.length+1e-12);
-  $('meter').firstElementChild.style.width=Math.max(0,Math.min(100,(db+70)*1.6))+'%';
-  return gate.step(db,vocal/(all+1e-15),num('level'),dt);
-}
-function paint(){
-  const l=lines[pos];if(!l)return;
-  if(display!==String(pos)){
-    $('current').replaceChildren();
-    l.words.forEach((w,i)=>{const x=document.createElement('span');x.textContent=w+(i===l.words.length-1?'':' ');$('current').append(x)});
-    $('prompt').style.setProperty('--ink',tones[l.mood][1]);$('next').textContent=lines[pos+1]?.text||'';
-    display=String(pos);previousWord=-1;
-  }
-  const i=Math.min(Math.floor(beat),l.words.length-1);
-  if(i!==previousWord){
-    [...$('current').children].forEach((el,j)=>el.className=j<i?'read':j===i&&mode!=='hand'&&phase==='running'?'word':'');previousWord=i;
-  }
-  studio.classList.toggle('pausing',wait>0);
-  const hint=wait>0?'Ⅱ  Пауза '+wait.toFixed(1).replace('.',',')+' с':hintFor(l);
-  if($('cue').textContent!==hint)$('cue').textContent=hint;
-  $('progress').style.width=(ended?100:100*(pos+beat/l.words.length)/lines.length)+'%';
-  let s=streamNote||(phase==='countdown'?'Приготовься':phase==='ready'?(practice?'Начать репетицию':mode==='voice'?(detected?'Слышу голос':'Проверь голос'):'Готово к записи'):ended?(practice?'Текст закончился':'Конец текста · запись идёт'):!reading?'Текст на паузе':mode==='hand'?'Листай стрелками':mode==='voice'&&!detected?'Жду голос':practice?'Репетиция':'Идёт запись');
-  if(ctx&&ctx.state!=='running')s='Коснись экрана для микрофона';
-  if($('status').textContent!==s)$('status').textContent=s;
-}
-studio.addEventListener('pointerdown',()=>{if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})});
-function advance(){
-  if(pos===lines.length-1){ended=true;reading=false;controls()}else{pos++;beat=0}
-}
-function loop(t){
-  const dt=Math.max(0,Math.min(.10,(t-last)/1000));last=t;detected=listen(dt);
-  if(phase==='countdown'){
-    $('count').textContent=String(Math.ceil((countEnd-t)/1000));
-    if(t>=countEnd)begin();
-  }
-  if(phase==='running'){
-    $('clock').textContent=time((t-beginTime)/1000);
-    if(reading&&mode!=='hand'){
-      const l=lines[pos];
-      if(wait>0){wait=Math.max(0,wait-dt);if(wait===0&&(detected||pos===lines.length-1))advance()}
-      else if(beat>=l.words.length){if(detected)advance()}
-      else if(detected){
-        beat=Math.min(l.words.length,beat+dt*num('wpm')/60);
-        if(beat>=l.words.length){if(l.pause)wait=l.pause;else advance()}
-      }
+  staleAudio=db< -105?staleAudio+dt:0;voiceProblem=staleAudio>3;
+  if(db> -85){
+    const bin=ctx.sampleRate/analyser.fftSize;
+    for(let j=1;j<bands.length;j++){
+      if(bands[j]< -105)continue;
+      const power=10**(bands[j]/10);all+=power;
+      if(j*bin>=80&&j*bin<=4100){vocal+=power;peak=Math.max(peak,power)}
     }
   }
-  if(['ready','countdown','running'].includes(phase)){paint();raf=requestAnimationFrame(loop)}
+  const heard=gate.step(db,vocal/(all+1e-15),num('level'),dt,peak/(vocal+1e-15));
+  const strength=Math.round(clamp((db+78)*1.65,0,100));
+  if(strength!==meterLast){
+    $('meter').firstElementChild.style.transform='scaleX('+strength/100+')';meterLast=strength;
+  }
+  if(heard!==detected)$('meter').classList.toggle('heard',heard);
+  return heard;
+}
+// Keep only a small window of lines in the compositor even for long scripts.
+function paint(dt){
+  const l=lines[pos];if(!l)return;
+  const tape=$('tape');
+  if(windowStart<0||pos<windowStart+1&&windowStart>0||pos>=windowStart+9){
+    windowStart=Math.max(0,pos-3);
+    const rows=document.createDocumentFragment();
+    for(const line of lines.slice(windowStart,windowStart+15)){
+      const row=document.createElement('div');
+      row.style.color=tones[line.mood][1];row.textContent=line.text;
+      if(line.scale<1)row.style.fontSize=line.scale+'em';
+      rows.append(row);
+    }
+    tape.replaceChildren(rows);
+  }
+  // One continuous position across line breaks. Freeze both the target and
+  // the interpolation on silence so even the last line stays readable.
+  const targetY=Math.min(lines.length-1,Math.max(0,pos+beat/l.words.length-.56));
+  if(moveNow){tapeY=pos;moveNow=false}
+  else if(reading&&detected&&sessionMode!=='hand'){
+    const delta=(targetY-tapeY)*(1-Math.exp(-dt/.135));
+    tapeY+=clamp(delta,0,dt*2.05);
+  }
+  const transform='translate3d(0,'+((windowStart-tapeY+.13)*1.26*num('font')).toFixed(2)+'px,0)';
+  if(tape.style.transform!==transform)tape.style.transform=transform;
+  let s=streamNote||(phase==='ready'?(practice?'Начать репетицию':''):
+    ended?(practice?'Конец текста':'Конец текста · запись идёт'):phase==='running'&&!reading?'Текст на паузе':'');
+  if(voiceProblem&&sessionMode==='voice')s=ctx?.state!=='running'?'Коснись экрана для микрофона':'Нет звука с микрофона';
+  put('status',s);
+  const hide=!(sessionMode==='voice'&&voiceProblem&&phase==='running');
+  if($('switchMode').hidden!==hide)$('switchMode').hidden=hide;
+}
+studio.addEventListener('pointerdown',resumeAudio);
+$('switchMode').onclick=()=>{
+  stopWords();sessionMode='timer';voiceProblem=false;reading=!ended;
+  $('meter').hidden=true;$('switchMode').hidden=true;controls();
+};
+function advance(){
+  if(pos===lines.length-1){ended=true;reading=false;controls()}
+  else{pos++;beat=0}
+}
+function readFrame(dt){
+  if(!reading||sessionMode==='hand'||!detected)return;
+  const l=lines[pos];
+  if(sessionMode==='timer'&&wait>0){
+    wait=Math.max(0,wait-dt);if(!wait)advance();return;
+  }
+  let pace=num('wpm')/60;
+  if(sessionMode==='voice'){
+    const index=Math.min(l.weights.length-1,Math.floor(beat));
+    const adjust=wordEngine?clamp(1+drift*.24,.55,1.65):1;
+    pace*=gate.cadence(dt)*adjust/l.weights[index];
+    drift*=Math.exp(-dt/.9);
+  }
+  beat+=pace*dt;
+  if(beat<l.words.length)return;
+  const rest=beat-l.words.length;beat=l.words.length;
+  if(sessionMode==='timer'&&l.pause)wait=l.pause;
+  else{advance();if(!ended)beat=rest}
+}
+function loop(t){
+  const dt=clamp((t-last)/1000,0,.12);last=t;
+  detected=listen(dt);
+  if(phase==='countdown'){
+    if(t>=countEnd)begin();
+    else put('count',String(Math.ceil((countEnd-t)/1000)));
+  }
+  if(phase==='running'){
+    const sec=Math.floor(Math.max(0,t-beginTime)/1000);
+    if(sec!==clockSecond){put('clock',time(sec));clockSecond=sec}
+    readFrame(dt);
+  }
+  if(['ready','countdown','running'].includes(phase)){paint(dt);raf=requestAnimationFrame(loop)}
 }
 function recorderFor(media){
   const formats=['video/mp4','video/webm;codecs=vp8,opus','video/webm'];
   const type=formats.find(x=>MediaRecorder.isTypeSupported?.(x));
-  const size=media.getVideoTracks()[0].getSettings?.()||{},bits=(size.width||0)*(size.height||0)>3000000?36000000:11000000;
+  const {width,height,fps}=videoDetails(media.getVideoTracks()[0]);
+  const base=width*height>=7500000?44000000:width*height>=1800000?15000000:7500000;
+  const bits=Math.round(base*(fps>40?1.5:1));
   try{return new MediaRecorder(media,{...(type?{mimeType:type}:{}),videoBitsPerSecond:bits})}catch{return new MediaRecorder(media)}
 }
 function begin(){
-  $('count').hidden=true;streamNote='';previousWord=-1;
+  $('count').hidden=true;streamNote='';clockSecond=-1;
   if(!practice){
-    const data=[];
+    const data=[];const my=attempt;
     try{
       const writer=recorderFor(stream);recorder=writer;
       writer.ondataavailable=e=>{if(e.data?.size)data.push(e.data)};
       writer.onerror=()=>{wasCut=true;if(phase==='running')finish()};
       writer.onstop=()=>{
+        if(my!==attempt||writer!==recorder)return;
+        clearTimeout(stopTimer);cancelAnimationFrame(raf);
         recording=false;recorder=null;releaseMedia();
         if(!data.length){toEdit();report('Телефон не вернул видео. Попробуй 720p или открой суфлёр в Safari.');return}
         const mime=(data[0].type||writer.mimeType||'video/mp4').split(';')[0];
         savedClip=new Blob(data,{type:mime});
         clipName='Vkadre-'+Date.now()+(mime.includes('webm')?'.webm':'.mp4');
         clipUrl=URL.createObjectURL(savedClip);
+        const fileDetails=(savedClip.size/1048576).toFixed(1)+' МБ · '+mime.split('/')[1].toUpperCase();
+        put('info',[format,fileDetails].filter(Boolean).join(' · '));
+        result.onloadedmetadata=()=>{
+          if(result.videoWidth&&result.videoHeight)put('info',result.videoWidth+'×'+result.videoHeight+' · '+fileDetails);
+        };
         result.src=clipUrl;result.load();$('download').href=clipUrl;$('download').download=clipName;
         $('reviewTitle').textContent=wasCut?'Запись прервалась · проверь дубль':'Дубль готов';
-        $('info').textContent=[format,(savedClip.size/1048576).toFixed(1)+' МБ',mime.split('/')[1].toUpperCase()].filter(Boolean).join(' · ');
+
         $('share').hidden=!navigator.canShare?.({files:[new File([savedClip],clipName,{type:mime})]});
         phase='review';page(review);
         if(!wasCut)$('status').textContent='Дубль готов';
@@ -591,14 +838,21 @@ function begin(){
       writer.start(1000);recording=true;
     }catch{recorder=null;phase='ready';streamNote='Не удалось записать. Выбери 720p или Safari.';protect(false);controls();return}
   }
-  beginTime=performance.now();phase='running';reading=true;controls();
+  beginTime=performance.now();phase='running';reading=true;controls();startWords();
 }
 function finish(){
   if(phase==='countdown'){$('count').hidden=true;phase='ready';protect(false);controls();return}
   if(phase!=='running')return;
+  stopWords();
   if(practice){phase='ready';reading=false;moveTo(0);$('clock').textContent='00:00';return}
   phase='stopping';reading=false;rec.disabled=true;$('status').textContent='Готовлю видео…';
-  if(recorder&&recorder.state!=='inactive')recorder.stop();
+  const writer=recorder;
+  stopTimer=setTimeout(()=>{
+    if(phase==='stopping'&&writer===recorder){wasCut=true;writer.onstop()}
+  },12000);
+  if(writer&&writer.state!=='inactive'){
+    try{writer.stop()}catch{wasCut=true;writer.onstop()}
+  }
 }
 rec.onclick=()=>{
   if(phase==='ready'){
@@ -616,12 +870,13 @@ $('share').onclick=async()=>{
 };
 $('return').onclick=()=>{
   if(!confirm('Сохрани видео до выхода. Вернуться к сценарию и закрыть этот дубль?'))return;
-  result.pause();result.removeAttribute('src');result.load();$('download').removeAttribute('href');
+  result.pause();result.onloadedmetadata=null;result.removeAttribute('src');result.load();$('download').removeAttribute('href');
   URL.revokeObjectURL(clipUrl);savedClip=clipUrl=null;toEdit()
 };
 window.addEventListener('beforeunload',event=>{if(recording||savedClip){event.preventDefault();event.returnValue=''}});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden&&phase==='countdown')finish();
+  if(document.hidden&&practice&&phase==='running'){reading=false;controls()}
   if(document.hidden&&phase==='running'&&!practice){wasCut=true;finish()}
   if(!document.hidden&&['ready','running'].includes(phase)){keepAwake();if(ctx)ctx.resume().catch(()=>{})}
 });
@@ -635,7 +890,7 @@ $('make').onclick=async()=>{
   $('make').disabled=true;$('movieNote').textContent='Готовлю текст…';
   try{
     const compact=makeLines(blocks,32,390,s=>s.length*17.5);
-    const blob=await produceCues(compact,num('wpm'),(n,total)=>$('movieNote').textContent='Готовлю подсказки · '+Math.floor(100*n/total)+'%',aborter.signal);
+    const blob=await produceCues(compact,num('wpm'),(n,total)=>$('movieNote').textContent='Готовлю текст · '+Math.floor(100*n/total)+'%',aborter.signal);
     if(aborter.signal.aborted)return;
     movieUrl=URL.createObjectURL(blob);
     $('savePip').href=movieUrl;$('savePip').hidden=false;$('make').hidden=true;
