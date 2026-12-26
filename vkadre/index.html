@@ -109,6 +109,12 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 @media(max-width:360px){#palette{gap:5px}#palette span{font-size:12px;gap:6px}.capture select{font-size:15px;padding-inline:6px}}
 @media(orientation:landscape) and (max-height:440px){#window{height:min(calc(var(--row)*3),39dvh)}#prompt{padding-bottom:0}}
 
+#tune{display:flex;color:var(--lime);font-size:14px;padding:0 4px;min-height:40px}
+#tune svg{width:18px}
+#passage{font-size:clamp(19px,5.4vw,25px);line-height:1.38;letter-spacing:-.015em;margin:18px 0}
+#tuneStatus:not(:empty){font-size:15px;color:var(--lime);margin-block:15px}
+#tempoDialog{max-height:90dvh}
+
 </style>
 <script>if(location.hash.includes('tgWebApp') || window.TelegramWebviewProxy){let s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';document.head.append(s)}</script>
 
@@ -134,7 +140,7 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <div id="palette"></div>
 </section>
 <div id="tabs" role="group" aria-label="Прокрутка"><button data-mode="voice" aria-pressed="true">По голосу</button><button data-mode="timer" aria-pressed="false">По времени</button><button data-mode="hand" aria-pressed="false">Вручную</button></div>
-<p class="hint" id="how">Silero VAD · Темп подстраивается под речь.</p>
+<p class="hint" id="how">Silero VAD · В тишине текст ждёт.</p>
 <div class="capture" role="group" aria-label="Настройки камеры">
 <label>Разрешение<select id="quality"><option value="4k">4K</option><option value="hd">1080p</option><option value="lite">720p</option></select></label>
 <label>Частота кадров<select id="fps"><option value="24">24 кадра/с</option><option value="25">25 кадров/с</option><option value="30" selected>30 кадров/с</option><option value="60">60 кадров/с</option></select></label>
@@ -143,7 +149,8 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <button class="main" id="camera"><svg><use href="#cam"/></svg>Открыть фронтальную камеру</button>
 <div class="pair"><button id="practice">Репетиция</button><button id="floating"><svg><use href="#fl"/></svg>Плавающее окно</button></div>
 <div class="options">
-<label class="slider">Темп<input type="range" min="65" max="320" step="5" id="wpm" value="200"><output for="wpm" id="wpmOut"></output></label>
+<label class="slider">Темп<input type="range" min="65" max="320" step="5" id="wpm" value="175"><output for="wpm" id="wpmOut"></output></label>
+<button id="tune" type="button"><svg><use href="#wave"/></svg>Подобрать мой темп</button>
 <label class="slider">Шрифт<input type="range" min="19" max="43" step="1" id="font" value="28"><output for="font" id="fontOut"></output></label>
 </div>
 <details id="more"><summary>Микрофон и отсчёт</summary>
@@ -165,7 +172,7 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <div id="signal"><div id="meter" hidden><div></div></div></div>
 <button id="restartMic" hidden>Восстановить микрофон</button><button id="switchMode" hidden>Продолжить по времени</button>
 <div class="transport"><button id="prev" aria-label="Предыдущая строка">‹</button><button id="scrollOn" aria-label="Пауза текста">Ⅱ</button><button id="rec" aria-label="Начать запись"><span></span></button><button id="again" aria-label="К началу фразы">↶</button><button id="forward" aria-label="Следующая строка">›</button></div>
-<div class="between" id="runtime"><button id="slower" aria-label="Замедлить прокрутку">−20</button><span id="speed"></span><button id="faster" aria-label="Ускорить прокрутку">+20</button></div>
+<div class="between" id="runtime"><button id="slower" aria-label="Замедлить прокрутку">−5</button><span id="speed"></span><button id="faster" aria-label="Ускорить прокрутку">+5</button></div>
 </div>
 </section>
 <section class="page" hidden id="review">
@@ -176,6 +183,14 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <p class="hint" id="saveHelp">На iPhone выбери «Сохранить видео» в меню «Поделиться». Сохрани дубль до закрытия страницы.</p>
 <button id="return" class="wide">К сценарию</button>
 </section>
+<dialog id="tempoDialog" aria-labelledby="tempoTitle">
+<form method="dialog" class="between"><h2 id="tempoTitle">Мой темп</h2><button class="accent">Закрыть</button></form>
+<p class="hint" id="tuneHelp">Нажми «Включить микрофон», прочитай текст вслух в обычном темпе и нажми «Готово». Звук остаётся на телефоне.</p>
+<p id="passage">Когда я снимаю видео, я представляю, что говорю с другом. Так мне проще смотреть в камеру, делать паузы и спокойно заканчивать каждую мысль.</p>
+<p id="tuneStatus" role="status" class="hint"></p>
+<button class="main" id="tuneAction" type="button">Включить микрофон</button>
+<button class="wide" id="tuneAgain" type="button" hidden>Измерить ещё раз</button>
+</dialog>
 <dialog id="intonation"><form method="dialog" class="between"><h2>Интонации</h2><button class="accent">Готово</button></form>
 <p class="hint">Цвет задаёт интонацию. Выбери паузу, чтобы добавить многоточие. Её длительность действует при чтении по времени.</p>
 <div id="rows"></div><button id="restore" class="wide">Вернуть автоматическую разметку</button>
@@ -266,6 +281,18 @@ function makeLines(blocks,size=28,width=350,measure=s=>s.length*size*.53){
   }
   for(const l of out)l.weights=l.weights.map(x=>clamp(x*offset/total,.8,1.22));
   return out;
+}
+
+// The current row remains fully visible for its entire estimated duration.
+// For a new sentence, keep the previous ending until the next word is underway.
+function voicePosition(rows,index,word){
+  if(index===0)return 0;
+  const row=rows[index],fraction=clamp(word/row.words.length,0,1);
+  const start=index-1;
+  const margin=rows[index-1].group!==row.group&&row.words.length>1
+    ? Math.min(.24,.65/row.words.length) : 0;
+  const progress=clamp((fraction-margin)/(1-margin),0,1);
+  return Math.max(0,start+progress-.045);
 }
 
 // Fixed-size streaming inference for snakers4/silero-vad 16k, opset 15.
@@ -428,10 +455,15 @@ class SpeechPulse {
       while(this.beats.length&&this.spoken-this.beats[0]>1.65)this.beats.shift();
       const density=this.spoken>=1.65?this.beats.length/1.65:3.05;
       const tempo=this.hz&&this.since<.65
-        ? clamp(1+.19*(this.hz-4)+.225*(density-3.05),.78,1.52) : 1;
-      this.speed+=(tempo-this.speed)*(tempo>this.speed ? .16 : .085);
+        ? clamp(1+.10*(this.hz-4)+.115*(density-3.05),.84,1.10) : 1;
+      this.speed+=(tempo-this.speed)*(tempo>this.speed ? .085 : .125);
     }
     return this.open;
+  }
+  get motion(){
+    // Keep the microphone gate stable across consonants, but don't spend the
+    // full release interval running ahead at every breath.
+    return this.open ? [0,.32,.65,.87,.96,1][this.grace] : 0;
   }
 }
 function makeVoiceInput(context,media,receive,fail){
@@ -601,14 +633,14 @@ const demo="Я снял семнадцать дублей…\nУгадаешь, 
 const screenEdit=$('edit'),script=$('script'),studio=$('studio'),feed=$('feed'),alertBox=$('alert');
 const result=$('result'),review=$('review'),rec=$('rec'),movie=$('movie');
 const saveFields=['font','level','delay','quality','fps'];
-const rates={voice:200,timer:150};
+const rates={voice:175,timer:150};
 function tempoKey(){return mode==='voice'?'voice':'timer'}
 function selectRate(){
   $('wpm').max=mode==='voice'?'320':'235';
   $('wpm').value=rates[tempoKey()];
 }
 function setRate(){rates[tempoKey()]=num('wpm')}
-const labels={voice:'Silero VAD · Темп подстраивается под речь.',timer:'Текст идёт с заданной скоростью, учитывая паузы.',hand:'Переключай строки стрелками под текстом.'};
+const labels={voice:'Silero VAD · В тишине текст ждёт.',timer:'Текст идёт с заданной скоростью, учитывая паузы.',hand:'Переключай строки стрелками под текстом.'};
 let mode='voice',blocks=[],lines=[],tg,releaseLock,reading=false,recording=false,practice=false,facing='user',stream,ctx,recorder;
 let phase='edit',attempt=0,raf=0,beginTime=0,last=0,pos=0,beat=0,wait=0,ended=false,gate,detected=false,format='',countEnd=0;
 let savedClip,clipUrl,clipName,movieUrl,work,wasCut=false,streamNote='',warningTimer,stopTimer,tapeY=0,windowStart=-1,moveNow=false;
@@ -645,10 +677,12 @@ function restore(){
     let data=JSON.parse(localStorage.getItem('vkadre.1'));
     if(!data||typeof data.text!=='string')throw Error();
     script.value=data.text;mode=Object.hasOwn(labels,data.mode)?data.mode:'voice';
-    // One-time upgrade of older slow presets. Keep the timer independent,
-    // honour quicker voice setups and save subsequent manual adjustments.
+    // Replace the previously imposed 200 preset once. Retain manual tweaks
+    // (including a deliberately chosen 200 after this update).
     const oldRate=Number(data.wpm)||150;
-    rates.voice=clamp(Number(data.rates?.voice)||Math.max(200,oldRate),65,320);
+    const oldVoice=Number(data.rates?.voice)||oldRate;
+    const preset=data.paceVersion!==2&&(!data.rates?.voice?[135,150,200].includes(oldVoice):oldVoice===200);
+    rates.voice=preset?175:clamp(oldVoice,65,320);
     rates.timer=clamp(Number(data.rates?.timer)||oldRate,65,235);
     selectRate();
     for(let id of saveFields)if(data[id]!=null){
@@ -660,7 +694,7 @@ function restore(){
   }catch{script.value=demo;blocks=parseText(demo)}
 }
 function save(){
-  const data={version:3,text:script.value,mode,rates,wpm:num('wpm'),styles:blocks.map(b=>[b.mood,b.pause,!!b.mark])};
+  const data={version:3,paceVersion:2,text:script.value,mode,rates,wpm:num('wpm'),styles:blocks.map(b=>[b.mood,b.pause,!!b.mark])};
   for(let id of saveFields)data[id]=$(id).value;
   try{localStorage.setItem('vkadre.1',JSON.stringify(data))}catch{document.querySelector('.fine').textContent='Черновик доступен до закрытия страницы. Видео остаётся на устройстве.'}
 }
@@ -674,8 +708,9 @@ function switches(){
   $('how').textContent=labels[mode];
   $('wpmOut').textContent=num('wpm')+' сл/мин';$('fontOut').textContent=num('font')+' px';$('levelOut').textContent=num('level');
   $('speed').textContent=num('wpm')+' сл/мин';
-  $('slower').textContent=mode==='voice'?'−20':'− Темп';
-  $('faster').textContent=mode==='voice'?'+20':'Темп +';
+  $('tune').hidden=mode!=='voice';
+  $('slower').textContent=mode==='voice'?'−5':'− Темп';
+  $('faster').textContent=mode==='voice'?'+5':'Темп +';
   $('faster').disabled=num('wpm')>=Number($('wpm').max);
   $('slower').disabled=num('wpm')<=Number($('wpm').min);
   document.documentElement.style.setProperty('--size',num('font')+'px');
@@ -889,7 +924,7 @@ function moveTo(to){
 }
 $('prev').onclick=()=>moveTo(pos-1);$('forward').onclick=()=>moveTo(pos+1);$('again').onclick=()=>moveTo(lines[pos].start);
 $('scrollOn').onclick=()=>{if(ended)moveTo(0);else reading=!reading;controls()};
-function stepTempo(n){$('wpm').value=num('wpm')+n*(mode==='voice'?20:5);setRate();switches();save()}
+function stepTempo(n){$('wpm').value=num('wpm')+n*5;setRate();switches();save()}
 $('slower').onclick=()=>stepTempo(-1);$('faster').onclick=()=>stepTempo(1);
 $('leave').onclick=()=>{if(phase==='ready')toEdit()};
 function resumeAudio(){
@@ -910,7 +945,7 @@ function micPacket(data){
   }
   detected=gate.step(data,num('level'));
   $('meter').classList.toggle('heard',detected);
-  if(phase==='running'&&sessionMode==='voice'&&reading&&detected)readFrame(.032);
+  if(phase==='running'&&sessionMode==='voice'&&reading&&detected&&gate.motion>0)readFrame(.032*gate.motion);
 }
 async function attachVoice(path=0){
   clearVoice();
@@ -972,8 +1007,12 @@ function paint(dt){
   // the interpolation on silence so even the last line stays readable.
   const location=pos+beat/l.words.length;
   const voice=sessionMode==='voice';
-  const targetY=Math.min(lines.length-1,location-(voice ? .25 : .48)*Math.min(1,location));
-  if(moveNow){tapeY=pos;moveNow=false}
+  const targetY=voice
+    ? (pos===0 ? -.2*(1-Math.min(1,beat)) : voicePosition(lines,pos,beat))
+    : Math.min(lines.length-1,location-.48*Math.min(1,location));
+  // Ease up through the top padding on the first line so the motion
+  // starts with speech without scrolling the beginning out of sight.
+  if(moveNow){tapeY=voice&&pos===0 ? -.2 : pos;moveNow=false}
   else if((reading||ended)&&detected&&sessionMode!=='hand'){
     const distance=Math.max(0,targetY-tapeY);
     // Avoid a fixed line-rate limit. One-word lines at high speed would
@@ -1012,7 +1051,10 @@ function readFrame(dt){
   let pace=num('wpm')/60;
   if(sessionMode==='voice'){
     const index=Math.min(l.weights.length-1,Math.floor(beat));
-    pace=Math.min(pace*gate.speed,5.5)/l.weights[index];
+    const closing=lines[pos+1]?.group!==l.group && l.words.length-beat<=1.5;
+    const factor=gate.speed/l.weights[index];
+    // Never accelerate through the final words of a sentence.
+    pace=Math.min(5.5,pace*clamp(factor,.81,closing ? 1 : 1.10));
   }
   beat+=pace*dt;
   if(beat<l.words.length)return;
@@ -1156,6 +1198,90 @@ $('pip').addEventListener('close',()=>{
   movie.removeAttribute('src');movie.load();if(movieUrl)URL.revokeObjectURL(movieUrl);movieUrl=null;
   $('savePip').removeAttribute('href');movie.hidden=$('savePip').hidden=$('showPip').hidden=true;
 });
+
+// One local reading measures speech time, excluding silence. No raw audio,
+// transcript or calibration passage is persisted with the user's draft.
+function measuredRate(wordCount,seconds){
+  if(!(seconds>0&&wordCount>0))return null;
+  const rate=wordCount*60/seconds;
+  if(rate<62||rate>330)return null;
+  return clamp(Math.round(rate/5)*5,65,320);
+}
+{
+  const dialog=$('tempoDialog'),action=$('tuneAction'),again=$('tuneAgain');
+  let current=null,proposal=null;
+  function stopSession(){
+    const s=current;current=null;
+    if(!s)return;
+    clearTimeout(s.timeout);clearTimeout(s.signal);
+    try{s.input?.clean()}catch{}
+    s.stream?.getTracks().forEach(t=>t.stop());
+    s.context?.close().catch(()=>{});
+  }
+  function reset(note=''){
+    stopSession();proposal=null;
+    put('tuneStatus',note);action.disabled=false;action.textContent='Включить микрофон';
+    $('passage').hidden=$('tuneHelp').hidden=false;again.hidden=true;
+  }
+  function finishSample(){
+    const seconds=current?.seconds||0;
+    const words=$('passage').textContent.trim().split(/\s+/).length;
+    stopSession();
+    proposal=measuredRate(words,seconds);
+    if(!proposal){reset('Не удалось измерить темп. Прочитай весь отрывок один раз.');return}
+    $('passage').hidden=$('tuneHelp').hidden=true;
+    put('tuneStatus','Твой темп · '+proposal+' сл/мин');
+    action.textContent='Применить';action.disabled=false;again.hidden=false;
+  }
+  async function beginSample(){
+    reset('Подключаю микрофон…');action.disabled=true;
+    const s=current={seconds:0,detector:new SpeechPulse(),heard:false,frames:0};
+    try{
+      if(!navigator.mediaDevices?.getUserMedia)throw Error();
+      s.context=new (window.AudioContext||window.webkitAudioContext)();
+      s.context.resume().catch(()=>{});
+      const media=await deadline(navigator.mediaDevices.getUserMedia({
+        audio:{noiseSuppression:{ideal:true},echoCancellation:{ideal:false},autoGainControl:{ideal:false}},video:false
+      }),25000,'Нет доступа к микрофону',m=>m.getTracks().forEach(t=>t.stop()));
+      if(current!==s){media.getTracks().forEach(t=>t.stop());return}
+      s.stream=media;
+      const fail=()=>{if(current===s)reset('Звук прервался. Попробуй ещё раз.')};
+      s.input=makeVoiceInput(s.context,media,data=>{
+        if(current!==s)return;
+        s.frames++;
+        const speech=s.detector.step(data,num('level'));
+        if(speech){
+          s.heard=true;s.seconds+=.032*s.detector.motion*s.detector.speed;
+          if(action.disabled)action.disabled=false;
+        }
+        put('tuneStatus',speech?'Слышу речь':s.heard?'Пауза':'Можно читать');
+      },fail);
+      await s.input.start(0);
+      if(current!==s)return;
+      action.textContent='Готово';action.disabled=!s.heard;
+      if(!s.frames)put('tuneStatus','Жду звук…');
+      s.signal=setTimeout(()=>{if(current===s&&!s.frames)fail()},4300);
+      s.timeout=setTimeout(()=>{if(current===s)reset('Измерение остановлено. Можно повторить.')},45000);
+    }catch(e){
+      if(current===s)reset(e.name==='NotAllowedError'?'Разреши доступ к микрофону.':'Не удалось включить микрофон. Попробуй ещё раз.');
+    }
+  }
+  $('tune').onclick=()=>{if(phase==='edit'){reset();dialog.showModal()}};
+  action.onclick=()=>{
+    if(proposal){
+      rates.voice=proposal;selectRate();switches();estimate();save();dialog.close();return;
+    }
+    if(current){finishSample();return}
+    return beginSample();
+  };
+  again.onclick=()=>reset();
+  dialog.addEventListener('close',stopSession);
+  dialog.addEventListener('cancel',stopSession);
+  window.addEventListener('pagehide',stopSession);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&current)reset('Измерение приостановлено. Начни заново, когда будешь готов.');
+  });
+}
 
 // Optional device diagnostics, never enabled on normal app launches.
 // Route a local file or an unvoiced signal through the actual Web Audio graph.
