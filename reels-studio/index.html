@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Студия Instagram — сценарии Reels в Codex · Digital Skill</title>
+<meta name="description" content="Скачайте навык для Codex и напишите первый Reels в своём стиле. Пошаговый запуск на Windows и Mac, 14 готовых промптов и разбор профиля.">
+<meta name="theme-color" content="#f7f8f2">
+<link rel="canonical" href="https://learn.digital-skill.ru/reels-studio/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://learn.digital-skill.ru/reels-studio/">
+<meta property="og:title" content="Студия Instagram · Сценарии Reels в вашем стиле">
+<meta property="og:description" content="Готовый навык для Codex. Установка на Windows и Mac, 14 промптов и первый сценарий по шагам.">
+<meta property="og:image" content="https://learn.digital-skill.ru/first-reels/desk.webp">
+<link rel="icon" href="../first-reels/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../vzglyad/cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../vzglyad/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../first-reels/lora.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./studio.css">
+<script src="./studio.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<header class="frame"><a class="brand" href="#top"><img src="../first-reels/mark.svg" width="32" height="32" alt="">digital skill</a>
+<nav aria-label="Разделы"><a href="#setup">Установка</a><a href="#prompts">Промпты</a><a href="#faq">Помощь</a></nav></header>
+<main id="top">
+<div class="hero frame"><div class="intro">
+<p class="eyebrow">Студия Instagram <span>·</span> Навык для Codex</p>
+<h1>Сценарии Reels<br><em>в вашем стиле</em></h1>
+<p class="lead">Расскажите, для кого вы снимаете. Студия предложит две темы, напишет текст для суфлёра и подскажет, что показать в кадре.</p>
+<div class="actions"><a href="Instagram-Studio.zip" class="cta" download="Instagram-Studio.zip"><svg aria-hidden="true"><use href="#download"/></svg>Скачать Студию</a><a href="#setup" class="next">Как запустить <span aria-hidden="true">↓</span></a></div>
+<p class="meta">Бесплатный ZIP · 87 КБ · Windows и macOS</p>
+</div>
+<div class="visual" aria-hidden="true">
+<div class="photo"><img src="../first-reels/desk.webp" width="820" height="890" alt="" fetchpriority="high">
+<div class="vf"><i></i><span><b></b>REC</span><span>00:03</span><i></i></div>
+<div class="sound"><i style="height:18%"></i><i style="height:27%"></i><i style="height:15%"></i><i style="height:30%"></i><i style="height:48%"></i><i style="height:64%"></i><i style="height:52%"></i><i style="height:45%"></i><i style="height:68%"></i><i style="height:93%"></i><i style="height:76%"></i><i style="height:38%"></i><i style="height:51%"></i><i style="height:43%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:26%"></i><i style="height:17%"></i><i style="height:35%"></i><i style="height:29%"></i><i style="height:16%"></i><i style="height:22%"></i><i style="height:41%"></i><i style="height:54%"></i><i style="height:79%"></i><i style="height:93%"></i><i style="height:57%"></i><i style="height:72%"></i><i style="height:45%"></i><i style="height:31%"></i><i style="height:53%"></i><i style="height:95%"></i><i style="height:83%"></i><i style="height:63%"></i><i style="height:54%"></i><i style="height:67%"></i><i style="height:42%"></i><i style="height:36%"></i><i style="height:22%"></i><i style="height:18%"></i><i style="height:47%"></i><i style="height:58%"></i><i style="height:37%"></i><i style="height:41%"></i><i style="height:27%"></i><i style="height:15%"></i></div>
+</div>
+<div class="sheet"><div><span>Первая фраза</span><svg viewBox="0 0 24 24"><path d="m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4"/></svg></div><p>Тоже забываешь весь текст, как только нажимаешь <mark>«Запись»?</mark></p></div>
+</div></div>
+<div class="layout frame">
+<aside><div class="sticky"><p class="eyebrow">В инструкции</p>
+<nav aria-label="Шаги"><a href="#setup"><span>01</span> Открыть проект</a><a href="#begin"><span>02</span> Настроить Студию</a><a href="#write"><span>03</span> Написать сценарий</a><a href="#prompts"><span>04</span> Выбрать промпт</a><a href="#faq"><span>05</span> Решить проблему</a></nav>
+<a class="git" href="https://github.com/shkuratovjony-png/digital-skill-learn/tree/main/reels-studio" target="_blank" rel="noopener noreferrer">Открыть на GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></aside>
+<article>
+<noscript><p>Копируйте текст промптов вручную. Ниже доступны инструкции для обеих систем.</p></noscript>
+<section id="setup" class="step"><div class="number" aria-hidden="true">01</div><div class="inside"><h2>Откройте проект в Codex</h2><p class="desc">Вам понадобится <a href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener noreferrer">приложение ChatGPT для компьютера ↗</a> с доступом к Codex. Скачайте его, если нужно, и войдите в свой аккаунт. Сам навык бесплатный. Доступ к Codex зависит от вашего аккаунта.</p>
+<div class="system" role="group" aria-label="Выберите компьютер">
+<button type="button" data-os="win" aria-pressed="true" aria-controls="win"><svg aria-hidden="true" viewBox="0 0 24 24" class="filled"><path d="M2 4.5 10.5 3.4v8H2Zm10.1-1.3L22 2v9.4h-9.9ZM2 12.9h8.5v7.7L2 19.5Zm10.1 0H22V22l-9.9-1.2Z"/></svg>Windows</button>
+<button type="button" data-os="mac" aria-pressed="false" aria-controls="mac"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" rx="1.5" width="16" height="13"/><path d="M2 20h20"/></svg>MacBook / Mac</button></div>
+<div id="win" class="platform"><h3>Windows</h3><ol><li><a href="Instagram-Studio.zip" class="inline" download="Instagram-Studio.zip"><svg aria-hidden="true"><use href="#download"/></svg>Скачайте ZIP</a>. Нажмите <kbd>Win</kbd> + <kbd>E</kbd> и откройте «Загрузки».</li>
+<li>Нажмите правой кнопкой на <code>Instagram-Studio.zip</code>. Выберите <b>«Извлечь всё…»</b>, затем «Извлечь».</li>
+<li>Откройте папку <b>Instagram-Studio</b>. Если внутри есть ещё одна с тем же именем, войдите в неё. Ориентир — файл <code>START.txt</code>.</li></ol></div>
+<div id="mac" class="platform"><h3>MacBook / Mac</h3><ol><li><a href="Instagram-Studio.zip" class="inline" download="Instagram-Studio.zip"><svg aria-hidden="true"><use href="#download"/></svg>Скачайте ZIP</a>. В Finder откройте «Загрузки» сочетанием <kbd>⌥</kbd> + <kbd>⌘</kbd> + <kbd>L</kbd>.</li>
+<li>Дважды нажмите на <code>Instagram-Studio.zip</code>. Если Safari уже распаковал архив, сразу откройте папку <b>Instagram-Studio</b>.</li>
+<li>Убедитесь, что внутри виден <code>START.txt</code>. Сохраните папку целиком, например в «Документах».</li></ol></div>
+<p class="common">В приложении выберите <b>Codex</b>. Откройте <b>локальную папку</b> с файлом <code>START.txt</code> как проект и начните в ней новый чат. Если виден только этот файл, всё в порядке. Сам навык лежит в скрытой папке <code>.agents</code>.</p>
+<details id="install"><summary>Загрузить ZIP в свой проект</summary><p>Уже работаете в своей папке? Положите скачанный ZIP в неё или прикрепите к чату, если приложение принимает архивы. Отправьте промпт ниже. Если вы открыли готовую папку, этот шаг можно пропустить.</p><div class="prompt">
+<div class="phead"><span>Загрузить ZIP в свой проект</span><button type="button" class="copy" data-target="msg-install" aria-label="Скопировать промпт «Загрузить ZIP в свой проект»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Копировать</span></button></div>
+<p class="body" id="msg-install">Помоги установить «Студию Instagram» из Instagram-Studio.zip только в текущую папку проекта. Если вложение не видно, подскажи, как положить ZIP в папку проекта на моей системе, и дождись меня. Проверь структуру и содержимое архива без запуска скриптов. Скопируй только папку instagram-studio из .agents/skills в .agents/skills/instagram-studio этого проекта. Пропусти внешнюю папку Instagram-Studio. Не перезаписывай имеющиеся файлы и не меняй общие настройки. Если запись запрещена, покажи, как открыть готовую распакованную папку. Проверь SKILL.md и references/writer.md и объясни следующий шаг простыми словами.</p></div></details>
+</div></section><section id="begin" class="step"><div class="number" aria-hidden="true">02</div><div class="inside"><h2>Настройте Студию под себя</h2><p class="desc">Нажмите «Копировать», вставьте текст в чат Codex и отправьте. Отвечайте своими словами. Студия будет задавать по одному вопросу.</p>
+<div class="prompt">
+<div class="phead"><span>Первый запуск</span><button type="button" class="copy" data-target="msg-start" aria-label="Скопировать промпт «Первый запуск»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Копировать</span></button></div>
+<p class="body" id="msg-start">Запусти «Студию Instagram». Открой .agents/skills/instagram-studio/SKILL.md в этой папке и следуй ему. Проверь, что доступен справочник сценариста. Если файл не найден, помоги мне выбрать нужную папку на моём компьютере. Объясняй по одному действию и жди ответа.
+
+Когда всё готово, настрой Студию под мой блог. Задавай по одному вопросу. Узнай, о чём я рассказываю, для кого снимаю и как обычно говорю. Если я затрудняюсь, предложи варианты. После моих ответов предложи две темы для первого Reels. Дождись выбора.</p></div>
+<div class="example"><p class="eyebrow">Пример разговора</p>
+<dl><dt>Студия</dt><dd>О чём ваш блог?</dd>
+<dt>Вы</dt><dd>Я фотограф. Снимаю людей, которые стесняются камеры.</dd>
+<dt>Студия</dt><dd>Что они чаще всего спрашивают перед съёмкой?</dd>
+<dt>Вы</dt><dd>Куда деть руки, когда стоишь перед камерой.</dd></dl></div>
+<p>Когда появятся две темы, выберите одну. Можно просто написать «Берём вторую, только давай без шуток».</p>
+</div></section><section id="write" class="step"><div class="number" aria-hidden="true">03</div><div class="inside"><h2>Получите первый сценарий</h2><p class="desc">Отправьте второе сообщение в том же чате. Если хотите ролик на минуту, замените «30 секунд» на «60 секунд».</p>
+<div class="prompt">
+<div class="phead"><span>Первый сценарий</span><button type="button" class="copy" data-target="msg-script" aria-label="Скопировать промпт «Первый сценарий»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Копировать</span></button></div>
+<p class="body" id="msg-script">Студия Instagram, напиши один Reels по выбранной теме примерно на 30 секунд. Если тему ещё не выбрали, сначала спроси меня о ней. Начни с ситуации, которую узнаёт мой зритель. На одном примере покажи, что ему сделать и как проверить результат. Пиши как в разговоре с другом. Не придумывай мои истории и цифры. Сначала дай текст для суфлёра, ниже — что показать в кадре.</p></div>
+<div class="sample"><p class="eyebrow">Как может начаться ролик фотографа</p><blockquote>«Не знаешь, куда деть руки на фото? Возьми куртку за край, будто сейчас её застегнёшь. А теперь посмотри, как изменились плечи».</blockquote></div>
+<p>Прочитайте текст вслух. Если он звучит непривычно, скажите, какую фразу вы бы произнесли иначе. Когда результат понравится, сохраните стиль для следующего ролика.</p>
+<details id="remember"><summary>Запомнить мой стиль</summary><div class="prompt">
+<div class="phead"><span>Запомнить мой стиль</span><button type="button" class="copy" data-target="msg-remember" aria-label="Скопировать промпт «Запомнить мой стиль»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Копировать</span></button></div>
+<p class="body" id="msg-remember">Студия Instagram, составь короткую карточку моего блога по этому разговору. Включи аудиторию, темы, обращение к зрителю, мои удачные фразы и то, чего лучше избегать. Покажи мне черновик. После моего подтверждения сохрани его в IG-Profile.md в папке проекта. Если файл уже есть, сначала покажи изменения. Если запись недоступна, дай текст для копирования.</p></div></details><details id="resume"><summary>Продолжить в новом чате</summary><div class="prompt">
+<div class="phead"><span>Продолжить в новом чате</span><button type="button" class="copy" data-target="msg-resume" aria-label="Скопировать промпт «Продолжить в новом чате»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Копировать</span></button></div>
+<p class="body" id="msg-resume">Используй навык instagram-studio в этой папке. Прочитай IG-Profile.md, если я его сохранял. Подскажи, что снять сегодня. Предложи две идеи для моей аудитории с разными первыми кадрами и дождись моего выбора. Если тебе не хватает контекста, задай один вопрос.</p></div></details></div></section><section id="prompts" class="step"><div class="number" aria-hidden="true">04</div><div class="inside"><h2>Что делаем дальше?</h2><p class="desc">Откройте нужную задачу и скопируйте сообщение в чат с проектом. Все промпты можно менять под свой блог.</p>
+<h3>Текст и съёмка</h3><details id="own"><summary>У меня уже есть тема</summary><div class="prompt">
+<div class="phead"><span>У меня уже есть тема</span><button type="button" class="copy" data-target="msg-own" aria-label="Скопировать промпт «У меня уже есть тема»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Копировать</span></button></div>
+<p class="body" id="msg-own">Студия Instagram, спроси меня, что я хочу объяснить в ролике. Уточняй по одной детали, пока не станет понятно, кому это нужно и что показать. Напиши короткий сценарий в моём стиле. Сохрани мои удачные фразы. Укажи примерное время чтения отдельно от текста.</p></div></details><details id="hooks"><summary>Придумать три начала</summary><div class="prompt">
+<div class="phead"><span>Придумать три начала</span><button type="button" class="copy" data-target="msg-hooks" aria-label="Скопировать промпт «Придумать три начала»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Копировать</span></button></div>
+<p class="body" id="msg-hooks">Студия Instagram, возьми мой последний сценарий и предложи три разные первые фразы. В первой начни с вопроса зрителя, во второй — с результата, в третьей — с наглядной ошибки. К каждой добавь короткую надпись и первый кадр. Выбери самую понятную и объясни почему. Если текста нет, попроси его.</p></div></details><details id="edit"><summary>Убрать канцелярит</summary><div class="prompt">
+<div class="phead"><span>Убрать канцелярит</span><button type="button" class="copy" data-target="msg-edit" aria-label="Скопировать промпт «Убрать канцелярит»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Копировать</span></button></div>
+<p class="body" id="msg-edit">Студия Instagram, отредактируй мой последний текст так, чтобы я мог сказать его вслух без запинки. Сохрани смысл, факты и мои обороты. Убери длинный заход и повторы. Если не хватает моего примера, задай один вопрос. Верни только готовый текст для суфлёра без ремарок.</p></div></details><details id="shoot"><summary>Составить план съёмки</summary><div class="prompt">
+<div class="phead"><span>Составить план съёмки</span><button type="button" class="copy" data-target="msg-shoot" aria-label="Скопировать промпт «Составить план съёмки»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Копировать</span></button></div>
+<p class="body" id="msg-shoot">Студия Instagram, разложи последний сценарий на планы для съёмки в одиночку на телефон. Для каждого укажи, куда поставить телефон, что я говорю, что делаю и что появляется на экране. Сгруппируй кадры, которые можно снять с одной позиции. Отметь, где нужна пауза.</p></div></details>
+<h3>Instagram и статистика</h3>
+<p>Для своего сценария вход в Instagram не нужен. При разборе чужого профиля Codex может попросить открыть браузер. Войдите самостоятельно. Если вкладка недоступна, отправьте скриншот без личных данных. Пароли и коды входа оставьте у себя.</p>
+<details id="browser"><summary>Разобрать профиль в браузере</summary><div class="prompt">
+<div class="phead"><span>Разобрать профиль в браузере</span><button type="button" class="copy" data-target="msg-browser" aria-label="Скопировать промпт «Разобрать профиль в браузере»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Копировать</span></button></div>
+<p class="body" id="msg-browser">Студия Instagram, помоги разобрать один профиль. Сначала спроси ссылку. Скажи, что тебе видно. Если нужно моё участие, объясни, какой браузер открыть, куда перейти и что должно появиться. Дай одно действие и дождись моего «готово». Если нужен вход, я войду сам. Если ты не видишь вкладку, попроси конкретный скриншот без личных данных. Предложи три правки по тому, что удалось увидеть. Ничего не публикуй.</p></div></details><details id="find"><summary>Найти сильный Reels у конкурента</summary><div class="prompt">
+<div class="phead"><span>Найти сильный Reels у конкурента</span><button type="button" class="copy" data-target="msg-find" aria-label="Скопировать промпт «Найти сильный Reels у конкурента»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Копировать</span></button></div>
+<p class="body" id="msg-find">Студия Instagram, спроси ссылку на аккаунт конкурента. Найди один Reels в моей нише с просмотрами более чем втрое выше медианы 10–12 соседних сопоставимых роликов того же автора. Исключи сам ролик, дубли и рекламу. Покажи ссылку, цифры и расчёт. Если просмотры скрыты, попроси меня открыть профиль и показать нужные скриншоты. Если данных мало, так и скажи. На основе доступной речи или субтитров предложи свой сценарий с другим примером.</p></div></details><details id="usa"><summary>Найти и пересказать ролик из США</summary><div class="prompt">
+<div class="phead"><span>Найти и пересказать ролик из США</span><button type="button" class="copy" data-target="msg-usa" aria-label="Скопировать промпт «Найти и пересказать ролик из США»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Копировать</span></button></div>
+<p class="body" id="msg-usa">Студия Instagram, найди по теме моего блога один необычно успешный Reels у автора из США. Проверь страну и сравни просмотры с соседними роликами этого автора. Дай ссылку и расчёт. Отдельно перескажи по-русски смысл речи своими словами. Если видна только подпись, попроси субтитры или расшифровку. Не приписывай мне опыт автора.</p></div></details><details id="stats"><summary>Сравнить мои ролики</summary><div class="prompt">
+<div class="phead"><span>Сравнить мои ролики</span><button type="button" class="copy" data-target="msg-stats" aria-label="Скопировать промпт «Сравнить мои ролики»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Копировать</span></button></div>
+<p class="body" id="msg-stats">Студия Instagram, помоги понять, почему одни мои Reels пересылают чаще других. Скажи, какие цифры нужны с экрана статистики, и дождись данных. Сравни ролики за одинаковый срок, посчитай пересылки на тысячу охваченных, если это возможно. Отдели наблюдения от предположений. Предложи одну проверку для следующего ролика.</p></div></details>
+<details><summary>Какие скриншоты подготовить?</summary><p>Для сравнения просмотров нужны выбранный ролик и 10–12 соседних Reels того же автора. Покажите цифры и по возможности даты. Для пересказа дополнительно нужны речь или субтитры. Для разбора своего аккаунта пригодятся охват, пересылки и подписки за один период.</p></details></div></section><section id="faq" class="step"><div class="number" aria-hidden="true">05</div><div class="inside"><h2>Если что-то пошло не так</h2><p class="desc">Скопируйте сообщение ниже и добавьте, на каком шаге остановились. Codex поможет проверить папку и подскажет следующее действие.</p>
+<div class="prompt">
+<div class="phead"><span>Если что-то не открылось</span><button type="button" class="copy" data-target="msg-help" aria-label="Скопировать промпт «Если что-то не открылось»"><svg aria-hidden="true"><use href="#copy"/></svg><span>Копировать</span></button></div>
+<p class="body" id="msg-help">Помоги подключить «Студию Instagram». Сначала уточни, на Windows я или на Mac, если тебе это неизвестно. Проверь, в какой папке мы работаем, есть ли START.txt и .agents/skills/instagram-studio/SKILL.md. Не меняй системные настройки. Если я открыл архив или лишнюю вложенную папку, объясни, что нажать. Давай один шаг за раз, жди моего ответа. Скажи, смог ли ты только прочитать файл или навык уже доступен в списке.</p></div>
+<details><summary>Как понять, что навык подключился?</summary><p>Откройте раздел Skills («Навыки»), если он есть, или список доступных навыков в чате. Ищите «Студия Instagram» или <code>instagram-studio</code>. В ChatGPT для выбора можно набрать <kbd>@</kbd>, в терминале Codex и расширении для редактора — <kbd>$</kbd>.</p><p>Если навык не появился, проверьте папку с <code>START.txt</code> и перезапустите приложение. Первый промпт обращается к файлу напрямую. Если Codex смог прочитать файл, но не нашёл его в списке, в этом чате можно работать по инструкции из файла.</p></details>
+<details><summary>Вижу только START.txt. Где остальные файлы?</summary><p>Внутри проекта должен быть путь <code>.agents/skills/instagram-studio/SKILL.md</code>. На Mac скройте или покажите скрытые файлы сочетанием <kbd>⇧</kbd> + <kbd>⌘</kbd> + <kbd>.</kbd> В Windows откройте адресную строку Проводника и допишите к пути папки <code>\.agents</code>. Если её нет, распакуйте весь архив ещё раз.</p></details>
+<details><summary>Можно начать с телефона?</summary><p>С телефона можно прочитать инструкцию и скопировать промпты. Для установки этого ZIP откройте страницу на компьютере. Отправьте себе ссылку <a href="https://learn.digital-skill.ru/reels-studio/">learn.digital-skill.ru/reels-studio/</a>.</p></details>
+<details><summary>Нужно устанавливать Python?</summary><p>Для сценариев достаточно Codex. Если Python 3 уже доступен, Студия может дополнительно проверить длину текста и посчитать статистику локальными скриптами. Без него она объяснит расчёт в чате.</p></details>
+<details><summary>Где посмотреть содержимое ZIP?</summary><p>На GitHub доступны <a href="https://github.com/shkuratovjony-png/digital-skill-learn/tree/main/skills/instagram-studio">все файлы навыка</a>, в том числе правила сценариста, 300 шаблонов первых фраз, скрипты и лицензии. В ZIP также лежит стартовая памятка. <a href="https://raw.githubusercontent.com/shkuratovjony-png/digital-skill-learn/main/reels-studio/Instagram-Studio.zip">Запасная ссылка на архив</a>.</p></details>
+</div></section></article></div></main>
+<footer class="frame"><span>Digital Skill · Студия Instagram</span><a href="https://github.com/shkuratovjony-png/digital-skill-learn/tree/main/reels-studio">GitHub ↗</a><a href="https://learn.chatgpt.com/docs/build-skills">Справка OpenAI ↗</a><a href="#top">Наверх ↑</a></footer>
+<div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body></html>
