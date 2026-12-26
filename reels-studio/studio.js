@@ -7,6 +7,16 @@
   });
   osButtons.forEach(button => button.addEventListener('click', () => setSystem(button.dataset.os)));
   setSystem(/Mac/i.test(navigator.platform) && navigator.maxTouchPoints < 2 ? 'mac' : 'win');
+  const examples = document.querySelectorAll('button[data-demo]');
+  function showDemo(id) {
+    examples.forEach(button => {
+      const selected = button.dataset.demo === id;
+      button.setAttribute('aria-pressed',String(selected));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+    });
+  }
+  examples.forEach(button => button.addEventListener('click',()=>showDemo(button.dataset.demo)));
+  showDemo('0');
   const toast = document.querySelector('.toast');
   let timeout;
   function tell(message) {
