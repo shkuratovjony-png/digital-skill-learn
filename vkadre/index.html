@@ -115,6 +115,42 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 #tuneStatus:not(:empty){font-size:15px;color:var(--lime);margin-block:15px}
 #tempoDialog{max-height:90dvh}
 
+/* Keep controls below the reading area. The last hinted line is fully opaque. */
+#window{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
+height:min(calc(var(--row) * var(--room,5.4)),42dvh);transition:height .28s ease-out;
+mask-image:linear-gradient(transparent,#000 3%,#000 94%,transparent);
+-webkit-mask-image:linear-gradient(transparent,#000 3%,#000 94%,transparent)}
+#window:active{cursor:grabbing}
+#follow,.inputRow,.rowChoice{font-size:14px;color:#d9dedb}
+#follow{margin:0 0 11px}#follow select,.rowChoice select{font-size:14px;color:white}
+#follow select{width:52%}
+#wordsInfo{margin-bottom:4px;color:var(--lime)}
+.inputRow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin:0 0 12px}
+#mic{width:100%;font-size:14px;text-overflow:ellipsis}
+#scan,#source,#listenTest{background:#262e27;color:var(--lime);font-size:14px}
+#scan{padding:0 12px}
+#inputTools{margin-top:6px;gap:6px}
+#source{display:block;text-align:left;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:white;flex:1}
+#listenTest{white-space:nowrap}
+#inputList button{overflow-wrap:anywhere;padding:8px}
+#inputList button[aria-pressed=true]{background:#34442c;color:var(--lime)}
+#routeWarning{font-size:13px;color:#ffda97;text-align:center;margin-top:4px}
+#movieOptions label{font-size:14px}
+#movieTiming{font-size:14px;max-width:71%}
+.steps{font-size:15px;padding-left:22px;line-height:1.4}
+.steps li{padding-left:3px;margin-bottom:9px}
+.steps li::marker{color:var(--lime);font-weight:700}
+#sample{display:block;width:100%;margin:12px 0}
+#soundDialog #probeMic,#probeStatus{color:var(--lime);overflow-wrap:anywhere}
+#floating{color:var(--lime)}
+#how{margin:6px 0 8px}
+.capture{margin-bottom:10px}
+#prompt{flex-shrink:0}
+#dock{flex-shrink:0;padding-top:14px}
+@media(max-height:740px){#window{height:min(calc(var(--row) * var(--room,5.4)),38dvh)}#dock{padding-top:5px}.transport{margin-block:5px}}
+@media(max-height:500px) and (orientation:landscape){#window{height:min(calc(var(--row)*3.45),39dvh)}#inputTools{max-width:300px}#prompt{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){#window{transition:none}}
+
 </style>
 <script>if(location.hash.includes('tgWebApp') || window.TelegramWebviewProxy){let s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';document.head.append(s)}</script>
 
@@ -141,22 +177,29 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 </section>
 <div id="tabs" role="group" aria-label="Прокрутка"><button data-mode="voice" aria-pressed="true">По голосу</button><button data-mode="timer" aria-pressed="false">По времени</button><button data-mode="hand" aria-pressed="false">Вручную</button></div>
 <p class="hint" id="how">Silero VAD · В тишине текст ждёт.</p>
+<div id="follow">
+<div class="between"><label for="sync">Следить за речью</label><select id="sync"><option value="rhythm">По ритму</option><option value="words">По словам · RU</option><option value="steady">Ровный темп</option></select></div>
+<p id="wordsInfo" role="status" class="hint" hidden></p>
+</div>
 <div class="capture" role="group" aria-label="Настройки камеры">
 <label>Разрешение<select id="quality"><option value="4k">4K</option><option value="hd">1080p</option><option value="lite">720p</option></select></label>
 <label>Частота кадров<select id="fps"><option value="24">24 кадра/с</option><option value="25">25 кадров/с</option><option value="30" selected>30 кадров/с</option><option value="60">60 кадров/с</option></select></label>
 </div>
+<div class="inputRow"><label for="mic">Микрофон</label><select id="mic"><option value="">Авто · приоритет USB</option><option value="system">Как в системе</option></select><button type="button" id="scan">Найти</button></div>
+<p id="micNote" class="hint" role="status" hidden></p>
 <div id="alert" role="alert" hidden></div><button id="retryBrowser" class="wide" hidden>Открыть в браузере ↗</button>
 <button class="main" id="camera"><svg><use href="#cam"/></svg>Открыть фронтальную камеру</button>
-<div class="pair"><button id="practice">Репетиция</button><button id="floating"><svg><use href="#fl"/></svg>Плавающее окно</button></div>
+<div class="pair"><button id="practice">Репетиция</button><button id="floating"><svg><use href="#fl"/></svg>Киноэффект iPhone</button></div>
 <div class="options">
 <label class="slider">Темп<input type="range" min="65" max="320" step="5" id="wpm" value="175"><output for="wpm" id="wpmOut"></output></label>
 <button id="tune" type="button"><svg><use href="#wave"/></svg>Подобрать мой темп</button>
 <label class="slider">Шрифт<input type="range" min="19" max="43" step="1" id="font" value="28"><output for="font" id="fontOut"></output></label>
+<div class="between rowChoice"><label for="lineCount">Строк на экране</label><select id="lineCount"><option value="0">Авто · 5–7</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
 </div>
 <details id="more"><summary>Микрофон и отсчёт</summary>
 <label class="between">До записи<select id="delay"><option value="3">3 секунды</option><option value="5">5 секунд</option><option value="0">Сразу</option></select></label>
 <label class="slider">Чувствительность<input type="range" min="20" max="65" id="level" value="52"><output id="levelOut" for="level"></output></label>
-<p class="hint">Если текст движется от шума, сдвинь ползунок влево. Если не слышит тихую речь — вправо. Silero VAD определяет речь на устройстве. В тишине запись продолжается.</p>
+<p class="hint">Если текст движется от шума, сдвинь ползунок влево. Если не слышит тихую речь — вправо. Silero VAD определяет речь на устройстве. В тишине запись продолжается. Во время чтения можно сдвинуть текст пальцем.</p>
 </details>
 <p class="fine">В записи останутся только видео и звук. Цветной текст видишь только ты.</p>
 </main>
@@ -171,6 +214,8 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <div class="statusline"><span id="status" role="status"></span> <span id="format"></span></div>
 <div id="signal"><div id="meter" hidden><div></div></div></div>
 <button id="restartMic" hidden>Восстановить микрофон</button><button id="switchMode" hidden>Продолжить по времени</button>
+<div class="between" id="inputTools" hidden><button id="source" aria-label="Выбрать микрофон"></button><button id="listenTest">Проба звука</button></div>
+<div id="routeWarning" role="alert" hidden></div>
 <div class="transport"><button id="prev" aria-label="Предыдущая строка">‹</button><button id="scrollOn" aria-label="Пауза текста">Ⅱ</button><button id="rec" aria-label="Начать запись"><span></span></button><button id="again" aria-label="К началу фразы">↶</button><button id="forward" aria-label="Следующая строка">›</button></div>
 <div class="between" id="runtime"><button id="slower" aria-label="Замедлить прокрутку">−5</button><span id="speed"></span><button id="faster" aria-label="Ускорить прокрутку">+5</button></div>
 </div>
@@ -183,6 +228,19 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <p class="hint" id="saveHelp">На iPhone выбери «Сохранить видео» в меню «Поделиться». Сохрани дубль до закрытия страницы.</p>
 <button id="return" class="wide">К сценарию</button>
 </section>
+<dialog id="micDialog" aria-labelledby="micTitle">
+<form method="dialog" class="between"><h2 id="micTitle">Микрофон</h2><button class="accent">Закрыть</button></form>
+<p id="activeMic"></p>
+<div id="inputList"></div>
+<button class="wide" id="fresh">Обновить список</button>
+<p class="hint">Если приёмника нет в списке, проверь «Пункт управления» → приложение → «Аудиовход» на iPhone. После смены входа открой камеру заново и проверь звук.</p>
+</dialog>
+<dialog id="soundDialog" aria-labelledby="soundTitle">
+<form method="dialog" class="between"><h2 id="soundTitle">Проба звука</h2><button class="accent">Закрыть</button></form>
+<p id="probeMic"></p><p class="hint">Скажи пару слов рядом с петличкой и слегка коснись её ветрозащиты. Прослушай пробу до записи дубля.</p>
+<p id="probeStatus" role="status"></p><audio controls id="sample" hidden></audio>
+<button class="main" id="probe">Записать 4 секунды</button>
+</dialog>
 <dialog id="tempoDialog" aria-labelledby="tempoTitle">
 <form method="dialog" class="between"><h2 id="tempoTitle">Мой темп</h2><button class="accent">Закрыть</button></form>
 <p class="hint" id="tuneHelp">Нажми «Включить микрофон», прочитай текст вслух в обычном темпе и нажми «Готово». Звук остаётся на телефоне.</p>
@@ -195,13 +253,17 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <p class="hint">Цвет задаёт интонацию. Выбери паузу, чтобы добавить многоточие. Её длительность действует при чтении по времени.</p>
 <div id="rows"></div><button id="restore" class="wide">Вернуть автоматическую разметку</button>
 </dialog>
-<dialog id="pip"><form class="between" method="dialog"><h2>Плавающее окно</h2><button class="accent">Закрыть</button></form>
-<p>Для штатной «Камеры» iPhone открой суфлёр в Safari. Он подготовит немое видео с текстом и отсчётом в 8 секунд.</p>
-<p class="hint">Включи окно, перейди в «Камеру» и начни запись. Скорость постоянная. Микрофон остаётся у камеры. iOS может прервать показ или переместить окно в угол.</p>
+<dialog id="pip" aria-labelledby="movieTitle"><form class="between" method="dialog"><h2 id="movieTitle">Киноэффект iPhone</h2><button class="accent">Закрыть</button></form>
+<p>Видео и звук пишет «Камера» iPhone. Суфлёр показывает текст в плавающем окне.</p>
+<ol class="steps"><li>Открой суфлёр в Safari и подготовь текст.</li><li>Включи окно. За 12 секунд перейди в «Камеру», выбери «Киноэффект» и фронтальную камеру.</li><li>Проверь микрофон и 4K · 30 в самой «Камере». Начни запись.</li></ol>
+<p class="hint">В окне текст идёт по времени. iOS может убрать окно при записи. Проверь короткий дубль. Для живой прокрутки поставь рядом второй экран с суфлёром в режиме «Репетиция».</p>
+<div id="movieOptions"><label class="between">Ритм<select id="movieTiming"><option value="normal">По времени</option><option value="take" disabled>Как на репетиции</option></select></label>
+<label class="slider">Темп<input id="movieRate" type="range" min="65" step="5" max="320" value="150"><output for="movieRate" id="movieWpm"></output></label>
+<button id="rehearse" class="wide">Запомнить ритм репетиции</button></div>
 <video id="movie" controls playsinline hidden></video>
 <p role="status" id="movieNote"></p>
 <button id="make" class="main">Подготовить текст</button><button class="main" id="showPip" hidden>Включить окно</button>
-<a class="wide" id="savePip" download="Vkadre-cues.mp4" hidden>Скачать видео с текстом</a><button class="wide" id="goSafari">Открыть в браузере ↗</button>
+<a class="wide" id="savePip" download="Vkadre-cues.mp4" hidden>Скачать видео с текстом</a><button class="wide" id="goSafari">Перейти в Safari ↗</button>
 </dialog>
 <dialog id="browser"><form method="dialog" class="between"><h2>Съёмка в браузере</h2><button class="accent">Готово</button></form><p>Если камера или сохранение недоступны, скопируй сценарий и открой ссылку в Safari. Данные разных браузеров хранятся отдельно.</p><input id="webUrl" type="text" readonly aria-label="Ссылка на приложение"><button id="copyText" class="wide">Скопировать сценарий</button><button id="copyLink" class="wide">Скопировать ссылку</button><button id="launch" class="main">Открыть ссылку ↗</button></dialog>
 <!-- Silero VAD 16k op15, https://github.com/snakers4/silero-vad
@@ -283,16 +345,69 @@ function makeLines(blocks,size=28,width=350,measure=s=>s.length*size*.53){
   return out;
 }
 
-// The current row remains fully visible for its entire estimated duration.
-// For a new sentence, keep the previous ending until the next word is underway.
+// Preserve the whole active line, without restarting the animation at punctuation.
 function voicePosition(rows,index,word){
-  if(index===0)return 0;
-  const row=rows[index],fraction=clamp(word/row.words.length,0,1);
-  const start=index-1;
-  const margin=rows[index-1].group!==row.group&&row.words.length>1
-    ? Math.min(.24,.65/row.words.length) : 0;
-  const progress=clamp((fraction-margin)/(1-margin),0,1);
-  return Math.max(0,start+progress-.045);
+  const fraction=clamp(word/rows[index].words.length,0,1);
+  return Math.max(0,index-1+fraction-.055);
+}
+
+// Map elapsed, voiced time to the script. Short gaps do not count as punctuation.
+// Corrections are paid out only as new speech arrives and never move backwards.
+class ReadingCursor{
+  constructor(){this.reset()}
+  reset(){
+    this.span=0;this.silence=0;this.bend=false;this.debt=0;this.lastEdge=0;
+    this.ratio=1;this.lock=0;this.lastWord=-1;this.look=5;this.fast=0;
+  }
+  packet(rows,i,word,gate,adaptive){
+    if(!gate.open){
+      if(!this.silence)this.bend=gate.inflection;
+      this.silence++;return;
+    }
+    const at=rows[i].offset+word;
+    if(adaptive&&this.silence>=(this.bend?4:8)&&this.span>.95&&this.lock<=0){
+      let nearest=null;
+      for(let j=Math.max(1,i-2);j<Math.min(i+4,rows.length);j++){
+        const row=rows[j],delta=row.offset-at;
+        if(row.group===rows[j-1].group||row.offset<=this.lastEdge)continue;
+        const tolerance=this.silence>=10?Math.min(3.35,1.32*this.span):(this.bend?2.3:1.6);
+        if(Math.abs(delta)>tolerance)continue;
+        if(nearest===null||Math.abs(delta)<Math.abs(nearest)){
+          nearest=delta;
+        }
+      }
+      if(nearest!==null){
+        this.debt=nearest*.93;
+        this.lastEdge=at+nearest;
+        if(this.span>1.55&&this.silence>=8){
+          const adjust=clamp(nearest/(this.span*2.8),-.26,.26);
+          this.ratio=clamp(this.ratio+adjust*.55,.79,1.22);
+        }
+      }
+    }
+    if(this.silence>=4)this.span=0;
+    this.span+=.032;this.silence=0;this.lock-=.032;
+    const fast=this.ratio*gate.speed>1.045||this.debt>.55;
+    this.fast=clamp(this.fast+(fast?.032:-.014),0,.7);
+    if(this.fast>.43)this.look=6;
+    else if(!this.fast)this.look=5;
+  }
+  align(end,at){
+    if(end<=this.lastWord||Math.abs(end-at)>13)return;
+    this.lastWord=end;this.lock=1.6;
+    // Partial results arrive a little after the word was spoken.
+    this.debt=clamp(end+.34-at,-4.5,12);
+    if(Math.abs(this.debt)>.75)this.ratio=clamp(this.ratio+.032*this.debt,.82,1.22);
+    if(this.debt>1)this.look=7;
+  }
+  advance(base,dt,gate,adaptive){
+    if(!adaptive)return base*dt;
+    const normal=base*dt*gate.speed*this.ratio;
+    const correction=this.lock>0?clamp(this.debt,-normal*.82,normal*1.35):
+      clamp(this.debt*dt*2,-normal*.33,normal*.44);
+    this.debt-=correction;
+    return normal+correction;
+  }
 }
 
 // Fixed-size streaming inference for snakers4/silero-vad 16k, opset 15.
@@ -409,13 +524,27 @@ function listenBlock(model,block){
     for(let i=start;i<start+128;i++)energy+=block[i]*block[i];
     levels.push(10*Math.log10(energy/128+1e-12));sum+=energy;
   }
-  return {db:10*Math.log10(sum/512+1e-12),prob:model.predict(block),levels};
+  // Normalised autocorrelation on voiced frames, 75–360 Hz. A short
+  // pitch contour helps distinguish phrase boundaries from weak consonants.
+  const prob=model.predict(block);let pitch=0;
+  if(prob>.18&&sum>1e-6){
+    let best=.59;
+    for(let lag=44;lag<=212;lag+=2){
+      let dot=0,aa=0,bb=0;
+      for(let i=0;i<300;i+=3){
+        const a=block[i],b=block[i+lag];dot+=a*b;aa+=a*a;bb+=b*b;
+      }
+      const score=dot/Math.sqrt(aa*bb+1e-15)-lag*.00035;
+      if(score>best){best=score;pitch=16000/lag}
+    }
+  }
+  return {db:10*Math.log10(sum/512+1e-12),prob,levels,pitch,pcm:block};
 }
 function startDetector(){
   self.onmessage=e=>{
     const model=makeSilero(e.data.weights);
     const port=e.data.channel;
-    port.onmessage=frame=>self.postMessage(listenBlock(model,frame.data));
+    port.onmessage=frame=>self.postMessage(listenBlock(model,frame.data),[frame.data.buffer]);
     self.postMessage({ready:true});
   };
 }
@@ -423,9 +552,18 @@ class SpeechPulse {
   constructor(){
     this.open=false;this.grace=0;this.hot=0;this.speed=1;this.quiet=0;
     this.valley=-95;this.peak=-95;this.since=1;this.rise=false;this.hz=0;
-    this.envelope=-95;this.beats=[];this.spoken=0;
+    this.contour=[];this.inflection=false;this.envelope=-95;this.beats=[];this.spoken=0;
   }
-  step({prob,db,levels},sensitivity){
+  step({prob,db,levels,pitch},sensitivity){
+    if(this.quiet>8)this.contour.length=0;
+    if(pitch&&Number.isFinite(pitch)){
+      this.contour.push(pitch);if(this.contour.length>15)this.contour.shift();
+    }
+    if(this.contour.length>=8){
+      const mid=a=>a.sort((x,y)=>x-y)[Math.floor(a.length/2)];
+      const change=mid(this.contour.slice(-3))/mid(this.contour.slice(0,5));
+      this.inflection=change>.63&&change<1.58&&Math.abs(Math.log(change))>.105;
+    }else if(!this.contour.length)this.inflection=false;
     // Hysteresis bridges consonants and breath gaps. The threshold is a
     // probability of speech, independent of absolute recording loudness.
     const threshold=clamp(.40+(52-sensitivity)*.014,.20,.84);
@@ -454,9 +592,10 @@ class SpeechPulse {
     if(this.open){
       while(this.beats.length&&this.spoken-this.beats[0]>1.65)this.beats.shift();
       const density=this.spoken>=1.65?this.beats.length/1.65:3.05;
+      // Track sustained rhythm. A single emphasis must not push the tape.
       const tempo=this.hz&&this.since<.65
-        ? clamp(1+.10*(this.hz-4)+.115*(density-3.05),.84,1.10) : 1;
-      this.speed+=(tempo-this.speed)*(tempo>this.speed ? .085 : .125);
+        ? clamp(1+.043*(this.hz-4)+.065*(density-3.25),.91,1.10) : 1;
+      this.speed+=(tempo-this.speed)*.042;
     }
     return this.open;
   }
@@ -588,7 +727,19 @@ function muxAvc(samples,config,w,h){
   const header=movie(ftyp.length+movie(0).length+8);
   return new Blob([ftyp,header,int(samples.reduce((n,x)=>n+x.data.length,8)),txt('mdat'),...samples.map(s=>s.data)],{type:'video/mp4'});
 }
-async function produceCues(lines,wpm,notice,signal){
+function movieDurations(lines,wpm,marks){
+  // Use the first timestamp at each new row. Time spent taking a breath
+  // stays with the preceding row. Resizing the phone can't change the offsets.
+  let at=0,previous=0;
+  return lines.map(l=>{
+    if(!marks?.length)return Math.round(60000*l.words.length/wpm+l.pause*1000);
+    const end=l.offset+l.words.length;
+    while(at<marks.length-1&&marks[at][0]<end)at++;
+    const ms=Math.max(previous+100,Math.round(marks[at][1]));
+    const duration=ms-previous;previous=ms;return duration;
+  });
+}
+async function produceCues(lines,wpm,notice,signal,marks){
   if(!window.VideoEncoder||!window.VideoFrame)throw Error('Для подготовки окна нужен Safari с поддержкой WebCodecs. Доступна съёмка внутри суфлёра.');
   const w=960,h=432,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
   const g=canvas.getContext('2d',{alpha:false});
@@ -604,19 +755,21 @@ async function produceCues(lines,wpm,notice,signal){
     g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';
     g.font='650 '+size+'px -apple-system, system-ui, sans-serif';g.fillText(str,w/2,y,w-52);
   }
-  function frame(line,second,color,nextColor,ms){
+  function frame(line,second,color,nextColor,ms,third){
     g.fillStyle='#0c100e';g.fillRect(0,0,w,h);
-    draw(line,151,85,color);draw(second,294,65,nextColor);
+    draw(line,106,78,color);draw(second,240,68,nextColor);
+    if(third)draw(third.text,360,60,tones[third.mood][1]);
     const f=new VideoFrame(canvas,{timestamp:ts,duration:ms*1000});
     timing.set(ts,ms);try{enc.encode(f,{keyFrame:true})}finally{f.close()}ts+=ms*1000;
   }
   try{
     enc.configure(settings);
-    for(let i=8;i>0;i--) frame(String(i),lines[0].text,'#cbfa87',tones[lines[0].mood][1],1000);
+    const durations=movieDurations(lines,wpm,marks);
+    for(let i=12;i>0;i--) frame(String(i),lines[0].text,'#cbfa87',tones[lines[0].mood][1],1000);
     for(let i=0;i<lines.length;i++){
       if(signal.aborted)throw Error('Подготовка отменена.');
       let l=lines[i],next=lines[i+1]?.text||'';
-      frame(l.text,next,tones[l.mood][1],tones[lines[i+1]?.mood??6][1],Math.round(60000*l.words.length/wpm+l.pause*1000));
+      frame(l.text,next,tones[l.mood][1],tones[lines[i+1]?.mood??6][1],durations[i]+(i===lines.length-1?3500:0),lines[i+2]);
       if(i%20===0){await enc.flush();notice(i,lines.length)}
     }
     frame('','','#ffffff','#ffffff',1200);
@@ -627,12 +780,133 @@ async function produceCues(lines,wpm,notice,signal){
 }
 if(typeof module!=='undefined')module.exports={muxAvc};
 
+// Optional, in-browser Russian word alignment. Nothing in this path opens
+// its own microphone or delays the unmodified video/audio recording.
+function russianWords(s){
+  return (s.toLowerCase().replaceAll('ё','е').match(/[а-яa-z0-9]+/gu)||[]);
+}
+function wordIndex(rows){
+  const result=[];
+  for(const l of rows)l.words.forEach((w,i)=>{
+    for(const token of russianWords(w))result.push({token,end:l.offset+i+1});
+  });
+  return result;
+}
+function findAnchor(index,spoken,position,last=-1){
+  const tokens=russianWords(spoken).slice(-7);
+  if(tokens.length<2)return null;
+  let best=null,runner=null;
+  // This search never indexes the whole script per packet. Require two
+  // adjacent recognitions or a longer run with one missing/extra token.
+  let lo=0,hi=index.length;
+  while(lo<hi){const mid=(lo+hi)>>1;if(index[mid].end<position-5)lo=mid+1;else hi=mid}
+  for(let k=lo;k<index.length&&index[k].end<=position+13;k++){
+    const {token,end}=index[k];
+    if(token!==tokens.at(-1)||end<=last)continue;
+    let j=k-1,i=tokens.length-2,hits=1,letters=token.length,skip=0;
+    while(j>=0&&i>=0){
+      if(index[j].token===tokens[i]){
+        letters+=tokens[i].length;hits++;j--;i--;continue;
+      }
+      if(skip)break;
+      if(j>0&&index[j-1].token===tokens[i]){j--;skip=1}
+      else if(i>0&&index[j].token===tokens[i-1]){i--;skip=1}
+      else break;
+    }
+    const gap=Math.abs(end-position);
+    if(hits<2+skip||letters<6||(gap>4&&hits<3)||(gap>8&&hits<4))continue;
+    const score=hits*4+Math.min(letters,30)*.14-skip*1.6-gap*.52;
+    const item={score,end,hits};
+    if(!best||best.score<score){runner=best;best=item}
+    else if(!runner||runner.score<score)runner=item;
+  }
+  return best&&(!runner||best.score-runner.score>.7)?best.end:null;
+}
+let speechModel=null,loadingRU=null,ruState='idle';
+function wordStatus(){
+  return ({idle:'По ритму',loading:'Загрузка словаря',ready:'По словам · RU',error:'По ритму · словарь недоступен'})[ruState];
+}
+function showWordState(){
+  const el=document.getElementById('wordsInfo');
+  el.hidden=document.getElementById('sync').value!=='words';
+  el.textContent=({idle:'При первом запуске загрузится русский словарь. Звук остаётся на устройстве.',
+    loading:'Загружаю русский словарь. До готовности текст идёт по ритму.',
+    ready:'Словарь готов. Суфлёр сверяет слова на устройстве и ждёт в паузах.',
+    error:'Не удалось загрузить словарь. Работает прокрутка по ритму. Можно повторить в Safari.'})[ruState];
+}
+function prepareWords(){
+  if(loadingRU||speechModel)return loadingRU;
+  ruState='loading';showWordState();
+  loadingRU=(async()=>{
+    let model;
+    try{
+      if(!window.Vosk)await deadline(new Promise((resolve,reject)=>{
+        const js=document.createElement('script');
+        js.src='https://cdn.jsdelivr.net/npm/vosk-browser@0.0.8/dist/vosk.js';
+        js.crossOrigin='anonymous';js.referrerPolicy='no-referrer';
+        js.onload=resolve;js.onerror=reject;document.head.append(js);
+      }),20000,'Библиотека недоступна');
+      model=new window.Vosk.Model('https://ccoreilly.github.io/vosk-browser/models/vosk-model-small-ru-0.4.tar.gz',-1);
+      await deadline(new Promise((resolve,reject)=>{
+        model.on('load',m=>m.result?resolve():reject());model.on('error',reject);
+      }),100000,'Словарь недоступен');
+      speechModel=model;ruState='ready';
+    }catch{
+      try{model?.terminate()}catch{}
+      ruState='error';
+    }finally{loadingRU=null;showWordState()}
+  })();
+  return loadingRU;
+}
+function followWords(rows,tracking,position){
+  const index=wordIndex(rows);
+  let stopped=false,recog=null,previous='',n=0,queued=0,chunk=new Float32Array(2048);
+  function stop(){
+    stopped=true;
+    try{recog?.remove()}catch{}
+    recog=null;
+  }
+  function reset(){
+    if(stopped)return;
+    stop();stopped=false;previous='';n=queued=0;
+  }
+  function fail(){stop();ruState='error';showWordState()}
+  function connect(){
+    const recognizer=recog=new speechModel.KaldiRecognizer(16000);
+    const next=m=>{
+      if(stopped||recognizer!==recog)return;
+      queued=Math.max(0,queued-1);
+      if(queued>6)return;
+      const phrase=(m.result?.partial||m.result?.text||'').trim();
+      if(!phrase||phrase===previous)return;
+      previous=phrase;
+      const at=position(),end=findAnchor(index,phrase,at,tracking.lastWord);
+      if(end!==null)tracking.align(end,at);
+    };
+    recognizer.on('partialresult',next);recognizer.on('result',next);
+    recognizer.on('error',()=>{if(recognizer===recog)fail()});
+  }
+  function feed(pcm){
+    if(stopped||!speechModel||!pcm)return;
+    try{
+      if(!recog)connect();
+      chunk.set(pcm,n);n+=pcm.length;
+      if(n<chunk.length)return;
+      n=0;
+      if(queued>=16){fail();return}
+      queued++;
+      recog.acceptWaveformFloat(chunk,16000);
+    }catch{fail()}
+  }
+  return {feed,stop,reset};
+}
+
 'use strict';
 const $=id=>document.getElementById(id);
 const demo="Я снял семнадцать дублей…\nУгадаешь, какой я выложил?\nПервый!\nТам я просто улыбался. А потом пытался вспомнить, как я это сделал.";
 const screenEdit=$('edit'),script=$('script'),studio=$('studio'),feed=$('feed'),alertBox=$('alert');
 const result=$('result'),review=$('review'),rec=$('rec'),movie=$('movie');
-const saveFields=['font','level','delay','quality','fps'];
+const saveFields=['font','level','delay','quality','fps','lineCount','sync'];
 const rates={voice:175,timer:150};
 function tempoKey(){return mode==='voice'?'voice':'timer'}
 function selectRate(){
@@ -640,11 +914,13 @@ function selectRate(){
   $('wpm').value=rates[tempoKey()];
 }
 function setRate(){rates[tempoKey()]=num('wpm')}
-const labels={voice:'Silero VAD · В тишине текст ждёт.',timer:'Текст идёт с заданной скоростью, учитывая паузы.',hand:'Переключай строки стрелками под текстом.'};
+const labels={voice:'Говоришь — текст движется. Молчишь — ждёт.',timer:'Текст идёт с заданной скоростью, учитывая паузы.',hand:'Переключай строки стрелками под текстом.'};
 let mode='voice',blocks=[],lines=[],tg,releaseLock,reading=false,recording=false,practice=false,facing='user',stream,ctx,recorder;
 let phase='edit',attempt=0,raf=0,beginTime=0,last=0,pos=0,beat=0,wait=0,ended=false,gate,detected=false,format='',countEnd=0;
 let savedClip,clipUrl,clipName,movieUrl,work,wasCut=false,streamNote='',warningTimer,stopTimer,tapeY=0,windowStart=-1,moveNow=false;
 let voiceInput=null,healthCheck=0,packetTime=0,signalTime=0,inputPath=0,meterLast=-1,cameraInfo='',clockSecond=-1;
+const cursor=new ReadingCursor();
+let scanning=false,wordsSession=null,dragging=null,take=null,timing=null,learning=false;
 let sessionMode='voice',voiceProblem=false,screenWidth=0;
 const put=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text};
 for(const [name,color] of tones){
@@ -708,6 +984,7 @@ function switches(){
   $('how').textContent=labels[mode];
   $('wpmOut').textContent=num('wpm')+' сл/мин';$('fontOut').textContent=num('font')+' px';$('levelOut').textContent=num('level');
   $('speed').textContent=num('wpm')+' сл/мин';
+  $('follow').hidden=mode!=='voice';
   $('tune').hidden=mode!=='voice';
   $('slower').textContent=mode==='voice'?'−5':'− Темп';
   $('faster').textContent=mode==='voice'?'+5':'Темп +';
@@ -731,7 +1008,8 @@ function update(){
   if(phase==='edit')typeset();
   estimate();
   let l=lines[0];
-  for(const id of ['tones','camera','practice','floating'])$(id).disabled=!l||phase==='loading';
+  for(const id of ['tones','camera','practice','floating'])$(id).disabled=!l||phase==='loading'||scanning;
+  $('scan').disabled=$('mic').disabled=$('tune').disabled=phase==='loading'||scanning;
   $('clear').textContent=script.value?'Очистить':'Пример';
 }
 function parseEdit(){
@@ -739,7 +1017,11 @@ function parseEdit(){
   blocks=parseText(script.value).map(b=>existing.get(b.text)||b);
   report('');save();update();
 }
-restore();selectRate();update();
+restore();selectRate();update();showWordState();
+$('sync').addEventListener('change',()=>{
+  showWordState();save();
+  if($('sync').value==='words')prepareWords();
+});
 script.addEventListener('input',parseEdit);
 script.addEventListener('focus',()=>{if(script.value===demo)script.select()});
 $('clear').onclick=()=>{script.value=script.value?'':demo;parseEdit();script.focus()};
@@ -784,13 +1066,14 @@ function copyOn(id,val){
 copyOn('copyText',()=>script.value);copyOn('copyLink',()=>webUrl);
 function page(el){for(let x of [screenEdit,studio,review])x.hidden=el!==x;window.scrollTo(0,0)}
 function releaseMedia(){
+  wordsSession?.stop();wordsSession=null;dragging=null;clearProbe();
   clearVoice();clearTimeout(stopTimer);clearTimeout(warningTimer);cancelAnimationFrame(raf);raf=0;releaseLock?.release().catch(()=>{});releaseLock=null;
 
   if(ctx){ctx.close().catch(()=>{});ctx=null}
   if(stream)stream.getTracks().forEach(t=>{t.onended=t.onmute=t.onunmute=null;t.stop()});
   stream=null;feed.srcObject=null;feed.hidden=true;
 }
-function toEdit(){script.readOnly=false;$('camera').innerHTML='<svg><use href="#cam"/></svg>Открыть фронтальную камеру';try{if(tg?.isOrientationLocked)tg.unlockOrientation()}catch{}attempt++;releaseMedia();phase='edit';reading=recording=false;protect(false);page(screenEdit);update()}
+function toEdit(){take=null;learning=false;script.readOnly=false;$('camera').innerHTML='<svg><use href="#cam"/></svg>Открыть фронтальную камеру';try{if(tg?.isOrientationLocked)tg.unlockOrientation()}catch{}attempt++;releaseMedia();phase='edit';reading=recording=false;protect(false);page(screenEdit);update()}
 function endStream(){
   if(!['ready','running','countdown'].includes(phase))return;
   if(recording){wasCut=true;finish()}else{toEdit();report('Камера или микрофон отключены. Открой съёмку ещё раз.')}
@@ -826,8 +1109,8 @@ function deadline(promise,ms,message,onLate){
   const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(Error(message))},ms)});
   return Promise.race([Promise.resolve(promise).then(value=>{if(expired)onLate?.(value);return value}),timeout]).finally(()=>clearTimeout(timer));
 }
-async function accessMedia(my){
-  const audio={noiseSuppression:{ideal:true},echoCancellation:{ideal:false},autoGainControl:{ideal:false}};
+async function accessMedia(my,retry=false){
+  const audio=audioSpec();
   const mobile=/iPhone|iPad|Android/i.test(navigator.userAgent)||navigator.maxTouchPoints>1;
   const side=mobile?{exact:facing}:{ideal:facing};
   const options=practice?[false]:[{...constraints(true),facingMode:side},{...constraints(),facingMode:side},
@@ -838,6 +1121,10 @@ async function accessMedia(my){
     try{
       const media=await deadline(navigator.mediaDevices.getUserMedia({audio,video}),30000,
         'Камера не ответила. Проверь разрешения и открой ещё раз.',m=>m.getTracks().forEach(t=>t.stop()));
+      if(my!==attempt){stopTracks(media);throw Error('Отменено')}
+      const route=await inspectInput(media,audio,retry);
+      if(my!==attempt){stopTracks(media);throw Error('Отменено')}
+      if(route.retry){stopTracks(media);return accessMedia(my,true)}
       if(video){
         const track=media.getVideoTracks()[0],s=track?.getSettings?.()||{};
         if(!track||s.facingMode&&s.facingMode!==facing){
@@ -850,14 +1137,16 @@ async function accessMedia(my){
       }
       return media;
     }catch(e){
+      if(audio.deviceId&&(e.constraint==='deviceId'||e.name==='NotFoundError'))throw Error(missingMic);
       error=e;if(!['OverconstrainedError','ConstraintNotSatisfiedError','TypeError','NotFoundError'].includes(e.name))throw e;
     }
   }
+  if(audio.deviceId)throw Error(missingMic);
   throw error;
 }
 async function startStudio(isPractice){
-  if(!lines.length||!['edit','ready'].includes(phase))return;
-  report('');releaseMedia();phase='loading';practice=isPractice;streamNote='';format='';pos=0;beat=wait=0;reading=false;ended=false;wasCut=false;gate=new SpeechPulse();detected=mode!=='voice';
+  if(scanning||!lines.length||!['edit','ready'].includes(phase))return;
+  report('');releaseMedia();cursor.reset();$('routeWarning').hidden=true;phase='loading';practice=isPractice;streamNote='';format='';pos=0;beat=wait=0;reading=false;ended=false;wasCut=false;gate=new SpeechPulse();detected=mode!=='voice';
   sessionMode=mode;windowStart=-1;tapeY=0;moveNow=true;meterLast=-1;cameraInfo='';clockSecond=-1;voiceProblem=false;$('restartMic').hidden=true;
   script.readOnly=true;rec.disabled=true;$('flip').disabled=true;
   $('switchMode').hidden=true;$('format').classList.remove('lower');
@@ -866,12 +1155,15 @@ async function startStudio(isPractice){
   try{
     if(!practice&&tg?.initData&&tg.isVersionAtLeast('8.0')){try{if(!tg.isFullscreen)tg.requestFullscreen();tg.lockOrientation()}catch{}}
     if(needMic&&!navigator.mediaDevices?.getUserMedia)throw Error('Камера или микрофон здесь недоступны. Открой страницу в Safari либо выбери репетицию по времени.');
+    if(mode==='voice'&&$('sync').value==='words')prepareWords();
     if(mode==='voice'){
       if(!(window.AudioContext||window.webkitAudioContext))throw Error('Здесь нет доступа к анализу звука. Открой суфлёр в Safari или выбери «По времени».');
       ctx=new (window.AudioContext||window.webkitAudioContext)();
       ctx.resume().catch(()=>{});
     }
     if(needMic){
+      await refreshInputs();
+      if(my!==attempt)return;
       const media=await accessMedia(my);
       if(my!==attempt){media.getTracks().forEach(t=>t.stop());return}
       stream=media;
@@ -902,7 +1194,7 @@ async function startStudio(isPractice){
     controls();paint(0);last=performance.now();raf=requestAnimationFrame(loop);
   }catch(e){
     if(my!==attempt)return;
-    toEdit();
+    learning=false;toEdit();
     report(({NotAllowedError:'Доступ не выдан. Разреши микрофон и камеру в настройках Telegram или открой ссылку в Safari.',NotFoundError:'Не нашёл камеру или микрофон. Попробуй репетицию по времени.',NotReadableError:'Камера занята. Закрой другие приложения с камерой и попробуй снова.'})[e.name]||e.message||'Не удалось открыть камеру. Попробуй Safari.');
   }finally{if(my===attempt||phase==='edit'){$('camera').innerHTML='<svg><use href="#cam"/></svg>Открыть фронтальную камеру';update()}}
 }
@@ -917,14 +1209,17 @@ function controls(){
   $('scrollOn').disabled=!run;$('scrollOn').hidden=sessionMode==='hand';
   put('format',phase==='ready'?cameraInfo:format);
   $('scrollOn').textContent=ended?'↺':reading?'Ⅱ':'▶';$('scrollOn').setAttribute('aria-label',ended?'Текст сначала':reading?'Пауза текста':'Продолжить текст');
+  $('inputTools').hidden=phase!=='ready'||!stream;
+  $('listenTest').hidden=!window.MediaRecorder;
   $('clock').classList.toggle('on',recording);
 }
 function moveTo(to){
+  cursor.reset();wordsSession?.reset();
   pos=Math.max(0,Math.min(lines.length-1,to));beat=wait=0;ended=false;moveNow=true;if(phase==='running')reading=true;controls();paint(0);
 }
 $('prev').onclick=()=>moveTo(pos-1);$('forward').onclick=()=>moveTo(pos+1);$('again').onclick=()=>moveTo(lines[pos].start);
 $('scrollOn').onclick=()=>{if(ended)moveTo(0);else reading=!reading;controls()};
-function stepTempo(n){$('wpm').value=num('wpm')+n*5;setRate();switches();save()}
+function stepTempo(n){cursor.ratio=1;cursor.debt=0;$('wpm').value=num('wpm')+n*5;setRate();switches();save()}
 $('slower').onclick=()=>stepTempo(-1);$('faster').onclick=()=>stepTempo(1);
 $('leave').onclick=()=>{if(phase==='ready')toEdit()};
 function resumeAudio(){
@@ -945,7 +1240,12 @@ function micPacket(data){
   }
   detected=gate.step(data,num('level'));
   $('meter').classList.toggle('heard',detected);
-  if(phase==='running'&&sessionMode==='voice'&&reading&&detected&&gate.motion>0)readFrame(.032*gate.motion);
+  if(phase==='running'&&sessionMode==='voice'&&reading&&!dragging){
+    cursor.packet(lines,pos,beat,gate,$('sync').value!=='steady');
+    if(data.pcm)wordsSession?.feed(data.pcm);
+    if(detected&&gate.motion>0)readFrame(.032*gate.motion);
+    if(take)sampleTiming(now);
+  }
 }
 async function attachVoice(path=0){
   clearVoice();
@@ -1007,19 +1307,24 @@ function paint(dt){
   // the interpolation on silence so even the last line stays readable.
   const location=pos+beat/l.words.length;
   const voice=sessionMode==='voice';
+  // Open a longer preview near the tail, while there are still lines to read.
+  const room=num('lineCount')||(voice?(lines.length-pos<=9?7:cursor.look):5);
+  if(tape.dataset.room!==String(room)){
+    tape.dataset.room=String(room);$('window').style.setProperty('--room',String(room+.4));
+  }
   const targetY=voice
     ? (pos===0 ? -.2*(1-Math.min(1,beat)) : voicePosition(lines,pos,beat))
     : Math.min(lines.length-1,location-.48*Math.min(1,location));
   // Ease up through the top padding on the first line so the motion
   // starts with speech without scrolling the beginning out of sight.
   if(moveNow){tapeY=voice&&pos===0 ? -.2 : pos;moveNow=false}
-  else if((reading||ended)&&detected&&sessionMode!=='hand'){
+  else if(!dragging&&(reading||ended)&&detected&&sessionMode!=='hand'){
     const distance=Math.max(0,targetY-tapeY);
     // Avoid a fixed line-rate limit. One-word lines at high speed would
     // eventually overrun the render window and leave a blank screen.
     const rate=voice?Math.max(1,gate.speed):1;
     const softLimit=Math.max(2.1,num('wpm')/60*rate*1.15)+Math.max(0,distance-.85)*6;
-    tapeY+=Math.min(distance*(1-Math.exp(-dt/(voice ? .082 : .135))),dt*softLimit);
+    tapeY+=Math.min(distance*(1-Math.exp(-dt/(voice ? .118 : .135))),dt*softLimit);
   }
   const transform='translate3d(0,'+((windowStart-tapeY+.13)*1.26*num('font')).toFixed(2)+'px,0)';
   if(tape.style.transform!==transform)tape.style.transform=transform;
@@ -1029,13 +1334,32 @@ function paint(dt){
   const needsMic=voiceProblem&&sessionMode==='voice'&&phase!=='stopping';
   if($('restartMic').hidden===needsMic)$('restartMic').hidden=!needsMic;
   if(voiceProblem&&sessionMode==='voice')s=ctx?.state!=='running'?'Коснись экрана для микрофона':'Нет звука с микрофона';
+  if(phase==='ready'&&sessionMode==='voice'&&$('sync').value==='words')s+=' · '+wordStatus();
+  if(learning&&phase==='ready')s='Репетиция · прочитай и нажми стоп';
   put('status',s);
   const hide=!(sessionMode==='voice'&&voiceProblem&&phase==='running');
   if($('switchMode').hidden!==hide)$('switchMode').hidden=hide;
 }
 studio.addEventListener('pointerdown',resumeAudio);
+const panel=$('window');
+panel.addEventListener('pointerdown',e=>{
+  if(!['running','ready'].includes(phase)||dragging||e.isPrimary===false)return;
+  dragging={id:e.pointerId,y:e.clientY,from:pos,last:pos,reading};
+  panel.setPointerCapture?.(e.pointerId);
+});
+panel.addEventListener('pointermove',e=>{
+  if(!dragging||dragging.id!==e.pointerId)return;
+  const to=clamp(dragging.from+Math.round((dragging.y-e.clientY)/(num('font')*1.26)),0,lines.length-1);
+  if(to!==dragging.last){
+    dragging.last=to;moveTo(to);reading=dragging.reading||ended;controls();
+  }
+});
+function releaseDrag(e){
+  if(dragging?.id===e.pointerId)dragging=null;
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])panel.addEventListener(type,releaseDrag);
 $('switchMode').onclick=()=>{
-  clearVoice();sessionMode='timer';detected=true;voiceProblem=false;reading=!ended;
+  wordsSession?.stop();wordsSession=null;clearVoice();sessionMode='timer';detected=true;voiceProblem=false;reading=!ended;
   $('meter').hidden=true;$('switchMode').hidden=true;controls();
 };
 function advance(){
@@ -1043,20 +1367,13 @@ function advance(){
   else{pos++;beat=0}
 }
 function readFrame(dt){
-  if(!reading||sessionMode==='hand'||!detected)return;
+  if(!reading||dragging||sessionMode==='hand'||!detected)return;
   const l=lines[pos];
   if(sessionMode==='timer'&&wait>0){
     wait=Math.max(0,wait-dt);if(!wait)advance();return;
   }
-  let pace=num('wpm')/60;
-  if(sessionMode==='voice'){
-    const index=Math.min(l.weights.length-1,Math.floor(beat));
-    const closing=lines[pos+1]?.group!==l.group && l.words.length-beat<=1.5;
-    const factor=gate.speed/l.weights[index];
-    // Never accelerate through the final words of a sentence.
-    pace=Math.min(5.5,pace*clamp(factor,.81,closing ? 1 : 1.10));
-  }
-  beat+=pace*dt;
+  const pace=num('wpm')/60;
+  beat+=sessionMode==='voice'?cursor.advance(pace,dt,gate,$('sync').value!=='steady'):pace*dt;
   if(beat<l.words.length)return;
   const rest=beat-l.words.length;beat=l.words.length;
   if(sessionMode==='timer'&&l.pause)wait=l.pause;
@@ -1085,9 +1402,10 @@ function recorderFor(media){
   const {width,height,fps}=videoDetails(media.getVideoTracks()[0]);
   const base=width*height>=7500000?44000000:width*height>=1800000?15000000:7500000;
   const bits=Math.round(base*(fps>40?1.5:1));
-  try{return new MediaRecorder(media,{...(type?{mimeType:type}:{}),videoBitsPerSecond:bits})}catch{return new MediaRecorder(media)}
+  try{return new MediaRecorder(media,{...(type?{mimeType:type}:{}),videoBitsPerSecond:bits,audioBitsPerSecond:192000})}catch{return new MediaRecorder(media)}
 }
 function begin(){
+  if(stream&&!checkBeforeRecording()){phase='ready';$('count').hidden=true;protect(false);controls();return}
   $('count').hidden=true;streamNote='';clockSecond=-1;
   if(!practice){
     const data=[];const my=attempt;
@@ -1120,10 +1438,15 @@ function begin(){
     }catch{recorder=null;phase='ready';streamNote='Не удалось записать. Выбери 720p или Safari.';protect(false);controls();return}
   }
   beginTime=performance.now();phase='running';reading=true;controls();
+  cursor.reset();
+  if(sessionMode==='voice'&&$('sync').value==='words')wordsSession=followWords(lines,cursor,()=>lines[pos].offset+beat);
+  if(learning)take={start:beginTime,points:[],text:script.value};
 }
 function finish(){
   if(phase==='countdown'){$('count').hidden=true;phase='ready';protect(false);controls();return}
   if(phase!=='running')return;
+  wordsSession?.stop();wordsSession=null;
+  if(learning&&practice){finishTiming();return}
   if(practice){phase='ready';reading=false;moveTo(0);$('clock').textContent='00:00';return}
   clearVoice();phase='stopping';reading=false;rec.disabled=true;$('status').textContent='Готовлю видео…';
   const writer=recorder;
@@ -1155,23 +1478,60 @@ $('return').onclick=()=>{
 };
 window.addEventListener('beforeunload',event=>{if(recording||savedClip){event.preventDefault();event.returnValue=''}});
 document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)clearProbe();
   if(document.hidden&&phase==='countdown')finish();
   if(document.hidden&&practice&&phase==='running'){reading=false;controls()}
   if(document.hidden&&phase==='running'&&!practice){wasCut=true;finish()}
   if(!document.hidden&&['ready','running'].includes(phase)){keepAwake();if(ctx)ctx.resume().catch(()=>{})}
 });
 window.addEventListener('pagehide',()=>{if(recording)finish();if(phase!=='stopping'&&phase!=='review')toEdit()});
-$('floating').onclick=()=>{
-  $('movieNote').textContent='Темп · '+num('wpm')+' слов в минуту';
-  $('make').disabled=false;$('make').hidden=false;$('pip').showModal()
+// Only script progress and elapsed time are used. No rehearsal audio is stored.
+function sampleTiming(now){
+  const progress=lines[pos].offset+beat,points=take.points;
+  if(!detected||progress<=0)return;
+  if(!points.length){take.start=now;points.push([0,0])}
+  const [last,ms]=points.at(-1);
+  if(progress>last&&now-take.start-ms>=65)points.push([progress,now-take.start]);
+}
+function finishTiming(){
+  const points=take?.points||[],words=lines.at(-1).offset+lines.at(-1).words.length;
+  const covered=points.at(-1)?.[0]||0;
+  const enough=covered>=words*.76&&points.length>=3;
+  if(enough){
+    const scale=words/covered;
+    timing={text:script.value,points:points.map(([x,ms])=>[x*scale,ms])};
+  }
+  toEdit();openCinema();
+  put('movieNote',enough?'Ритм сохранён для этого сценария. Подготовь текст.':'Прочитай сценарий целиком, затем нажми стоп. Можно повторить.');
+}
+function cinemaOptions(){
+  const use=$('movieTiming').value==='take';
+  $('movieRate').parentElement.hidden=use;
+  put('movieWpm',num('movieRate')+' сл/мин');
+}
+function openCinema(){
+  const learned=timing&&timing.text===script.value;
+  $('movieTiming').options[1].disabled=!learned;
+  $('movieTiming').value=learned?'take':'normal';
+  $('movieRate').value=num('wpm');
+  $('movieOptions').hidden=false;cinemaOptions();
+  $('goSafari').hidden=!(tg?.initData||location.hash.includes('tgWebApp'));
+  put('movieNote','');$('make').disabled=false;$('make').hidden=false;$('pip').showModal();
+}
+$('movieTiming').onchange=cinemaOptions;$('movieRate').oninput=cinemaOptions;
+$('floating').onclick=openCinema;
+$('rehearse').onclick=()=>{
+  $('pip').close();learning=true;mode='voice';selectRate();update();
+  return startStudio(true);
 };
 $('make').onclick=async()=>{
   const aborter=new AbortController();work=aborter;
-  $('make').disabled=true;$('movieNote').textContent='Готовлю текст…';
+  $('movieOptions').hidden=true;$('make').disabled=true;$('movieNote').textContent='Готовлю текст…';
   try{
     const compact=makeLines(blocks,32,390,s=>s.length*17.5);
-    const blob=await produceCues(compact,num('wpm'),(n,total)=>$('movieNote').textContent='Готовлю текст · '+Math.floor(100*n/total)+'%',aborter.signal);
-    if(aborter.signal.aborted)return;
+    const marks=$('movieTiming').value==='take'?timing?.points:null;
+    const blob=await produceCues(compact,num('movieRate'),(n,total)=>$('movieNote').textContent='Готовлю текст · '+Math.floor(100*n/total)+'%',aborter.signal,marks);
+    if(aborter.signal.aborted||work!==aborter)return;
     movieUrl=URL.createObjectURL(blob);
     $('savePip').href=movieUrl;$('savePip').hidden=false;$('make').hidden=true;
     movie.onloadedmetadata=()=>{
@@ -1180,7 +1540,7 @@ $('make').onclick=async()=>{
     };
     movie.onerror=()=>{$('movieNote').textContent='Этот плеер не открыл видео. Попробуй Safari или скачай подсказки.'};
     movie.hidden=false;movie.src=movieUrl;movie.load()
-  }catch(e){if(!aborter.signal.aborted){$('movieNote').textContent=e.message||'Попробуй открыть в Safari.';$('make').disabled=false}}
+  }catch(e){if(!aborter.signal.aborted){$('movieOptions').hidden=false;$('movieNote').textContent=e.message||'Попробуй открыть в Safari.';$('make').disabled=false}}
 };
 $('showPip').onclick=async()=>{
   try{
@@ -1198,6 +1558,188 @@ $('pip').addEventListener('close',()=>{
   movie.removeAttribute('src');movie.load();if(movieUrl)URL.revokeObjectURL(movieUrl);movieUrl=null;
   $('savePip').removeAttribute('href');movie.hidden=$('savePip').hidden=$('showPip').hidden=true;
 });
+
+// Both the recorder and voice follower use the same physical audio track.
+// The microphone menu never opens a second input during a take.
+const micMenu=$('mic');
+let inputs=[],micChoice='',wantedName='',activeId='',activeName='',probeSession=null;
+try{
+  const pref=JSON.parse(localStorage.getItem('vkadre.input')||'{}');
+  if(typeof pref.id==='string')micChoice=pref.id;
+  if(typeof pref.name==='string')wantedName=pref.name;
+}catch{}
+function external(input){
+  return !!input&&/(?:usb|цифров|внешн|external|dji|r[oø]de|wireless (?:go|me|pro|micro)|hollyland|lark|saramonic|shure|sennheiser|zoom h\d|boya|comica|maono|fifine|focusrite|type.c)/iu.test(input.label||'');
+}
+const stopTracks=m=>m?.getTracks().forEach(t=>t.stop());
+function chosenInput(){
+  if(micChoice==='system')return null;
+  if(micChoice)return inputs.find(x=>x.deviceId===micChoice)||{deviceId:micChoice,label:wantedName};
+  return inputs.find(x=>external(x)&&!['default','communications'].includes(x.deviceId));
+}
+function chooseMic(id){
+  micChoice=id;wantedName=inputs.find(x=>x.deviceId===id)?.label||'';
+  try{localStorage.setItem('vkadre.input',JSON.stringify({id,name:wantedName}))}catch{}
+  fillInputs();
+}
+function audioSpec(){
+  const choice=chosenInput();
+  return {...(choice?{deviceId:{exact:choice.deviceId}}:{}),sampleRate:{ideal:48000},
+    echoCancellation:{ideal:false},autoGainControl:{ideal:false},noiseSuppression:{ideal:false}};
+}
+function micMessage(text){
+  put('micNote',text);$('micNote').hidden=!text;
+}
+function fillInputs(){
+  const opts=[['','Авто · приоритет USB'],['system','Как в системе']];
+  for(const x of inputs)opts.push([x.deviceId,x.label]);
+  if(micChoice&&!opts.some(([id])=>id===micChoice))opts.push([micChoice,(wantedName||'Микрофон')+' · недоступен']);
+  micMenu.replaceChildren();$('inputList').replaceChildren();
+  for(const [id,label] of opts){
+    micMenu.add(new Option(label,id));
+    const b=document.createElement('button');b.className='wide';b.type='button';
+    b.textContent=label;b.setAttribute('aria-pressed',String(id===micChoice));
+    b.onclick=()=>{
+      if(phase!=='ready')return;
+      chooseMic(id);$('micDialog').close();startStudio(practice);
+    };
+    $('inputList').append(b);
+  }
+  micMenu.value=micChoice;
+}
+async function refreshInputs(){
+  if(!navigator.mediaDevices?.enumerateDevices)return;
+  try{
+    const list=await deadline(navigator.mediaDevices.enumerateDevices(),2000,'Нет списка');
+    const next=list.filter(x=>x.kind==='audioinput'&&x.deviceId)
+      .map((x,i)=>({deviceId:x.deviceId,label:x.label||'Микрофон '+(i+1)}));
+    inputs=next;
+    // Some WebViews rotate identifiers between permissions. Only re-bind a
+    // saved selection to a single unambiguous non-generic device label.
+    if(micChoice&&micChoice!=='system'&&!inputs.some(x=>x.deviceId===micChoice)&&wantedName&&!/^Микрофон \d+$/.test(wantedName)){
+      const same=inputs.filter(x=>x.label===wantedName);
+      if(same.length===1)chooseMic(same[0].deviceId);
+    }
+    fillInputs();
+  }catch{}
+}
+function currentInput(track){
+  const settings=track?.getSettings?.()||{};
+  const match=inputs.find(x=>x.deviceId===settings.deviceId);
+  return {id:settings.deviceId||'',label:track?.label||match?.label||'',sampleRate:settings.sampleRate||0};
+}
+const missingMic='Выбранный микрофон недоступен. Подключи приёмник, нажми «Найти» и выбери вход. На iPhone проверь «Аудиовход» в Пункте управления.';
+function validateRoute(track,audio){
+  const device=currentInput(track),exact=audio.deviceId?.exact;
+  if(!track||track.readyState==='ended')throw Error(missingMic);
+  if(exact){
+    const requested=inputs.find(x=>x.deviceId===exact);
+    const alias=exact==='default'||exact==='communications';
+    if(!alias&&device.id&&device.id!==exact)throw Error('Система выбрала другой вход. '+missingMic);
+    if(!device.id&&(!requested||!device.label||requested.label!==device.label))throw Error('Не удалось подтвердить вход. '+missingMic);
+    if(external(requested)&&device.label&&!external(device)&&/built.in|встроен|iphone microphone|микрофон iphone/i.test(device.label))throw Error(missingMic);
+  }
+  return device;
+}
+async function inspectInput(media,audio,retry){
+  try{
+    await refreshInputs();
+    const track=media.getAudioTracks()[0];
+    const device=validateRoute(track,audio);
+    const auto=chosenInput();
+    if(!retry&&!micChoice&&!audio.deviceId&&auto&&device.id!==auto.deviceId&&device.label!==auto.label)return {retry:true};
+    activeId=device.id;activeName=device.label;
+    const name=activeName||'Вход системы · проверь звук';
+    put('source',name+' ▾');$('source').title=name;
+    put('activeMic','Сейчас · '+name+(device.sampleRate?' · '+(device.sampleRate/1000)+' кГц':''));
+    if(!external(device)&&!micChoice&&/iphone|ipad/i.test(navigator.userAgent))routeNote('USB-вход не подтверждён. Проверь звук перед записью.');
+    else routeNote('');
+    return {retry:false};
+  }catch(e){stopTracks(media);throw e}
+}
+function routeNote(msg){$('routeWarning').hidden=!msg;put('routeWarning',msg)}
+function checkBeforeRecording(){
+  const t=stream?.getAudioTracks()[0];
+  try{
+    const actual=validateRoute(t,activeId?{deviceId:{exact:activeId}}:{});
+    if(t.muted||activeName&&actual.label&&activeName!==actual.label)throw Error();
+    return true;
+  }catch{
+    routeNote('Вход изменился. Выбери микрофон ещё раз и проверь звук.');return false;
+  }
+}
+function describeInputs(){
+  const device=chosenInput();
+  micMessage(device&&inputs.includes(device)?'Выбран вход · '+device.label:
+    device?missingMic:micChoice==='system'?'Используется вход системы.':
+    'USB-микрофон не определён по имени. Выбери вход вручную или проверь «Аудиовход» в Пункте управления.');
+}
+micMenu.onchange=()=>{chooseMic(micMenu.value);describeInputs()};
+$('scan').onclick=async()=>{
+  if(scanning||phase!=='edit')return;
+  scanning=true;$('scan').disabled=true;micMessage('Ищу микрофоны…');
+  let media;
+  update();
+  try{
+    media=await deadline(navigator.mediaDevices.getUserMedia({audio:true,video:false}),25000,'Нет ответа',stopTracks);
+    await refreshInputs();describeInputs();
+  }catch{micMessage('Разреши микрофон. Если входы скрыты, открой суфлёр в Safari.')}
+  finally{stopTracks(media);scanning=false;$('scan').disabled=false;update()}
+};
+$('source').onclick=()=>{if(phase==='ready'){$('micDialog').showModal();refreshInputs()}};
+$('fresh').onclick=async()=>{
+  await refreshInputs();put('activeMic','Сейчас · '+(activeName||'Вход системы')+' · Входов в списке '+inputs.length);
+};
+navigator.mediaDevices?.addEventListener?.('devicechange',async()=>{
+  if(scanning)return;
+  await refreshInputs();
+  if(phase==='edit')describeInputs();
+  if(!stream)return;
+  const device=currentInput(stream.getAudioTracks()[0]);
+  if(activeId&&device.id&&activeId!==device.id||activeName&&device.label&&activeName!==device.label||
+    activeId&&inputs.length&&!inputs.some(x=>x.deviceId===activeId)){
+    routeNote('Аудиовход изменился. Проверь звук.');
+  }else if(phase==='ready'&&chosenInput()?.deviceId&&chosenInput().deviceId!==device.id){
+    routeNote('Найден другой микрофон. Выбери его перед записью.');
+  }
+});
+function clearProbe(){
+  const s=probeSession;probeSession=null;
+  if(!s)return;
+  clearTimeout(s.timer);clearTimeout(s.watch);
+  if(s.writer?.state==='recording')try{s.writer.stop()}catch{}
+  const player=$('sample');player.pause();player.removeAttribute('src');player.load();player.hidden=true;
+  if(s.url)URL.revokeObjectURL(s.url);
+}
+$('listenTest').onclick=()=>{
+  if(phase!=='ready'||!stream||!checkBeforeRecording())return;
+  clearProbe();put('probeMic',activeName||'Аудиовход системы');put('probeStatus','');
+  $('probe').disabled=false;$('soundDialog').showModal();
+};
+$('soundDialog').addEventListener('close',clearProbe);
+$('probe').onclick=()=>{
+  if(phase!=='ready'||!stream)return;
+  clearProbe();const s=probeSession={},data=[];
+  const fail=()=>{if(probeSession===s){clearProbe();put('probeStatus','Проба недоступна. Сними короткий дубль для проверки.');$('probe').disabled=false}};
+  try{
+    const sound=new MediaStream(stream.getAudioTracks());
+    const type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(f=>MediaRecorder.isTypeSupported?.(f));
+    const writer=s.writer=new MediaRecorder(sound,{...(type?{mimeType:type}:{}),audioBitsPerSecond:192000});
+    writer.ondataavailable=e=>{if(e.data?.size)data.push(e.data)};
+    writer.onerror=fail;
+    writer.onstop=()=>{
+      if(probeSession!==s)return;
+      if(!data.length)return fail();
+      clearTimeout(s.timer);clearTimeout(s.watch);
+      s.url=URL.createObjectURL(new Blob(data,{type:data[0].type||writer.mimeType||type}));
+      $('sample').src=s.url;$('sample').hidden=false;$('probe').disabled=false;
+      put('probeStatus','Нажми ▶ и проверь звук.');put('probe','Повторить пробу');
+    };
+    writer.start();put('probeStatus','Идёт запись · 4 с');$('probe').disabled=true;
+    s.timer=setTimeout(()=>{if(writer.state==='recording')writer.stop()},4000);s.watch=setTimeout(fail,9000);
+  }catch{fail()}
+};
+fillInputs();
 
 // One local reading measures speech time, excluding silence. No raw audio,
 // transcript or calibration passage is persisted with the user's draft.
@@ -1241,17 +1783,18 @@ function measuredRate(wordCount,seconds){
       s.context=new (window.AudioContext||window.webkitAudioContext)();
       s.context.resume().catch(()=>{});
       const media=await deadline(navigator.mediaDevices.getUserMedia({
-        audio:{noiseSuppression:{ideal:true},echoCancellation:{ideal:false},autoGainControl:{ideal:false}},video:false
+        audio:audioSpec(),video:false
       }),25000,'Нет доступа к микрофону',m=>m.getTracks().forEach(t=>t.stop()));
       if(current!==s){media.getTracks().forEach(t=>t.stop());return}
       s.stream=media;
+      validateRoute(media.getAudioTracks()[0],audioSpec());
       const fail=()=>{if(current===s)reset('Звук прервался. Попробуй ещё раз.')};
       s.input=makeVoiceInput(s.context,media,data=>{
         if(current!==s)return;
         s.frames++;
         const speech=s.detector.step(data,num('level'));
         if(speech){
-          s.heard=true;s.seconds+=.032*s.detector.motion*s.detector.speed;
+          s.heard=true;s.seconds+=.032*s.detector.motion*($('sync').value==='steady'?1:s.detector.speed);
           if(action.disabled)action.disabled=false;
         }
         put('tuneStatus',speech?'Слышу речь':s.heard?'Пауза':'Можно читать');
@@ -1324,6 +1867,44 @@ if(new URLSearchParams(location.search).get('check')==='voice'){
       out.textContent=[frames>duration*25&&loud&&!failed?'Сигнал получен':'Проверь аудиопоток',audio.sampleRate+' Гц',frames+' блоков',voiced+' с речью','Начал речи '+starts,'Остановок '+stops,'Пауза до '+(longest*.032).toFixed(2)+' с'].join(' · ');
     }catch(e){out.textContent='Ошибка проверки. '+e.message}
     finally{input?.clean();signal?.disconnect();audio?.close().catch(()=>{});start.disabled=false}
+  };
+}
+
+// Local test for the optional recognizer. The input never leaves the browser.
+if(new URLSearchParams(location.search).get('check')==='words'){
+  const panel=document.createElement('section');
+  panel.innerHTML='<h2>Проверка словаря</h2><p class="hint">Выбери короткую запись на русском. Проверка проходит на устройстве, без камеры и микрофона.</p><input aria-label="Запись на русском" style="width:100%" type="file" accept="audio/*"><button class="wide">Проверить слова</button><p role="status" class="hint"></p><p id="heardTest"></p>';
+  screenEdit.before(panel);panel.className='page';screenEdit.hidden=true;
+  const input=panel.querySelector('input'),go=panel.querySelector('button'),out=panel.querySelector('[role=status]');
+  go.onclick=async()=>{
+    let decoder,recog;go.disabled=true;out.textContent='Загружаю словарь…';put('heardTest','');
+    try{
+      await prepareWords();
+      if(!speechModel)throw Error('Словарь не загрузился.');
+      const file=input.files?.[0];
+      if(!file){out.textContent='Словарь готов.';return}
+      if(file.size>10485760)throw Error('Выбери файл до 10 МБ.');
+      decoder=new OfflineAudioContext(1,16000,16000);
+      const audio=await decoder.decodeAudioData(await file.arrayBuffer());
+      const pcm=audio.getChannelData(0).subarray(0,16000*60);
+      recog=new speechModel.KaldiRecognizer(16000);
+      let words='',total=0;
+      const run=new Promise((resolve,reject)=>{
+        function receive(m){
+          total++;const value=m.result?.text;
+          if(value)words+=value+' ';
+          put('heardTest',words+(m.result?.partial||''));
+          if(total>=Math.ceil(pcm.length/4096)+1)resolve();
+        }
+        recog.on('partialresult',receive);recog.on('result',receive);recog.on('error',()=>reject(Error('Ошибка чтения')));
+        for(let i=0;i<pcm.length;i+=4096)recog.acceptWaveformFloat(pcm.subarray(i,i+4096),16000);
+        recog.retrieveFinalResult();
+      });
+      out.textContent='Слушаю запись…';
+      await deadline(run,60000,'Обработка остановлена');
+      out.textContent='Готово · '+russianWords(words).length+' сл.';
+    }catch(e){out.textContent=e.message}
+    finally{go.disabled=false;try{recog?.remove()}catch{}}
   };
 }
 
