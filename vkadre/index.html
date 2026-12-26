@@ -68,8 +68,7 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 #feed{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 #prompt{padding:calc(var(--top) + 8px) 15px 26px;background:linear-gradient(#000e 0%,#000b 75%,transparent);width:100%}
 #prompt{text-align:center;--row:calc(var(--size) * 1.26);padding-bottom:12px}
-#window{height:min(calc(var(--row) * 4.65),32dvh);overflow:hidden;mask-image:linear-gradient(transparent,#000 5%,#000 70%,#000d 88%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 70%,#000d 88%,transparent)}
-#tape{font:680 var(--size)/var(--row) -apple-system,system-ui,sans-serif;font-variant-ligatures:none;letter-spacing:-.02em;text-shadow:0 1px 7px #000c;white-space:nowrap;will-change:transform}
+#tape{font:680 var(--size)/var(--row) -apple-system,system-ui,sans-serif;font-variant-ligatures:none;letter-spacing:-.02em;text-shadow:0 1px 7px #000c;white-space:nowrap;font-kerning:normal}
 #tape>div{height:var(--row)}
 #meter{height:4px;border-radius:9px;background:#ffffff30;overflow:hidden;width:108px;margin:8px auto}
 #meter div{height:100%;background:#b1bab6;transform-origin:left;transform:scaleX(0)}
@@ -107,7 +106,7 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 @media(max-width:375px){#camera{font-size:15px}#outside{font-size:12px}#edit header{margin-bottom:6px}.page{padding-inline:14px}#tabs button{font-size:13px}}
 @media(max-height:720px){#edit header{margin-bottom:6px}textarea{height:105px}#tabs{margin-top:8px}.paper{margin-block:6px 9px}}
 @media(max-width:360px){#palette{gap:5px}#palette span{font-size:12px;gap:6px}.capture select{font-size:15px;padding-inline:6px}}
-@media(orientation:landscape) and (max-height:440px){#window{height:min(calc(var(--row)*3),39dvh)}#prompt{padding-bottom:0}}
+@media(orientation:landscape) and (max-height:440px){#prompt{padding-bottom:0}}
 
 #tune{display:flex;color:var(--lime);font-size:14px;padding:0 4px;min-height:40px}
 #tune svg{width:18px}
@@ -115,11 +114,14 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 #tuneStatus:not(:empty){font-size:15px;color:var(--lime);margin-block:15px}
 #tempoDialog{max-height:90dvh}
 
-/* Keep controls below the reading area. The last hinted line is fully opaque. */
-#window{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
-height:min(calc(var(--row) * var(--room,5.4)),42dvh);transition:height .28s ease-out;
-mask-image:linear-gradient(transparent,#000 3%,#000 94%,transparent);
--webkit-mask-image:linear-gradient(transparent,#000 3%,#000 94%,transparent)}
+/* The preview has only two physical rows, even during a change. */
+#window{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;overflow:hidden}
+#tape{height:calc(var(--row)*var(--room,2));display:flex;flex-direction:column}
+#tape>div{flex:none;overflow:hidden;text-overflow:clip}
+#tape>div+div{opacity:.84}
+#tape .read{opacity:.62}
+#tape span{transition:opacity 120ms linear}
+@media (prefers-reduced-motion:reduce){#tape span{transition:none}}
 #window:active{cursor:grabbing}
 #follow,.inputRow,.rowChoice{font-size:14px;color:#d9dedb}
 #follow{margin:0 0 11px}#follow select,.rowChoice select{font-size:14px;color:white}
@@ -147,9 +149,9 @@ mask-image:linear-gradient(transparent,#000 3%,#000 94%,transparent);
 .capture{margin-bottom:10px}
 #prompt{flex-shrink:0}
 #dock{flex-shrink:0;padding-top:14px}
-@media(max-height:740px){#window{height:min(calc(var(--row) * var(--room,5.4)),38dvh)}#dock{padding-top:5px}.transport{margin-block:5px}}
-@media(max-height:500px) and (orientation:landscape){#window{height:min(calc(var(--row)*3.45),39dvh)}#inputTools{max-width:300px}#prompt{padding-bottom:0}}
-@media(prefers-reduced-motion:reduce){#window{transition:none}}
+@media(max-height:740px){#dock{padding-top:5px}.transport{margin-block:5px}}
+@media(max-height:500px) and (orientation:landscape){#inputTools{max-width:300px}#prompt{padding-bottom:0}}
+
 
 #usbTools{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:6px}
 #usbTools button{font-size:14px;padding:0 9px}
@@ -162,12 +164,19 @@ mask-image:linear-gradient(transparent,#000 3%,#000 94%,transparent);
 #routeNow{color:var(--lime)}
 #micNote{margin-top:-4px;overflow-wrap:anywhere}
 #routeWarning{background:#201c15e6;border-radius:10px;padding:7px 9px;overflow-wrap:anywhere}
-#studio:has(#usbTools:not([hidden])) #window{max-height:30dvh}
+
 @media(max-width:355px){#usbTools button{font-size:13px;padding:0 6px}}
 
 #probeMeter{margin:16px 0;color:#dde5e1;font-size:13px}
 .probeBar{overflow:hidden;height:9px;margin-top:8px;border-radius:9px;background:#373c39}
 #probeFill{background:var(--lime);height:100%;transform:scaleX(0);transform-origin:left;transition:transform 70ms linear}
+
+.audioChoice{margin:-4px 0 12px}
+#audioProfile{min-width:52%;color:var(--lime)}
+#probeAdvice,#storageNote{color:#ffda97;font-size:14px}
+#probePath{margin-top:-6px}
+#tape{font-family:-apple-system,system-ui,sans-serif}
+#prompt{background:linear-gradient(#000e,#000a calc(100% - 12px),transparent)}
 
 </style>
 <script>if(location.hash.includes('tgWebApp') || window.TelegramWebviewProxy){let s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';document.head.append(s)}</script>
@@ -204,6 +213,7 @@ mask-image:linear-gradient(transparent,#000 3%,#000 94%,transparent);
 <label>Частота кадров<select id="fps"><option value="24">24 кадра/с</option><option value="25">25 кадров/с</option><option value="30" selected>30 кадров/с</option><option value="60">60 кадров/с</option></select></label>
 </div>
 <div class="inputRow"><label for="mic">Микрофон</label><select id="mic"><option value="usb">Только USB</option><option value="" selected>Авто</option><option value="system">Как в системе</option></select><button type="button" id="scan">Найти</button></div>
+<div class="between rowChoice audioChoice"><label for="audioProfile">Звук</label><select id="audioProfile"><option value="clean">Чистый голос</option><option value="raw">Оригинал</option></select></div>
 <p id="micNote" class="hint" role="status" hidden></p>
 <div id="alert" role="alert" hidden></div><button id="retryBrowser" class="wide" hidden>Открыть в браузере ↗</button>
 <button class="main" id="camera"><svg><use href="#cam"/></svg>Открыть фронтальную камеру</button>
@@ -212,19 +222,19 @@ mask-image:linear-gradient(transparent,#000 3%,#000 94%,transparent);
 <label class="slider">Темп<input type="range" min="65" max="320" step="5" id="wpm" value="175"><output for="wpm" id="wpmOut"></output></label>
 <button id="tune" type="button"><svg><use href="#wave"/></svg>Подобрать мой темп</button>
 <label class="slider">Шрифт<input type="range" min="19" max="43" step="1" id="font" value="28"><output for="font" id="fontOut"></output></label>
-<div class="between rowChoice"><label for="lineCount">Строк на экране</label><select id="lineCount"><option value="0">Авто · 5–7</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+<div class="between rowChoice"><label for="lineCount">Строк под камерой</label><select id="lineCount"><option value="2">Две</option><option value="1">Одна</option></select></div>
 </div>
 <details id="more"><summary>Микрофон и отсчёт</summary>
 <label class="between">До записи<select id="delay"><option value="3">3 секунды</option><option value="5">5 секунд</option><option value="0">Сразу</option></select></label>
 <label class="slider">Чувствительность<input type="range" min="20" max="65" id="level" value="52"><output id="levelOut" for="level"></output></label>
 <p class="hint">Если текст движется от шума, сдвинь ползунок влево. Если не слышит тихую речь — вправо. Silero VAD определяет речь на устройстве. В тишине запись продолжается. Во время чтения можно сдвинуть текст пальцем.</p>
 </details>
-<p class="fine">В записи останутся только видео и звук. Цветной текст видишь только ты.</p>
+<p id="storageNote" class="hint" role="status" hidden></p><p class="fine">В записи останутся только видео и звук. Цветной текст видишь только ты.</p>
 </main>
 <section id="studio" hidden>
 <video id="feed" autoplay playsinline muted disablepictureinpicture></video>
 <div id="prompt">
-<div id="window"><div id="tape"></div></div>
+<div id="window"><div id="tape" data-room="2"></div></div>
 </div>
 <div id="count" hidden></div>
 <div id="dock">
@@ -269,9 +279,9 @@ mask-image:linear-gradient(transparent,#000 3%,#000 94%,transparent);
 </dialog>
 <dialog id="soundDialog" aria-labelledby="soundTitle">
 <form method="dialog" class="between"><h2 id="soundTitle">Проба звука</h2><button class="accent">Закрыть</button></form>
-<p id="probeMic"></p><p class="hint">Отойди от телефона и говори в петличку. В середине пробы выключи звук на передатчике, если есть такая кнопка, и продолжай говорить. Затем включи звук обратно.</p>
+<p id="probeMic"></p><p class="hint" id="probePath"></p><p class="hint">Отойди от телефона и говори в петличку. В середине пробы выключи звук на передатчике, если есть такая кнопка, и продолжай говорить. Затем включи звук обратно.</p>
 <div id="probeMeter" hidden><div class="between"><span>Сигнал микрофона</span><output id="probeLevel">—</output></div><div class="probeBar"><div id="probeFill"></div></div></div>
-<p id="probeStatus" role="status"></p><audio controls id="sample" hidden></audio>
+<p role="status" id="probeAdvice" hidden></p><p id="probeStatus" role="status"></p><audio controls id="sample" hidden></audio>
 <button class="main" id="probe">Записать 4 секунды</button>
 <p class="hint">Если при отключении петлички голос остался, проверь аудиовход iPhone. Если кнопки отключения нет, слегка потри ветрозащиту петлички вдали от телефона.</p>
 <button class="wide" id="probeRoute" hidden>Звук идёт с iPhone</button>
@@ -300,7 +310,7 @@ mask-image:linear-gradient(transparent,#000 3%,#000 94%,transparent);
 <button id="make" class="main">Подготовить текст</button><button class="main" id="showPip" hidden>Включить окно</button>
 <a class="wide" id="savePip" download="Vkadre-cues.mp4" hidden>Скачать видео с текстом</a><button class="wide" id="goSafari">Перейти в Safari ↗</button>
 </dialog>
-<dialog id="browser"><form method="dialog" class="between"><h2>Съёмка в браузере</h2><button class="accent">Готово</button></form><p>Если камера или сохранение недоступны, скопируй сценарий и открой ссылку в Safari. Данные разных браузеров хранятся отдельно.</p><input id="webUrl" type="text" readonly aria-label="Ссылка на приложение"><button id="copyText" class="wide">Скопировать сценарий</button><button id="copyLink" class="wide">Скопировать ссылку</button><button id="launch" class="main">Открыть ссылку ↗</button></dialog>
+<dialog id="browser"><form method="dialog" class="between"><h2>Съёмка в браузере</h2><button class="accent">Готово</button></form><p>Если камера или сохранение недоступны, скопируй сценарий и открой ссылку в Safari. В ссылке сохранятся настройки съёмки и темпа. Сценарий вставь отдельно.</p><input id="webUrl" type="text" readonly aria-label="Ссылка на приложение"><button id="copyText" class="wide">Скопировать сценарий</button><button id="copyLink" class="wide">Скопировать ссылку</button><button id="launch" class="main">Открыть ссылку ↗</button></dialog>
 <!-- Silero VAD 16k op15, https://github.com/snakers4/silero-vad
 MIT License
 
@@ -369,7 +379,12 @@ function makeLines(blocks,size=28,width=350,measure=s=>s.length*size*.53){
       
     }
     flush();
-    out.at(-1).pause=pause;
+    const tail=out.at(-1),prev=out.at(-2);
+    if(tail.words.length===1&&prev?.group===group&&prev.words.length>=3&&measure(prev.words.at(-1)+' '+tail.text)<=max){
+      tail.words.unshift(prev.words.pop());
+      prev.text=prev.words.join(' ');tail.text=tail.words.join(' ');
+    }
+    tail.pause=pause;
   });
   let offset=0,total=0;
   for(const l of out){
@@ -380,19 +395,13 @@ function makeLines(blocks,size=28,width=350,measure=s=>s.length*size*.53){
   return out;
 }
 
-// Preserve the whole active line, without restarting the animation at punctuation.
-function voicePosition(rows,index,word){
-  const fraction=clamp(word/rows[index].words.length,0,1);
-  return Math.max(0,index-1+fraction-.055);
-}
-
 // Map elapsed, voiced time to the script. Short gaps do not count as punctuation.
 // Corrections are paid out only as new speech arrives and never move backwards.
 class ReadingCursor{
   constructor(){this.reset()}
   reset(){
     this.span=0;this.silence=0;this.bend=false;this.debt=0;this.lastEdge=0;
-    this.ratio=1;this.lock=0;this.lastWord=-1;this.look=5;this.fast=0;
+    this.ratio=1;this.lock=0;this.lastWord=-1;this.smooth=1;this.weight=1;
   }
   packet(rows,i,word,gate,adaptive){
     if(!gate.open){
@@ -400,6 +409,7 @@ class ReadingCursor{
       this.silence++;return;
     }
     const at=rows[i].offset+word;
+    this.weight=rows[i].weights[Math.floor(word)]||1;
     if(adaptive&&this.silence>=(this.bend?4:8)&&this.span>.95&&this.lock<=0){
       let nearest=null;
       for(let j=Math.max(1,i-2);j<Math.min(i+4,rows.length);j++){
@@ -412,20 +422,16 @@ class ReadingCursor{
         }
       }
       if(nearest!==null){
-        this.debt=nearest*.93;
+        this.debt=nearest*.92;
         this.lastEdge=at+nearest;
         if(this.span>1.55&&this.silence>=8){
           const adjust=clamp(nearest/(this.span*2.8),-.26,.26);
-          this.ratio=clamp(this.ratio+adjust*.55,.79,1.22);
+          this.ratio=clamp(this.ratio+adjust*.60,.78,1.21);
         }
       }
     }
     if(this.silence>=4)this.span=0;
     this.span+=.032;this.silence=0;this.lock-=.032;
-    const fast=this.ratio*gate.speed>1.045||this.debt>.55;
-    this.fast=clamp(this.fast+(fast?.032:-.014),0,.7);
-    if(this.fast>.43)this.look=6;
-    else if(!this.fast)this.look=5;
   }
   align(end,at){
     if(end<=this.lastWord||Math.abs(end-at)>13)return;
@@ -433,15 +439,21 @@ class ReadingCursor{
     // Partial results arrive a little after the word was spoken.
     this.debt=clamp(end+.34-at,-4.5,12);
     if(Math.abs(this.debt)>.75)this.ratio=clamp(this.ratio+.032*this.debt,.82,1.22);
-    if(this.debt>1)this.look=7;
+
   }
   advance(base,dt,gate,adaptive){
     if(!adaptive)return base*dt;
-    const normal=base*dt*gate.speed*this.ratio;
-    const correction=this.lock>0?clamp(this.debt,-normal*.82,normal*1.35):
-      clamp(this.debt*dt*2,-normal*.33,normal*.44);
-    this.debt-=correction;
-    return normal+correction;
+    const anchored=this.lock>0;
+    // Correct an estimated phrase boundary more gently than a multiword
+    // match. Slew the speed over time so corrections cannot jump a line.
+    const speed=gate.speed*this.ratio;
+    const desired=anchored?clamp(this.debt*.65,-.38,.60):clamp(this.debt*.58,-.24,.28);
+    const goal=clamp(speed+desired,anchored?.56:.68,anchored?1.68:1.31);
+    this.smooth+=(goal-this.smooth)*(1-Math.exp(-dt/(anchored?.13:.19)));
+    const paid=base*dt*(this.smooth-speed);
+    if(this.debt*paid>0)this.debt-=Math.sign(paid)*Math.min(Math.abs(paid),Math.abs(this.debt));
+    const weight=anchored?1:1+.90*(this.weight-1);
+    return base*dt*this.smooth/weight;
   }
 }
 
@@ -561,7 +573,17 @@ function listenBlock(model,block){
   }
   // Normalised autocorrelation on voiced frames, 75–360 Hz. A short
   // pitch contour helps distinguish phrase boundaries from weak consonants.
-  const prob=model.predict(block);let pitch=0;
+  // Some USB receivers return an extremely quiet safety channel. Use
+  // bounded level compensation only for recognition. Never send this
+  // gain to the recorder, the sound test or the displayed input level.
+  const rms=Math.sqrt(sum/512);
+  model.level=Math.max(rms,(model.level||0)*.965);
+  let analysis=block;
+  if(model.level<.026&&rms>1e-8){
+    const gain=Math.min(32,.026/Math.max(.0001,model.level));
+    analysis=block.map(x=>x*gain);
+  }
+  const prob=model.predict(analysis);let pitch=0;
   if(prob>.18&&sum>1e-6){
     let best=.59;
     for(let lag=44;lag<=212;lag+=2){
@@ -573,7 +595,7 @@ function listenBlock(model,block){
       if(score>best){best=score;pitch=16000/lag}
     }
   }
-  return {db:10*Math.log10(sum/512+1e-12),prob,levels,pitch,pcm:block};
+  return {db:10*Math.log10(sum/512+1e-12),prob,levels,pitch,pcm:analysis};
 }
 function startDetector(){
   self.onmessage=e=>{
@@ -623,14 +645,14 @@ class SpeechPulse {
       }
     }
     if(this.quiet===6){this.rise=false;this.since=1;this.valley=-95}
-    if(this.quiet===125){this.hz=0;this.beats=[];this.spoken=0;this.speed=1}
+    if(this.quiet===125){this.hz=0;this.beats=[];this.spoken=0}
     if(this.open){
       while(this.beats.length&&this.spoken-this.beats[0]>1.65)this.beats.shift();
-      const density=this.spoken>=1.65?this.beats.length/1.65:3.05;
+      const density=this.spoken>=1.65?this.beats.length/1.65:4.25;
       // Track sustained rhythm. A single emphasis must not push the tape.
       const tempo=this.hz&&this.since<.65
-        ? clamp(1+.043*(this.hz-4)+.065*(density-3.25),.91,1.10) : 1;
-      this.speed+=(tempo-this.speed)*.042;
+        ? clamp(1+.026*(this.hz-4.85)+.061*(density-4.25),.89,1.10) : 1;
+      this.speed+=(tempo-this.speed)*.036;
     }
     return this.open;
   }
@@ -640,7 +662,9 @@ class SpeechPulse {
     return this.open ? [0,.32,.65,.87,.96,1][this.grace] : 0;
   }
 }
+const mountedCapture=new WeakSet();
 function makeVoiceInput(context,media,receive,fail){
+  let monitor=null;
   let stopped=false,source=null,capture=null,sink=null,worker=null,port=null,poll=0,local=null,remote=false;
   let weights=document.getElementById('silero-data')?.textContent.trim();
   const urls=[];
@@ -659,7 +683,7 @@ function makeVoiceInput(context,media,receive,fail){
     stopped=true;clearInterval(poll);
     if(capture?.port)capture.port.close();
     if(capture&&'onaudioprocess' in capture)capture.onaudioprocess=null;
-    source?.disconnect();capture?.disconnect();sink?.disconnect();port?.close();worker?.terminate();
+    source?.disconnect();monitor?.disconnect();capture?.disconnect();sink?.disconnect();port?.close();worker?.terminate();
     for(const u of urls)URL.revokeObjectURL(u);
   }
   function spinWorker(){
@@ -683,11 +707,17 @@ function makeVoiceInput(context,media,receive,fail){
     const audio=media.getAudioTracks()[0];
     source=context.createMediaStreamSource(window.MediaStream?new MediaStream([audio]):media);
     sink=context.createGain();sink.gain.value=0;sink.connect(context.destination);
+    if(context.createAnalyser)try{
+      monitor=context.createAnalyser();monitor.fftSize=1024;source.connect(monitor);
+    }catch{monitor=null}
     if(path===0)spinWorker();
     if(path===0&&context.audioWorklet&&window.AudioWorkletNode){
       try{
         const url=scriptURL('"use strict";'+sampler.toString()+'\n('+registerCapture.toString()+')()');
-        await deadline(context.audioWorklet.addModule(url),1150,'Модуль недоступен');
+        if(!mountedCapture.has(context)){
+          await deadline(context.audioWorklet.addModule(url),1150,'Модуль недоступен');
+          mountedCapture.add(context);
+        }
         if(stopped)return;
         capture=new AudioWorkletNode(context,'vkadre-mic',{channelCount:1,channelCountMode:'explicit',numberOfOutputs:1,outputChannelCount:[1]});
         capture.onprocessorerror=()=>{if(!stopped)fail()};
@@ -729,7 +759,13 @@ function makeVoiceInput(context,media,receive,fail){
       capture.getFloatTimeDomainData(samples);push(samples.subarray(4096-n));previous=now;
     },24);
   }
-  return {start,clean};
+  function hasSignal(){
+    if(!monitor?.getFloatTimeDomainData||stopped)return false;
+    const block=new Float32Array(monitor.fftSize);
+    monitor.getFloatTimeDomainData(block);
+    return block.some(x=>Math.abs(x)>.0003);
+  }
+  return {start,clean,hasSignal};
 }
 
 'use strict';
@@ -790,10 +826,10 @@ async function produceCues(lines,wpm,notice,signal,marks){
     g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';
     g.font='650 '+size+'px -apple-system, system-ui, sans-serif';g.fillText(str,w/2,y,w-52);
   }
-  function frame(line,second,color,nextColor,ms,third){
+  function frame(line,second,color,nextColor,ms){
     g.fillStyle='#0c100e';g.fillRect(0,0,w,h);
-    draw(line,106,78,color);draw(second,240,68,nextColor);
-    if(third)draw(third.text,360,60,tones[third.mood][1]);
+    draw(line,145,80,color);draw(second,285,72,nextColor);
+
     const f=new VideoFrame(canvas,{timestamp:ts,duration:ms*1000});
     timing.set(ts,ms);try{enc.encode(f,{keyFrame:true})}finally{f.close()}ts+=ms*1000;
   }
@@ -804,7 +840,7 @@ async function produceCues(lines,wpm,notice,signal,marks){
     for(let i=0;i<lines.length;i++){
       if(signal.aborted)throw Error('Подготовка отменена.');
       let l=lines[i],next=lines[i+1]?.text||'';
-      frame(l.text,next,tones[l.mood][1],tones[lines[i+1]?.mood??6][1],durations[i]+(i===lines.length-1?3500:0),lines[i+2]);
+      frame(l.text,next,tones[l.mood][1],tones[lines[i+1]?.mood??6][1],durations[i]+(i===lines.length-1?3500:0));
       if(i%20===0){await enc.flush();notice(i,lines.length)}
     }
     frame('','','#ffffff','#ffffff',1200);
@@ -941,7 +977,7 @@ const $=id=>document.getElementById(id);
 const demo="Я снял семнадцать дублей…\nУгадаешь, какой я выложил?\nПервый!\nТам я просто улыбался. А потом пытался вспомнить, как я это сделал.";
 const screenEdit=$('edit'),script=$('script'),studio=$('studio'),feed=$('feed'),alertBox=$('alert');
 const result=$('result'),review=$('review'),rec=$('rec'),movie=$('movie');
-const saveFields=['font','level','delay','quality','fps','lineCount','sync'];
+const saveFields=['font','level','delay','quality','fps','lineCount','sync','audioProfile'];
 const rates={voice:175,timer:150};
 function tempoKey(){return mode==='voice'?'voice':'timer'}
 function selectRate(){
@@ -952,7 +988,7 @@ function setRate(){rates[tempoKey()]=num('wpm')}
 const labels={voice:'Говоришь — текст движется. Молчишь — ждёт.',timer:'Текст идёт с заданной скоростью, учитывая паузы.',hand:'Переключай строки стрелками под текстом.'};
 let mode='voice',blocks=[],lines=[],tg,releaseLock,reading=false,recording=false,practice=false,facing='user',stream,ctx,recorder;
 let phase='edit',attempt=0,raf=0,beginTime=0,last=0,pos=0,beat=0,wait=0,ended=false,gate,detected=false,format='',countEnd=0;
-let savedClip,clipUrl,clipName,movieUrl,work,wasCut=false,streamNote='',warningTimer,stopTimer,tapeY=0,windowStart=-1,moveNow=false;
+let savedClip,clipUrl,clipName,movieUrl,work,wasCut=false,streamNote='',warningTimer,stopTimer,windowStart=-1,moveNow=false;
 let voiceInput=null,healthCheck=0,packetTime=0,signalTime=0,inputPath=0,meterLast=-1,cameraInfo='',clockSecond=-1;
 const cursor=new ReadingCursor();
 let scanning=false,wordsSession=null,dragging=null,take=null,timing=null,learning=false;
@@ -983,30 +1019,88 @@ function keepAwake(){
   if(!navigator.wakeLock)return;
   navigator.wakeLock.request('screen').then(x=>{if(phase==='edit'||phase==='review')x.release();else releaseLock=x}).catch(()=>{});
 }
+// Independent of the draft. Only non-identifying control values travel
+// with the optional Safari link. Never include the script or microphone ID.
+const prefKey='vkadre.controls.1';
+let editedSettings=false,deviceRead=false,storedControls='',lastDeviceWrite='';
+function controlState(){
+  const state={version:3,paceVersion:2,mode,rates:{...rates}};
+  for(const id of saveFields)state[id]=$(id).value;
+  return state;
+}
+function applyControls(data){
+  if(!data||typeof data!=='object')return;
+  if(Object.hasOwn(labels,data.mode))mode=data.mode;
+  const oldRate=Number(data.wpm)||150,oldVoice=Number(data.rates?.voice)||oldRate;
+  const preset=data.paceVersion!==2&&(!data.rates?.voice?[135,150,200].includes(oldVoice):oldVoice===200);
+  rates.voice=preset?175:clamp(oldVoice,65,320);
+  rates.timer=clamp(Number(data.rates?.timer)||oldRate,65,235);
+  selectRate();
+  for(const id of saveFields)if(data[id]!=null){
+    if(![2,3].includes(data.version)&&(id==='quality'||id==='fps'))continue;
+    if(data.version!==3&&id==='level')continue;
+    const field=$(id),value=field.value;
+    if(field.type==='range'&&!Number.isFinite(+data[id]))continue;
+    field.value=String(data[id]);if(!field.value)field.value=value;
+  }
+}
+function readObject(key){
+  try{return JSON.parse(localStorage.getItem(key))}catch{return null}
+}
 function restore(){
+  const data=readObject('vkadre.1'),prefs=readObject(prefKey);
+  script.value=typeof data?.text==='string'?data.text:demo;
+  applyControls(prefs||data);
+  blocks=parseText(script.value);
+  blocks.forEach((b,i)=>{const a=data?.styles?.[i];if(a&&Number.isInteger(a[0])&&tones[a[0]]&&[0,.4,.7,1,1.5,2].includes(a[1])){b.mood=a[0];b.pause=a[1];b.mark=!!a[2]}});
+  const pass=new URLSearchParams(location.hash.slice(1)).get('prefs');
+  if(pass&&pass.length<512&&!tg?.initData)try{
+    const obj=JSON.parse(atob(pass));
+    if(obj.version===3&&obj.paceVersion===2){
+      applyControls(obj);save();
+      history.replaceState(null,'',location.pathname+location.search);
+    }
+  }catch{}
+}
+function backUpControls(){
+  if(!tg?.initData||deviceRead)return;
+  deviceRead=true;
   try{
-    let data=JSON.parse(localStorage.getItem('vkadre.1'));
-    if(!data||typeof data.text!=='string')throw Error();
-    script.value=data.text;mode=Object.hasOwn(labels,data.mode)?data.mode:'voice';
-    // Replace the previously imposed 200 preset once. Retain manual tweaks
-    // (including a deliberately chosen 200 after this update).
-    const oldRate=Number(data.wpm)||150;
-    const oldVoice=Number(data.rates?.voice)||oldRate;
-    const preset=data.paceVersion!==2&&(!data.rates?.voice?[135,150,200].includes(oldVoice):oldVoice===200);
-    rates.voice=preset?175:clamp(oldVoice,65,320);
-    rates.timer=clamp(Number(data.rates?.timer)||oldRate,65,235);
-    selectRate();
-    for(let id of saveFields)if(data[id]!=null){
-      if(![2,3].includes(data.version)&&(id==='quality'||id==='fps'))continue;
-      if(data.version!==3&&id==='level')continue;
-      let value=$(id).value;$(id).value=data[id];if(!$(id).value)$(id).value=value}
-    blocks=parseText(script.value);
-    blocks.forEach((b,i)=>{const a=data.styles?.[i];if(a&&Number.isInteger(a[0])&&tones[a[0]]&&[0,.4,.7,1,1.5,2].includes(a[1])){b.mood=a[0];b.pause=a[1];b.mark=!!a[2]}});
-  }catch{script.value=demo;blocks=parseText(demo)}
+    tg.DeviceStorage?.getItem('controls1',(err,s)=>{
+      if(err||editedSettings||phase!=='edit')return;
+      try{
+        if(!readObject(prefKey)&&s){
+          const value=JSON.parse(s);
+          if(value?.version===3){
+            applyControls(value);update();showWordState();
+            if(!preferenceChanged&&!launchChosen&&value.usb&&!micChoice)chooseMic(usbMode);
+          }
+        }
+        storeControls();
+      }catch{}
+    });
+  }catch{}
+}
+function storeControls(){
+  const controls=controlState();
+  const raw=JSON.stringify(controls);
+  try{
+    if(storedControls!==raw){localStorage.setItem(prefKey,raw);storedControls=raw}
+  }catch{
+    $('storageNote').hidden=false;put('storageNote','Память браузера недоступна. Настройки могут сброситься после закрытия.');
+  }
+  if(tg?.initData)try{
+    const copy=JSON.stringify({...controls,usb:usbGuard()});
+    if(lastDeviceWrite!==copy){
+      lastDeviceWrite=copy;
+      tg.DeviceStorage?.setItem('controls1',copy,err=>{if(err&&lastDeviceWrite===copy)lastDeviceWrite=''});
+    }
+  }catch{lastDeviceWrite=''}
+  return controls;
 }
 function save(){
-  const data={version:3,paceVersion:2,text:script.value,mode,rates,wpm:num('wpm'),styles:blocks.map(b=>[b.mood,b.pause,!!b.mark])};
-  for(let id of saveFields)data[id]=$(id).value;
+  editedSettings=true;
+  const data={...storeControls(),text:script.value,wpm:num('wpm'),styles:blocks.map(b=>[b.mood,b.pause,!!b.mark])};
   try{localStorage.setItem('vkadre.1',JSON.stringify(data))}catch{document.querySelector('.fine').textContent='Черновик доступен до закрытия страницы. Видео остаётся на устройстве.'}
 }
 function report(s){
@@ -1044,7 +1138,7 @@ function update(){
   estimate();
   let l=lines[0];
   for(const id of ['tones','camera','practice','floating'])$(id).disabled=!l||phase==='loading'||scanning;
-  $('scan').disabled=$('mic').disabled=$('tune').disabled=phase==='loading'||scanning;
+  $('scan').disabled=$('mic').disabled=$('audioProfile').disabled=$('tune').disabled=phase==='loading'||scanning;
   $('clear').textContent=script.value?'Очистить':'Пример';
 }
 function parseEdit(){
@@ -1060,8 +1154,11 @@ $('sync').addEventListener('change',()=>{
 script.addEventListener('input',parseEdit);
 script.addEventListener('focus',()=>{if(script.value===demo)script.select()});
 $('clear').onclick=()=>{script.value=script.value?'':demo;parseEdit();script.focus()};
-for(const id of saveFields)$(id).oninput=()=>{update();save()};
-$('wpm').oninput=()=>{setRate();switches();estimate();save()};
+for(const id of saveFields){
+  $(id).oninput=$(id).onchange=()=>{update();save()};
+}
+window.addEventListener('load',backUpControls);
+$('wpm').oninput=$('wpm').onchange=()=>{setRate();switches();estimate();save()};
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;selectRate();update();save()});
 window.addEventListener('resize',()=>{
   if(phase==='edit')update();
@@ -1087,7 +1184,7 @@ function showStyles(){
 }
 $('tones').onclick=()=>{showStyles();$('intonation').showModal()};
 $('restore').onclick=()=>{blocks=parseText(script.value);showStyles();save();update()};
-function launchUrl(){return webUrl+(usbGuard()?'?mic=usb':'')}
+function launchUrl(){return webUrl+(usbGuard()?'?mic=usb':'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
 function browserHelp(){$('webUrl').value=launchUrl();$('browser').showModal()}
 $('retryBrowser').onclick=browserHelp;$('outside').onclick=browserHelp;$('goSafari').onclick=browserHelp;
 $('launch').onclick=()=>{try{if(tg?.initData){tg.openLink(launchUrl());return}}catch{}window.open(launchUrl(),'_blank','noopener,noreferrer')};
@@ -1103,7 +1200,7 @@ copyOn('copyText',()=>script.value);copyOn('copyLink',launchUrl);
 function page(el){for(let x of [screenEdit,studio,review])x.hidden=el!==x;window.scrollTo(0,0)}
 function releaseMedia(){
   wordsSession?.stop();wordsSession=null;dragging=null;clearProbe();
-  clearVoice();clearTimeout(stopTimer);clearTimeout(warningTimer);cancelAnimationFrame(raf);raf=0;releaseLock?.release().catch(()=>{});releaseLock=null;
+  clearVoice();dropPath();clearTimeout(stopTimer);clearTimeout(warningTimer);cancelAnimationFrame(raf);raf=0;releaseLock?.release().catch(()=>{});releaseLock=null;
 
   if(ctx){ctx.close().catch(()=>{});ctx=null}
   if(stream)stream.getTracks().forEach(t=>{t.onended=t.onmute=t.onunmute=null;t.stop()});
@@ -1185,8 +1282,9 @@ async function accessMedia(my,retry=false){
 async function startStudio(isPractice){
   if(scanning||!lines.length||!['edit','ready'].includes(phase))return;
   if(launchChosen&&usbOnly()&&!preferenceChanged)chooseMic(usbMode);
+  setRate();save();
   report('');releaseMedia();cursor.reset();usbInterrupted=false;$('routeWarning').hidden=true;phase='loading';practice=isPractice;streamNote='';format='';pos=0;beat=wait=0;reading=false;ended=false;wasCut=false;gate=new SpeechPulse();detected=mode!=='voice';
-  sessionMode=mode;windowStart=-1;tapeY=0;moveNow=true;meterLast=-1;cameraInfo='';clockSecond=-1;voiceProblem=false;$('restartMic').hidden=true;
+  sessionMode=mode;windowStart=-1;moveNow=true;meterLast=-1;cameraInfo='';clockSecond=-1;voiceProblem=false;$('restartMic').hidden=true;
   script.readOnly=true;rec.disabled=true;$('flip').disabled=true;
   $('switchMode').hidden=true;$('format').classList.remove('lower');
   const my=++attempt;update();$('camera').textContent='Подключение…';
@@ -1195,10 +1293,9 @@ async function startStudio(isPractice){
     if(!practice&&tg?.initData&&tg.isVersionAtLeast('8.0')){try{if(!tg.isFullscreen)tg.requestFullscreen();tg.lockOrientation()}catch{}}
     if(needMic&&!navigator.mediaDevices?.getUserMedia)throw Error('Камера или микрофон здесь недоступны. Открой страницу в Safari либо выбери репетицию по времени.');
     if(mode==='voice'&&$('sync').value==='words')prepareWords();
-    if(mode==='voice'){
+    if(mode==='voice'||!practice&&cleanSelected()&&(window.AudioContext||window.webkitAudioContext)){
       if(!(window.AudioContext||window.webkitAudioContext))throw Error('Здесь нет доступа к анализу звука. Открой суфлёр в Safari или выбери «По времени».');
-      ctx=new (window.AudioContext||window.webkitAudioContext)();
-      ctx.resume().catch(()=>{});
+      try{ctx=new (window.AudioContext||window.webkitAudioContext)();resumeAudio()}catch(e){if(mode==='voice')throw e}
     }
     if(needMic){
       await refreshInputs();
@@ -1213,7 +1310,7 @@ async function startStudio(isPractice){
         const s=stream.getVideoTracks()[0].getSettings?.()||{};
         feed.hidden=false;feed.style.transform=(s.facingMode||facing)==='user'?'scaleX(-1)':'none';feed.srcObject=window.MediaStream?new MediaStream(stream.getVideoTracks()):stream;feed.muted=true;
       }
-      if(mode==='voice'&&!blockedInput)await attachVoice();
+      if(!blockedInput){resumeAudio();connectCleanPath();if(mode==='voice')await attachVoice()}
     }
     if(my!==attempt)return;
     $('format').textContent='';page(studio);
@@ -1254,7 +1351,7 @@ function moveTo(to){
 }
 $('prev').onclick=()=>moveTo(pos-1);$('forward').onclick=()=>moveTo(pos+1);$('again').onclick=()=>moveTo(lines[pos].start);
 $('scrollOn').onclick=()=>{if(ended)moveTo(0);else reading=!reading;controls()};
-function stepTempo(n){cursor.ratio=1;cursor.debt=0;$('wpm').value=num('wpm')+n*5;setRate();switches();save()}
+function stepTempo(n){cursor.smooth=cursor.ratio=1;cursor.debt=0;$('wpm').value=num('wpm')+n*5;setRate();switches();save()}
 $('slower').onclick=()=>stepTempo(-1);$('faster').onclick=()=>stepTempo(1);
 $('leave').onclick=()=>{if(phase==='ready')toEdit()};
 function resumeAudio(){
@@ -1268,106 +1365,115 @@ function micPacket(data){
   const now=performance.now();
   packetTime=now;
   if(data.db> -108)signalTime=now;
-  voiceProblem=now-signalTime>4000;
+  voiceProblem=stream?.getAudioTracks()[0]?.muted===true;
   const strength=Math.round(clamp((data.db+78)*1.65,0,100));
   if(strength!==meterLast){
     $('meter').firstElementChild.style.transform='scaleX('+strength/100+')';meterLast=strength;
   }
   if($('soundDialog').open&&now-probeTick>=75){
     probeTick=now;
-    $('probeFill').style.transform='scaleX('+strength/100+')';
-    put('probeLevel',data.db<=-90?'Тишина':Math.round(data.db)+' дБ');
+    showProbeLevel(data.db);
   }
   detected=gate.step(data,num('level'));
   $('meter').classList.toggle('heard',detected);
-  if(phase==='running'&&sessionMode==='voice'&&reading&&!dragging){
+  if(phase==='running'&&sessionMode==='voice'&&reading&&!dragging&&!document.hidden){
     cursor.packet(lines,pos,beat,gate,$('sync').value!=='steady');
     if(data.pcm)wordsSession?.feed(data.pcm);
     if(detected&&gate.motion>0)readFrame(.032*gate.motion);
     if(take)sampleTiming(now);
   }
 }
-async function attachVoice(path=0){
+async function attachVoice(path=0,retry=false){
   clearVoice();
-  if(!stream||sessionMode!=='voice')return;
-  gate=new SpeechPulse();inputPath=path;
+  if(!stream||!ctx||sessionMode!=='voice'||blockedInput)return;
+  if(!retry)gate=new SpeechPulse();else voiceProblem=true;
+  inputPath=path;
   packetTime=signalTime=performance.now();meterLast=-1;
-  const mic=makeVoiceInput(ctx,stream,data=>{if(voiceInput===mic)micPacket(data)},()=>{
-    if(voiceInput===mic&&path<2)attachVoice(path+1);
-  });
+  const current=ctx;
+  let watchClock=current.currentTime,clockAt=packetTime,failed=false;
+  const mic=makeVoiceInput(current,stream,data=>{
+    if(voiceInput===mic&&!failed)micPacket(data)
+  },()=>{failed=true});
   voiceInput=mic;
+  const usable=()=>voiceInput===mic&&ctx===current&&stream&&sessionMode==='voice'&&!blockedInput;
   try{await mic.start(path)}
   catch{
-    if(voiceInput!==mic)return;
-    if(path<2)return attachVoice(path+1);
-    voiceProblem=true;return;
+    if(!usable())return;
+    if(path<2)return attachVoice(path+1,true);
+    failed=true;voiceProblem=true;
   }
-  if(voiceInput!==mic)return;
+  if(!usable())return;
   resumeAudio();packetTime=performance.now();
   healthCheck=setInterval(()=>{
-    if(voiceInput!==mic||document.hidden)return;
+    if(!usable()||document.hidden)return;
     const now=performance.now(),age=now-packetTime;
-    if(ctx.state!=='running')resumeAudio();
-    if(age>390){
-      detected=false;$('meter').classList.remove('heard');
-    }
-    if((age>1000||now-signalTime>4600)&&path<2&&ctx.state==='running'){attachVoice(path+1);return}
-    if(age>1200||now-signalTime>4000)voiceProblem=true;
-    if(now-last>600&&['ready','countdown','running'].includes(phase)){
+    if(now-last>550&&['ready','countdown','running'].includes(phase)){
       cancelAnimationFrame(raf);loop(now);
+      if(!usable())return;
     }
+    if(current.state!=='running')resumeAudio();
+    if(watchClock!==current.currentTime){watchClock=current.currentTime;clockAt=now}
+    if(age>300){detected=false;$('meter').classList.remove('heard')}
+    // Digital silence is a valid signal. Changing processors during a
+    // deliberate pause used to exhaust both recovery paths before speech.
+    const missing=age>650||failed&&age>350;
+    const zeros=now-signalTime>1500&&mic.hasSignal?.();
+    if(!missing&&!zeros)return;
+    voiceProblem=true;
+    if(current.state!=='running'&&now-clockAt<1200)return;
+    if(path===2||now-clockAt>1350){
+      if(age>950||zeros)restartAnalysis();
+    }else attachVoice(path+1,true);
   },250);
 }
-$('restartMic').onclick=async()=>{
-  if(!stream||sessionMode!=='voice')return;
-  clearVoice();
+async function restartAnalysis(){
+  if(!stream||sessionMode!=='voice'||blockedInput||!['ready','countdown','running'].includes(phase))return;
   const old=ctx;
+  // The voice worker is disposable. Never close a context carrying a take.
+  if(cleanPath){
+    resumeAudio();return attachVoice(inputPath===0?1:0,true);
+  }
   try{
-    ctx=new (window.AudioContext||window.webkitAudioContext)();
-    resumeAudio();old.close().catch(()=>{});
-    await attachVoice(inputPath===0?1:0);
+    const fresh=new (window.AudioContext||window.webkitAudioContext)();
+    clearVoice();ctx=fresh;
+    resumeAudio();old?.close().catch(()=>{});
+    await attachVoice(inputPath===0?1:0,true);
   }catch{voiceProblem=true}
-};
-// Keep only a small window of lines in the compositor even for long scripts.
-function paint(dt){
+}
+$('restartMic').onclick=restartAnalysis;
+// Do not interpolate a clipped strip across the lens. The second row is
+// already readable when it becomes current. No third row, even mid-update.
+let paintedPos=-1,paintedWord=-1;
+function paint(){
   const l=lines[pos];if(!l)return;
-  const tape=$('tape');
-  if(windowStart<0||pos<windowStart+1&&windowStart>0||pos>=windowStart+9){
-    windowStart=Math.max(0,pos-3);
-    const rows=document.createDocumentFragment();
-    for(const line of lines.slice(windowStart,windowStart+15)){
-      const row=document.createElement('div');
-      row.style.color=tones[line.mood][1];row.textContent=line.text;
-      if(line.scale<1)row.style.fontSize=line.scale+'em';
-      rows.append(row);
+  const tape=$('tape'),room=num('lineCount')===1?1:2;
+  // Keep the end of the previous line for a fraction of a word, while
+  // the next one is already completely visible. Never hold a manual jump.
+  if(moveNow){windowStart=pos;paintedPos=-1;moveNow=false}
+  const keep=room===2&&sessionMode==='voice'&&pos>0&&beat<.32&&windowStart===pos-1&&!ended;
+  windowStart=keep?pos-1:pos;
+  if(paintedPos!==windowStart||tape.dataset.room!==String(room)){
+    tape.dataset.room=String(room);tape.style.setProperty('--room',String(room));
+    const count=Math.min(room,lines.length-windowStart);
+    while(tape.childElementCount>count)tape.lastElementChild.remove();
+    for(let n=0;n<count;n++){
+      const line=lines[windowStart+n];
+      let row=tape.children[n];
+      if(!row){row=document.createElement('div');tape.append(row)}
+      row.style.color=tones[line.mood][1];row.style.fontSize=line.scale<1?line.scale+'em':'';
+      row.replaceChildren();
+      for(const [j,word] of line.words.entries()){
+        const span=document.createElement('span');span.textContent=(j?' ':'')+word;row.append(span);
+      }
     }
-    tape.replaceChildren(rows);
+    paintedPos=windowStart;paintedWord=-1;
   }
-  // One continuous position across line breaks. Freeze both the target and
-  // the interpolation on silence so even the last line stays readable.
-  const location=pos+beat/l.words.length;
-  const voice=sessionMode==='voice';
-  // Open a longer preview near the tail, while there are still lines to read.
-  const room=num('lineCount')||(voice?(lines.length-pos<=9?7:cursor.look):5);
-  if(tape.dataset.room!==String(room)){
-    tape.dataset.room=String(room);$('window').style.setProperty('--room',String(room+.4));
+  const done=keep?lines[windowStart].words.length:Math.min(l.words.length-1,Math.floor(beat));
+  if(paintedWord!==done){
+    const spans=tape.firstElementChild.children;
+    for(let i=0;i<spans.length;i++)spans[i].classList.toggle('read',i<done);
+    paintedWord=done;
   }
-  const targetY=voice
-    ? (pos===0 ? -.2*(1-Math.min(1,beat)) : voicePosition(lines,pos,beat))
-    : Math.min(lines.length-1,location-.48*Math.min(1,location));
-  // Ease up through the top padding on the first line so the motion
-  // starts with speech without scrolling the beginning out of sight.
-  if(moveNow){tapeY=voice&&pos===0 ? -.2 : pos;moveNow=false}
-  else if(!dragging&&(reading||ended)&&detected&&sessionMode!=='hand'){
-    const distance=Math.max(0,targetY-tapeY);
-    // Avoid a fixed line-rate limit. One-word lines at high speed would
-    // eventually overrun the render window and leave a blank screen.
-    const rate=voice?Math.max(1,gate.speed):1;
-    const softLimit=Math.max(2.1,num('wpm')/60*rate*1.15)+Math.max(0,distance-.85)*6;
-    tapeY+=Math.min(distance*(1-Math.exp(-dt/(voice ? .118 : .135))),dt*softLimit);
-  }
-  const transform='translate3d(0,'+((windowStart-tapeY+.13)*1.26*num('font')).toFixed(2)+'px,0)';
-  if(tape.style.transform!==transform)tape.style.transform=transform;
   let s=streamNote||(phase==='ready'?(practice?'Начать репетицию':''):
     ended?(practice?'Конец текста':'Конец текста · запись идёт'):phase==='running'&&!reading?'Текст на паузе':'');
   if(phase==='ready'&&sessionMode==='voice'&&!streamNote)s=detected?'Слышу речь':(practice?'Начать репетицию':'Микрофон · тишина');
@@ -1376,6 +1482,7 @@ function paint(dt){
   if(voiceProblem&&sessionMode==='voice')s=ctx?.state!=='running'?'Коснись экрана для микрофона':'Нет звука с микрофона';
   if(phase==='ready'&&sessionMode==='voice'&&$('sync').value==='words')s+=' · '+wordStatus();
   if(learning&&phase==='ready')s='Репетиция · прочитай и нажми стоп';
+  if(phase==='ready'&&!practice&&stream&&!voiceProblem&&!streamNote)s=[s,cleanPath?'Чистый голос':'Прямой вход'].filter(Boolean).join(' · ');
   if(blockedInput&&phase==='ready')s='';
   put('status',s);
   const hide=!(sessionMode==='voice'&&voiceProblem&&phase==='running');
@@ -1385,11 +1492,12 @@ studio.addEventListener('pointerdown',resumeAudio);
 const panel=$('window');
 panel.addEventListener('pointerdown',e=>{
   if(!['running','ready'].includes(phase)||dragging||e.isPrimary===false)return;
-  dragging={id:e.pointerId,y:e.clientY,from:pos,last:pos,reading};
+  dragging={id:e.pointerId,y:e.clientY,from:pos,last:pos,reading,at:performance.now()};
   panel.setPointerCapture?.(e.pointerId);
 });
 panel.addEventListener('pointermove',e=>{
   if(!dragging||dragging.id!==e.pointerId)return;
+  dragging.at=performance.now();
   const to=clamp(dragging.from+Math.round((dragging.y-e.clientY)/(num('font')*1.26)),0,lines.length-1);
   if(to!==dragging.last){
     dragging.last=to;moveTo(to);reading=dragging.reading||ended;controls();
@@ -1424,6 +1532,7 @@ function readFrame(dt){
   }
 }
 function loop(t){
+  if(dragging&&t-dragging.at>1400)dragging=null;
   watchInput(t);
   const dt=clamp((t-last)/1000,0,.12);last=t;
   if(sessionMode!=='voice')detected=true;
@@ -1450,9 +1559,9 @@ function begin(){
   if(stream&&!checkBeforeRecording()){phase='ready';$('count').hidden=true;protect(false);controls();return}
   $('count').hidden=true;streamNote='';clockSecond=-1;
   if(!practice){
-    const data=[];const my=attempt;const sourceLabel=activeName;
+    const data=[];const my=attempt;const sourceLabel=[activeName,cleanPath?'Чистый голос':'Прямой вход'].filter(Boolean).join(' · ');
     try{
-      const writer=recorderFor(stream);recorder=writer;
+      const writer=recorderFor(pathMedia());recorder=writer;
       writer.ondataavailable=e=>{if(e.data?.size)data.push(e.data)};
       writer.onerror=()=>{wasCut=true;if(phase==='running')finish()};
       writer.onstop=()=>{
@@ -1470,7 +1579,7 @@ function begin(){
           if(result.videoWidth&&result.videoHeight)put('info',result.videoWidth+'×'+result.videoHeight+' · '+fileDetails);
         };
         result.src=clipUrl;result.load();$('download').href=clipUrl;$('download').download=clipName;
-        $('reviewTitle').textContent=usbInterrupted?'Пропал USB-вход · проверь и сохрани дубль':wasCut?'Запись прервалась · проверь дубль':'Дубль готов';
+        $('reviewTitle').textContent=usbInterrupted?'Пропал USB-вход · проверь и сохрани дубль':streamNote|| (wasCut?'Запись прервалась · проверь дубль':'Дубль готов');
 
         $('share').hidden=!navigator.canShare?.({files:[new File([savedClip],clipName,{type:mime})]});
         phase='review';page(review);
@@ -1523,10 +1632,11 @@ window.addEventListener('beforeunload',event=>{if(recording||savedClip){event.pr
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)clearProbe();
   if(document.hidden&&phase==='countdown')finish();
-  if(document.hidden&&practice&&phase==='running'){reading=false;controls()}
+  if(document.hidden)dragging=null;
   if(document.hidden&&phase==='running'&&!practice){wasCut=true;finish()}
-  if(!document.hidden&&['ready','running'].includes(phase)){keepAwake();if(ctx)ctx.resume().catch(()=>{})}
+  if(!document.hidden&&['ready','running'].includes(phase)){keepAwake();resumeAudio()}
 });
+window.addEventListener('blur',()=>{dragging=null});
 window.addEventListener('pagehide',()=>{if(recording)finish();if(phase!=='stopping'&&phase!=='review')toEdit()});
 // Only script progress and elapsed time are used. No rehearsal audio is stored.
 function sampleTiming(now){
@@ -1636,7 +1746,7 @@ function chosenInput(){
 }
 function chooseMic(id){
   micChoice=id;wantedName=inputs.find(x=>x.deviceId===id)?.label||'';
-  preferenceChanged=true;
+  preferenceChanged=true;storeControls();
   try{localStorage.setItem('vkadre.input',JSON.stringify({version:2,id,name:wantedName}))}catch{}
   fillInputs();
 }
@@ -1644,14 +1754,124 @@ function applyUsbLaunch(){
   if(launchChosen||preferenceChanged||phase!=='edit'||scanning)return;
   const args=new URLSearchParams(location.search),hash=new URLSearchParams(location.hash.slice(1));
   if(args.get('mic')==='usb'||args.get('tgWebAppStartParam')==='usb'||hash.get('tgWebAppStartParam')==='usb'||tg?.initDataUnsafe?.start_param==='usb'){
-    launchChosen=true;micChoice=usbMode;wantedName='';fillInputs();
+    launchChosen=true;
+    if(!usbGuard()){micChoice=usbMode;wantedName=''}
+    fillInputs();
   }
   if(usbOnly())micMessage('Подключи приёмник к USB-C и открой камеру. Без внешнего входа запись не начнётся.');
 }
+// Record through native audio nodes, never through the speech model,
+// worker or main-thread sample callbacks. Keep the USB track for validation.
+let cleanPath=null;
+const cleanSelected=()=>$('audioProfile').value==='clean';
+function dropPath(){
+  const p=cleanPath;cleanPath=null;
+  if(!p)return;
+  clearInterval(p.interval);
+  for(const node of p.nodes)try{node.disconnect()}catch{}
+  stopTracks(p.out?.stream);
+}
+function pathLabel(){
+  if(cleanPath)return 'Чистый голос · приглушение гула и шипения';
+  if(!cleanSelected())return 'Оригинал · без фильтров суфлёра';
+  return stream?.getAudioTracks()[0]?.getSettings?.().noiseSuppression===true
+    ?'Включено шумоподавление системы':'Прямой вход · фильтры недоступны';
+}
+function pathMedia(){
+  if(!cleanPath)return stream;
+  return new MediaStream([...stream.getVideoTracks(),cleanPath.track]);
+}
+// Slowly learn the quietest level. Reduce steady background between words
+// by at most 10 dB, without switching off the mic or boosting the room.
+function ambienceGain(p,db,time){
+  if(!Number.isFinite(db)||db<=-100)return 1;
+  if(db<p.floor)p.floor=db;
+  else p.floor=Math.min(-44,p.floor+.07);
+  const threshold=clamp(p.floor+5,-68,-43);
+  if(db>=threshold+5){p.lastVoice=time;return 1}
+  if(time-p.lastVoice<.29)return 1;
+  const x=clamp((db-threshold)/5,0,1);
+  return .32+.68*x*x*(3-2*x);
+}
+function checkCleanPath(){
+  const p=cleanPath;
+  if(!p||!ctx)return;
+  const stamp=performance.now(),time=ctx.currentTime;
+  if(time!==p.time){p.time=time;p.alive=stamp;p.kicked=false}
+  if(stamp-p.alive>600&&!p.kicked&&ctx.state==='running'&&ctx.suspend){
+    // A WebView can report 'running' even with a frozen rendering clock.
+    p.kicked=true;
+    const audio=ctx;
+    audio.suspend().then(()=>{if(audio===ctx)resumeAudio()}).catch(()=>{});
+  }
+  if(ctx.state!=='running'||stamp-p.alive>500)resumeAudio();
+  const broken=p.track.readyState==='ended'||ctx.state==='closed'||stamp-p.alive>1800;
+  if(broken){
+    if(recording&&phase==='running'){
+      wasCut=true;streamNote='Остановился звук · проверь дубль';finish();
+    }else if(phase==='ready'||phase==='countdown'){
+      clearProbe();if($('soundDialog').open)$('soundDialog').close();dropPath();routeNote('Фильтр недоступен. Подключён прямой вход. Проверь звук перед записью.');
+    }
+    return;
+  }
+  if(ctx.state!=='running')return;
+  p.analyser.getFloatTimeDomainData(p.samples);
+  let sum=0,peak=0;
+  for(const x of p.samples){sum+=x*x;peak=Math.max(peak,Math.abs(x))}
+  const db=10*Math.log10(sum/p.samples.length+1e-12);
+  const target=ambienceGain(p,db,time);
+  if(Math.abs(target-p.target)>.035||target===1&&p.target!==1){
+    p.gain.gain.setTargetAtTime(target,time,target>p.target?.006:.13);p.target=target;
+  }
+  if(probeSession?.writer?.state==='recording'){
+    if(peak>=.989)probeSession.over++;
+    probeSession.peak=Math.max(probeSession.peak,peak);
+    if(!voiceInput)showProbeLevel(db);
+  }
+}
+function connectCleanPath(){
+  dropPath();
+  if(practice||!cleanSelected()||!ctx?.createMediaStreamDestination||!ctx.createBiquadFilter||!ctx.createAnalyser||!window.MediaStream||blockedInput)return;
+  const usb=stream.getAudioTracks()[0];
+  const p=cleanPath={nodes:[],floor:-50,target:1,time:ctx.currentTime,lastVoice:ctx.currentTime,alive:performance.now()};
+  try{
+    const keep=node=>(p.nodes.push(node),node);
+    const source=keep(ctx.createMediaStreamSource(new MediaStream([usb])));
+    const filter=(type,hz,q,gain=0)=>{
+      const f=keep(ctx.createBiquadFilter());f.type=type;
+      f.frequency.value=Math.min(ctx.sampleRate*.46,hz);f.Q.value=q;f.gain.value=gain;
+      return f;
+    };
+    const rumble=filter('highpass',76,-3),hiss=filter('highshelf',8100,0,-3.5);
+    const air=filter('lowpass',15500,-3);
+    const analyser=p.analyser=keep(ctx.createAnalyser());
+    analyser.fftSize=2048;p.samples=new Float32Array(analyser.fftSize);
+    const gain=p.gain=keep(ctx.createGain());
+    const out=p.out=keep(ctx.createMediaStreamDestination());
+    // If the device only has one input, avoid stereo encoding of silence.
+    try{if(usb.getSettings?.().channelCount===1)out.channelCount=1}catch{}
+    source.connect(rumble);rumble.connect(hiss);hiss.connect(air);
+    air.connect(analyser);analyser.connect(gain);gain.connect(out);
+    p.track=out.stream.getAudioTracks()[0];
+    if(!p.track||p.track.readyState==='ended'||!analyser.getFloatTimeDomainData)throw Error();
+    p.interval=setInterval(checkCleanPath,32);
+  }catch{dropPath()}
+}
+function showProbeLevel(db){
+  const strength=clamp((db+78)/60,0,1);
+  $('probeFill').style.transform='scaleX('+strength+')';
+  put('probeLevel',db<=-90?'Тишина':Math.round(db)+' дБ');
+}
+function ensureRecordPath(){
+  if(!cleanPath)return;
+  if(ctx?.state==='running'&&cleanPath.track.readyState!=='ended'&&(ctx.currentTime!==cleanPath.time||performance.now()-cleanPath.alive<900))return;
+  dropPath();
+  routeNote('Фильтр недоступен. Подключён прямой вход. Проверь звук перед записью.');
+}
 function audioSpec(choice=chosenInput()){
   return {...(choice?{deviceId:{exact:choice.deviceId}}:{}),
-    ...(usbGuard()?{}:{sampleRate:{ideal:48000}}),
-    echoCancellation:{ideal:false},autoGainControl:{ideal:false},noiseSuppression:{ideal:false}};
+    sampleRate:{ideal:48000},...(cleanSelected()?{channelCount:{ideal:1}}:{}),
+    echoCancellation:{ideal:false},autoGainControl:{ideal:false},noiseSuppression:{ideal:cleanSelected()}};
 }
 function micMessage(text){
   put('micNote',text);$('micNote').hidden=!text;
@@ -1866,6 +2086,7 @@ function showInputControls(){
 }
 function checkBeforeRecording(){
   if(checkingInput||blockedInput)return false;
+  ensureRecordPath();
   const t=stream?.getAudioTracks()[0];
   try{
     const actual=validateRoute(t,activeId?{deviceId:{exact:activeId}}:{});
@@ -1886,7 +2107,7 @@ function inputLost(){
   if(phase==='running'&&practice){reading=false;phase='ready';wordsSession?.stop();wordsSession=null;take=null}
   if(phase!=='ready')return;
   clearProbe();if($('soundDialog').open)$('soundDialog').close();
-  clearVoice();$('meter').hidden=true;
+  clearVoice();dropPath();$('meter').hidden=true;
   showInput(stream.getAudioTracks()[0],true);controls();
 }
 function inspectLiveRoute(listChanged=false){
@@ -1905,7 +2126,7 @@ async function reconnectUSB(preferSystem=false){
   if(checkingInput||phase!=='ready'||!stream)return;
   const my=attempt,video=stream.getVideoTracks?.()[0],old=stream.getAudioTracks()[0];
   const preserveRoute=blockedInput&&old?.readyState!=='ended'&&usbMatches(old);
-  clearTimeout(warningTimer);clearProbe();clearVoice();
+  clearTimeout(warningTimer);clearProbe();clearVoice();dropPath();
   checkingInput=true;blockedInput=true;showInputControls();
   $('flip').disabled=true;$('meter').hidden=true;routeNote('Проверяю вход…');
   let replacement;
@@ -1922,7 +2143,7 @@ async function reconnectUSB(preferSystem=false){
       bindCaptureTrack(audio);
     }
     showInput(audio,!usbMatches(audio));
-    if(!blockedInput&&sessionMode==='voice'){resumeAudio();await attachVoice()}
+    if(!blockedInput){resumeAudio();connectCleanPath();if(sessionMode==='voice')await attachVoice()}
     if(!blockedInput&&my===attempt)routeNote('Вход · '+activeName+'. Проверь звук.');
   }catch(e){
     if(my!==attempt){stopTracks(replacement);return}
@@ -2005,7 +2226,8 @@ function clearProbe(){
 }
 $('listenTest').onclick=()=>{
   if(phase!=='ready'||!stream||!checkBeforeRecording())return;
-  $('probeMeter').hidden=sessionMode!=='voice'||!voiceInput;probeTick=0;
+  $('probeMeter').hidden=!voiceInput&&!cleanPath;probeTick=0;
+  put('probePath',pathLabel());$('probeAdvice').hidden=true;
   put('probeLevel','—');$('probeFill').style.transform='scaleX(0)';
   $('probeRoute').hidden=!usbGuard()&&!external({label:activeName});
   clearProbe();put('probeMic',activeName||'Аудиовход системы');put('probeStatus','');
@@ -2014,11 +2236,13 @@ $('listenTest').onclick=()=>{
 $('soundDialog').addEventListener('close',clearProbe);
 $('probe').onclick=()=>{
   if(phase!=='ready'||!stream)return;
-  clearProbe();const s=probeSession={},data=[];
+  clearProbe();const s=probeSession={over:0,peak:0},data=[];
+  $('probeAdvice').hidden=true;
   const fail=()=>{if(probeSession===s){clearProbe();put('probeStatus','Проба недоступна. Сними короткий дубль для проверки.');$('probe').disabled=false}};
   try{
     if(!checkBeforeRecording())return fail();
-    const sound=new MediaStream(stream.getAudioTracks());
+    put('probePath',pathLabel());
+    const sound=new MediaStream(pathMedia().getAudioTracks());
     const type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(f=>MediaRecorder.isTypeSupported?.(f));
     const writer=s.writer=new MediaRecorder(sound,{...(type?{mimeType:type}:{}),audioBitsPerSecond:192000});
     writer.ondataavailable=e=>{if(e.data?.size)data.push(e.data)};
@@ -2029,6 +2253,10 @@ $('probe').onclick=()=>{
       clearTimeout(s.timer);clearTimeout(s.watch);
       s.url=URL.createObjectURL(new Blob(data,{type:data[0].type||writer.mimeType||type}));
       $('sample').src=s.url;$('sample').hidden=false;$('probe').disabled=false;
+      if(cleanPath&&(s.over>=2||s.peak<.001)){
+        $('probeAdvice').hidden=false;
+        put('probeAdvice',s.over>=2?'Перегрузка. Уменьши усиление на приёмнике и повтори пробу.':'Очень тихий сигнал. Проверь звук и уровень на передатчике.');
+      }
       put('probeStatus','Нажми ▶. При отключении петлички голос должен пропасть.');put('probe','Повторить пробу');
     };
     writer.start();put('probeStatus','Идёт запись · 4 с');$('probe').disabled=true;
@@ -2039,6 +2267,7 @@ fillInputs();
 
 applyUsbLaunch();
 window.addEventListener('load',applyUsbLaunch);
+if(document.readyState==='complete')backUpControls();
 
 // One local reading measures speech time, excluding silence. No raw audio,
 // transcript or calibration passage is persisted with the user's draft.
