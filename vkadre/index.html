@@ -188,6 +188,16 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 #refButton{margin:0;min-height:44px}
 #refReset{color:var(--muted)}
 
+#source[data-input=pending],#rxNote{color:#ffdc99}
+#verifyRX{margin:8px 0 0;min-height:44px;font-size:15px}
+#rxHead{overflow-wrap:anywhere;font-size:17px}
+#rxPrompt{font-size:19px;line-height:1.35;font-weight:600;min-height:76px;margin:17px 0}
+#rxMethod,#rxHelp{color:var(--lime)}
+#rxHelp{width:100%;margin-top:8px}
+#rxMeter,#rxProgress{display:block;width:100%;height:14px;accent-color:var(--lime);margin:14px 0}
+#receiverDialog .hint{margin-bottom:0}
+#rec:disabled{opacity:.42}
+
 </style>
 <script>if(location.hash.includes('tgWebApp') || window.TelegramWebviewProxy){let s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';document.head.append(s)}</script>
 
@@ -215,7 +225,7 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <div id="tabs" role="group" aria-label="Прокрутка"><button data-mode="voice" aria-pressed="true">По голосу</button><button data-mode="timer" aria-pressed="false">По времени</button><button data-mode="hand" aria-pressed="false">Вручную</button></div>
 <p class="hint" id="how">Silero VAD · В тишине текст ждёт.</p>
 <div id="follow">
-<div class="between"><label for="sync">Следить за речью</label><select id="sync"><option value="rhythm">По ритму</option><option value="words">По словам · RU</option><option value="steady">Ровный темп</option></select></div>
+<div class="between"><label for="sync">Следить за речью</label><select id="sync"><option value="rhythm">По ритму</option><option value="words" selected>По словам · RU</option><option value="steady">Ровный темп</option></select></div>
 <p id="wordsInfo" role="status" class="hint" hidden></p>
 </div>
 <div class="capture" role="group" aria-label="Настройки камеры">
@@ -263,6 +273,7 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <div class="between" id="inputTools" hidden><button id="source" aria-label="Выбрать микрофон"></button><button id="listenTest">Проба звука</button></div>
 <div id="routeWarning" role="alert" hidden></div>
 <div id="usbTools" hidden><button id="retryUsb">Проверить USB</button><button id="showRoute">Где выбрать вход?</button></div>
+<button id="verifyRX" class="main" hidden>Проверить петличку</button>
 <p id="recordSource" hidden></p>
 <div class="transport"><button id="prev" aria-label="Предыдущая строка">‹</button><button id="scrollOn" aria-label="Пауза текста">Ⅱ</button><button id="rec" aria-label="Начать запись"><span></span></button><button id="again" aria-label="К началу фразы">↶</button><button id="forward" aria-label="Следующая строка">›</button></div>
 <div class="between" id="runtime"><button id="slower" aria-label="Замедлить прокрутку">−5</button><span id="speed"></span><button id="faster" aria-label="Ускорить прокрутку">+5</button></div>
@@ -276,6 +287,18 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <p class="hint" id="saveHelp">На iPhone выбери «Сохранить видео» в меню «Поделиться». Сохрани дубль до закрытия страницы.</p>
 <button id="return" class="wide">К сценарию</button>
 </section>
+<dialog id="receiverDialog" aria-labelledby="rxHead">
+<form method="dialog" class="between"><h2 id="rxHead">Проверка петлички</h2><button class="accent">Закрыть</button></form>
+<p id="rxMethod"></p><p id="rxNote" role="status"></p>
+<p id="rxPrompt" aria-live="polite"></p>
+<progress id="rxProgress" max="1" value="0" aria-label="Ход проверки" hidden></progress>
+<meter id="rxMeter" min="0" max="1" value="0" aria-label="Уровень звука" hidden></meter>
+<button id="rxStart" class="main">Начать проверку</button>
+<button id="rxOther" class="wide">Нет кнопки Mute</button>
+<button id="rxSwitch" class="wide">Подключить через iPhone</button>
+<button id="rxHelp">Где выбрать вход на iPhone?</button>
+<p class="hint">Проба занимает до 9 секунд. Звук проверяется на телефоне и не сохраняется.</p>
+</dialog>
 <dialog id="routeHelp" aria-labelledby="routeTitle">
 <form method="dialog" class="between"><h2 id="routeTitle">USB-петличка</h2><button class="accent">Закрыть</button></form>
 <p id="routeNow"></p>
@@ -283,10 +306,10 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <li>Подключи приёмник в USB-C и включи передатчик петлички.</li>
 <li>Оставь камеру открытой. Смахни вниз от правого верхнего угла iPhone.</li>
 <li>Вверху нажми Telegram или Safari. В разделе «Аудиовход» или «Ввод» выбери приёмник, если он доступен.</li>
-<li>Вернись сюда и нажми «Проверить USB».</li>
+<li>Вернись и нажми «Проверить вход». Если есть кнопка Mute, оставь передатчик включённым до подсказки.</li>
 </ol>
 <p class="hint">Если входа нет, переподключи приёмник. Если Telegram видит только iPhone, попробуй Safari. Если у петлички необычное название, выбери её вручную в списке микрофонов.</p>
-<button id="retryFromHelp" class="main">Проверить USB</button>
+<button id="retryFromHelp" class="main">Проверить вход</button>
 </dialog>
 <dialog id="micDialog" aria-labelledby="micTitle">
 <form method="dialog" class="between"><h2 id="micTitle">Микрофон</h2><button class="accent">Закрыть</button></form>
@@ -435,7 +458,7 @@ class ReadingCursor{
   constructor(){this.reset()}
   reset(){
     this.span=0;this.silence=0;this.bend=false;this.debt=0;this.lastEdge=0;
-    this.ratio=1;this.lock=0;this.lastWord=-1;this.smooth=1;this.weight=1;
+    this.spoken=0;this.history=[];this.rate=0;this.buffered=0;this.ratio=1;this.lock=0;this.lastWord=-1;this.smooth=1;this.weight=1;
   }
   packet(rows,i,word,gate,adaptive){
     if(!gate.open){
@@ -443,6 +466,14 @@ class ReadingCursor{
       this.silence++;return;
     }
     const at=rows[i].offset+word;
+    this.spoken+=.032*(gate.motion??1);
+    // Pause estimates are not evidence of a permanent change of tempo.
+    // Forget a bad sentence estimate as fresh speech arrives.
+    if(this.lock<=0){
+      this.ratio+=(1-this.ratio)*.021;
+      this.debt*=.976;
+      if(this.lock< -2.4){this.rate=0;this.history.length=0}
+    }
     this.weight=rows[i].weights[Math.floor(word)]||1;
     if(adaptive&&this.silence>=(this.bend?4:8)&&this.span>.95&&this.lock<=0){
       let nearest=null;
@@ -456,11 +487,11 @@ class ReadingCursor{
         }
       }
       if(nearest!==null){
-        this.debt=nearest>0?Math.min(1.2,nearest*.70):nearest*.92;
+        this.debt=nearest>0?Math.min(1.2,nearest*.70):Math.max(-.8,nearest*.65);
         this.lastEdge=at+nearest;
         if(this.span>1.55&&this.silence>=8){
           const adjust=clamp(nearest/(this.span*2.8),-.26,.26);
-          this.ratio=clamp(this.ratio+adjust*(adjust>0?.57:.60),.78,1.18);
+          this.ratio=clamp(this.ratio+adjust*(adjust>0?.57:.60),.94,1.09);
         }
       }
     }
@@ -468,12 +499,28 @@ class ReadingCursor{
     this.span+=.032;this.silence=0;this.lock-=.032;
   }
   align(end,at){
-    if(end<=this.lastWord||Math.abs(end-at)>13)return;
+    if(end<=this.lastWord||end-at>38||at-end>22)return;
+    // Learn speed over a moving window of *voiced* seconds. A late
+    // transcription or a skipped paragraph must not set the tempo.
+    const now=this.spoken,first=this.history[0];
+    if(first&&now-first.t>1.15&&end-first.end>=3){
+      const measured=(end-first.end)/(now-first.t);
+      if(measured>=1&&measured<=6.6)this.rate=this.rate ? .68*this.rate+.32*measured : measured;
+    }
+    this.history.push({end,t:now});
+    while(this.history.length>1&&(this.history[0].t<now-3.4||this.history.length>20))this.history.shift();
     this.lastWord=end;this.lock=1.6;
-    // Partial results arrive a little after the word was spoken.
-    this.debt=clamp(end+.34-at,-4.5,12);
-    if(Math.abs(this.debt)>.75)this.ratio=clamp(this.ratio+.032*this.debt,.82,1.22);
-
+    this.debt=clamp(end+.72-at,-5,9);
+    this.ratio=clamp(this.ratio+.027*this.debt,.84,1.23);
+  }
+  // With a strong phrase match the already spoken words form a lower
+  // bound. Consume that distance without snapping straight to the target.
+  reconcile(at,step,dt){
+    if(this.lastWord<0||this.lock<=0)return step;
+    const distance=this.lastWord-at;
+    if(distance>1.25)return Math.max(step,dt*Math.min(18,3+distance*2.7));
+    if(distance< -2.2)return Math.min(step,dt*Math.max(.45,2+(distance+2.2)*.7));
+    return step;
   }
   advance(base,dt,gate,adaptive){
     if(!adaptive)return base*dt;
@@ -483,9 +530,10 @@ class ReadingCursor{
     // Only widen the upper bound after sustained fast syllables. Do
     // not apply the same speed-up twice after a high manual calibration.
     const extra=Math.max(0,(gate.fast||0)-Math.max(0,base*60-175)/175);
-    const speed=(gate.speed+extra)*this.ratio;
+    const estimate=(gate.speed+extra)*this.ratio;
+    const speed=anchored&&this.rate ? .26*estimate+.74*clamp(this.rate/base,.48,1.95) : estimate;
     const desired=anchored?clamp(this.debt*.65,-.38,.60):clamp(this.debt*.48,-.24,.16);
-    const goal=clamp(speed+desired,anchored?.56:.68,anchored?1.64:1.20+extra);
+    const goal=clamp(speed+desired,anchored?.42:.78,anchored?1.88:1.20+extra);
     this.smooth+=(goal-this.smooth)*(1-Math.exp(-dt/(anchored?.13:.19)));
     const paid=base*dt*(this.smooth-speed);
     if(this.debt*paid>0)this.debt-=Math.sign(paid)*Math.min(Math.abs(paid),Math.abs(this.debt));
@@ -493,7 +541,7 @@ class ReadingCursor{
     const factor=this.smooth/weight;
     // Punctuation predicts a *possible* boundary, never a reason to
     // catch up at double speed. Only a word match allows a larger change.
-    return base*dt*Math.min(factor,anchored?1.64:1.25+extra);
+    return base*dt*Math.min(factor,anchored?1.88:1.25+extra);
   }
 }
 
@@ -924,36 +972,96 @@ function wordIndex(rows){
   });
   return result;
 }
-function findAnchor(index,spoken,position,last=-1){
-  const tokens=russianWords(spoken).slice(-7);
-  if(tokens.length<2)return null;
-  let best=null,runner=null;
-  // This search never indexes the whole script per packet. Require two
-  // adjacent recognitions or a longer run with one missing/extra token.
-  let lo=0,hi=index.length;
-  while(lo<hi){const mid=(lo+hi)>>1;if(index[mid].end<position-5)lo=mid+1;else hi=mid}
-  for(let k=lo;k<index.length&&index[k].end<=position+13;k++){
-    const {token,end}=index[k];
-    if(token!==tokens.at(-1)||end<=last)continue;
-    let j=k-1,i=tokens.length-2,hits=1,letters=token.length,skip=0;
-    while(j>=0&&i>=0){
-      if(index[j].token===tokens[i]){
-        letters+=tokens[i].length;hits++;j--;i--;continue;
-      }
-      if(skip)break;
-      if(j>0&&index[j-1].token===tokens[i]){j--;skip=1}
-      else if(i>0&&index[j].token===tokens[i-1]){i--;skip=1}
-      else break;
+/* Russian speech alignment builds on the local alignment approach in
+ * https://github.com/JoeKarlsson/followspot (public/align.js).
+ * levenshtein below from Followspot, adapted for this standalone build.
+MIT License
+
+Copyright (c) 2026 Joe Karlsson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+function levenshtein(a, b) {
+  if (a === b) return 0;
+  const prev = new Array(b.length + 1);
+  for (let j = 0; j <= b.length; j++) prev[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    let diag = prev[0];
+    prev[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = prev[j];
+      prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
+      diag = tmp;
     }
-    const gap=Math.abs(end-position);
-    if(hits<2+skip||letters<6||(gap>4&&hits<3)||(gap>8&&hits<4))continue;
-    const score=hits*4+Math.min(letters,30)*.14-skip*1.6-gap*.52;
-    const item={score,end,hits};
-    if(!best||best.score<score){runner=best;best=item}
-    else if(!runner||runner.score<score)runner=item;
   }
-  return best&&(!runner||best.score-runner.score>.7)?best.end:null;
+  return prev[b.length];
 }
+
+function similarity(a,b){
+  if(a===b)return a.length<=2?1.2:3;
+  const n=Math.min(a.length,b.length);
+  if(n<4||Math.abs(a.length-b.length)>2||Math.max(a.length,b.length)>32||/\d/.test(a+b))return 0;
+  if(n>=5&&a.slice(0,n-1)===b.slice(0,n-1))return 2;
+  if(a[0]!==b[0])return 0;
+  return levenshtein(a,b)<=(n>=7?2:1)?1.8:0;
+}
+function findAnchor(index,spoken,position,last=-1){
+  const tokens=russianWords(spoken.slice(-240)).slice(-10);
+  if(tokens.length<2)return null;
+  let lo=0,hi=index.length;
+  while(lo<hi){const mid=(lo+hi)>>1;if(index[mid].end<position-22)lo=mid+1;else hi=mid}
+  const from=lo;
+  while(lo<index.length&&index[lo].end<=position+38)lo++;
+  const region=index.slice(from,lo);
+  // Bounded Smith-Waterman. Only the newest token may move the cursor.
+  // A repeated phrase at two plausible locations must earn more context.
+  const blank={score:0,hits:0,letters:0,solid:0,skips:0};
+  let prev=Array(region.length+1).fill(blank),best=null,runner=null;
+  for(let i=0;i<tokens.length;i++){
+    const tok=tokens[i],row=[blank];
+    for(let j=1;j<=region.length;j++){
+      const {token,end}=region[j-1],s=similarity(token,tok);
+      const diag=prev[j-1],gap=prev[j].score>row[j-1].score?prev[j]:row[j-1];
+      const score=diag.score+(s||-2.1);
+      const hit=s&&score>gap.score-1.85;
+      if(hit){
+        row[j]={score,hits:diag.hits+1,letters:diag.letters+Math.min(tok.length,10),
+          solid:diag.solid+Number(s===3),skips:diag.skips};
+      }else{
+        const base=score>gap.score-1.85?diag:gap;
+        const value=Math.max(score,gap.score-1.85);
+        row[j]=value<=0?blank:{...base,score:value,skips:base.skips+1};
+      }
+      if(!hit||i!==tokens.length-1)continue;
+      const {hits,letters,solid,skips}=row[j],d=Math.abs(end-position);
+      const needed=d>22?5:d>8?4:d>4?3:2;
+      if(hits<Math.max(needed,2+skips)||letters<6||solid<(d>8?2:1)||score<4)continue;
+      if(d>8&&(letters<14||skips>2))continue;
+      const item={score:score-Math.min(d,12)*.15,end};
+      if(!best||item.score>best.score){runner=best;best=item}
+      else if(!runner||runner.score<item.score)runner=item;
+    }
+    prev=row;
+  }
+  return best&&best.end>last&&(!runner||best.score-runner.score>.6)?best.end:null;
+}
+
 let speechModel=null,loadingRU=null,ruState='idle';
 function wordStatus(){
   return ({idle:'По ритму',loading:'Загрузка словаря',ready:'По словам · RU',error:'По ритму · словарь недоступен'})[ruState];
@@ -992,7 +1100,7 @@ function prepareWords(){
 }
 function followWords(rows,tracking,position){
   const index=wordIndex(rows);
-  let stopped=false,recog=null,previous='',n=0,queued=0,chunk=new Float32Array(2048);
+  let stopped=false,recog=null,previous='',n=0,queued=0,dropped=0,chunk=new Float32Array(2048);
   function stop(){
     stopped=true;
     try{recog?.remove()}catch{}
@@ -1000,7 +1108,7 @@ function followWords(rows,tracking,position){
   }
   function reset(){
     if(stopped)return;
-    stop();stopped=false;previous='';n=queued=0;
+    stop();stopped=false;previous='';n=queued=dropped=0;
   }
   function fail(){stop();ruState='error';showWordState()}
   function connect(){
@@ -1010,6 +1118,7 @@ function followWords(rows,tracking,position){
       queued=Math.max(0,queued-1);
       if(queued>6)return;
       const phrase=(m.result?.partial||m.result?.text||'').trim();
+      if(m.result?.text!==undefined)previous='';
       if(!phrase||phrase===previous)return;
       previous=phrase;
       const at=position(),end=findAnchor(index,phrase,at,tracking.lastWord);
@@ -1025,7 +1134,13 @@ function followWords(rows,tracking,position){
       chunk.set(pcm,n);n+=pcm.length;
       if(n<chunk.length)return;
       n=0;
-      if(queued>=16){fail();return}
+      // Bound latency. Drop stale PCM while the worker is busy, then
+      // resume from the newest utterance instead of disabling word tracking.
+      if(queued>=10){
+        if(++dropped>=24)reset();
+        return;
+      }
+      dropped=0;
       queued++;
       recog.acceptWaveformFloat(chunk,16000);
     }catch{fail()}
@@ -1085,7 +1200,7 @@ function keepAwake(){
 const prefKey='vkadre.controls.1';
 let editedSettings=false,deviceRead=false,storedControls='',lastDeviceWrite='';
 function controlState(){
-  const state={version:3,studioRevision:10,paceVersion:2,mode,rates:{...rates}};
+  const state={version:3,studioRevision:11,paceVersion:2,mode,rates:{...rates}};
   for(const id of saveFields)state[id]=$(id).value;
   return state;
 }
@@ -1101,12 +1216,13 @@ function applyControls(data){
     if(![2,3].includes(data.version)&&(id==='quality'||id==='fps'))continue;
     if(data.version!==3&&id==='level')continue;
     // Migrate the former defaults once, then honour the user's choices.
-    if(data.studioRevision!==10){
+    if(![10,11].includes(data.studioRevision)){
       if(id==='lineCount'&&+data[id]!==1)continue;
       if(id==='audioProfile'&&(data.studioRevision!==9||data[id]==='raw'))continue;
       if(id==='font'&&Number(data[id])===28)continue;
     }
     const field=$(id),value=field.value;
+    if(id==='sync'&&data.studioRevision!==11&&data[id]==='rhythm')continue;
     if(field.type==='range'&&!Number.isFinite(+data[id]))continue;
     field.value=String(data[id]);if(!field.value)field.value=value;
   }
@@ -1256,7 +1372,7 @@ function showStyles(){
 }
 $('tones').onclick=()=>{showStyles();$('intonation').showModal()};
 $('restore').onclick=()=>{blocks=parseText(script.value);showStyles();save();update()};
-function launchUrl(){return webUrl+(usbGuard()?'?mic=usb':'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
+function launchUrl(){return webUrl+(usbGuard()?(receiverLink?'?mic=rx':'?mic=usb'):'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
 function browserHelp(){$('webUrl').value=launchUrl();$('browser').showModal()}
 $('retryBrowser').onclick=browserHelp;$('outside').onclick=browserHelp;$('goSafari').onclick=browserHelp;
 $('launch').onclick=()=>{try{if(tg?.initData){tg.openLink(launchUrl());return}}catch{}window.open(launchUrl(),'_blank','noopener,noreferrer')};
@@ -1315,9 +1431,10 @@ function deadline(promise,ms,message,onLate){
   return Promise.race([Promise.resolve(promise).then(value=>{if(expired)onLate?.(value);return value}),timeout]).finally(()=>clearTimeout(timer));
 }
 async function accessMedia(my,retry=false){
-  const split=usbGuard();
+  const joint=needsReceiver();
+  const split=usbGuard()&&!joint;
   if(practice&&split)return pairUsb(null,my);
-  const audio=split?false:audioSpec();
+  const audio=split||joint?false:audioSpec();
   const mobile=/iPhone|iPad|Android/i.test(navigator.userAgent)||navigator.maxTouchPoints>1;
   const side=mobile?{exact:facing}:{ideal:facing};
   const options=practice?[false]:[{...constraints(true),facingMode:side},{...constraints(),facingMode:side},
@@ -1326,10 +1443,10 @@ async function accessMedia(my,retry=false){
   for(const video of options){
     if(my!==attempt)throw Error('Отменено');
     try{
-      const media=await deadline(navigator.mediaDevices.getUserMedia({audio,video}),30000,
+      const media=joint?await jointReceiver(my,video):await deadline(navigator.mediaDevices.getUserMedia({audio,video}),30000,
         'Камера не ответила. Проверь разрешения и открой ещё раз.',m=>m.getTracks().forEach(t=>t.stop()));
       if(my!==attempt){stopTracks(media);throw Error('Отменено')}
-      const route=split?{}:await inspectInput(media,audio,retry);
+      const route=split||joint?{}:await inspectInput(media,audio,retry);
       if(my!==attempt){stopTracks(media);throw Error('Отменено')}
       if(route.retry){stopTracks(media);return accessMedia(my,true)}
       if(video){
@@ -1351,11 +1468,11 @@ async function accessMedia(my,retry=false){
   if(audio.deviceId)throw Error(missingMic);
   throw error;
 }
-async function startStudio(isPractice){
+async function startStudio(isPractice,strategy='exact'){
   if(scanning||!lines.length||!['edit','ready'].includes(phase))return;
   if(launchChosen&&usbOnly()&&!preferenceChanged)chooseMic(usbMode);
   setRate();save();
-  report('');releaseMedia();cursor.reset();usbInterrupted=false;$('routeWarning').hidden=true;phase='loading';practice=isPractice;streamNote='';format='';pos=0;beat=wait=0;reading=false;ended=false;wasCut=false;gate=new SpeechPulse();detected=mode!=='voice';
+  report('');releaseMedia();cursor.reset();usbInterrupted=false;$('routeWarning').hidden=true;phase='loading';practice=isPractice;receiverStrategy=strategy;streamNote='';format='';pos=0;beat=wait=0;reading=false;ended=false;wasCut=false;gate=new SpeechPulse();detected=mode!=='voice';
   sessionMode=mode;moveNow=true;meterLast=-1;cameraInfo='';clockSecond=-1;voiceProblem=false;$('restartMic').hidden=true;
   script.readOnly=true;rec.disabled=true;$('flip').disabled=true;
   $('switchMode').hidden=true;$('format').classList.remove('lower');
@@ -1365,13 +1482,14 @@ async function startStudio(isPractice){
     if(!practice&&tg?.initData&&tg.isVersionAtLeast('8.0')){try{if(!tg.isFullscreen)tg.requestFullscreen();tg.lockOrientation()}catch{}}
     if(needMic&&!navigator.mediaDevices?.getUserMedia)throw Error('Камера или микрофон здесь недоступны. Открой страницу в Safari либо выбери репетицию по времени.');
     if(mode==='voice'&&$('sync').value==='words')prepareWords();
-    if(mode==='voice'||!practice&&(cleanSelected()||lavSelected())&&(window.AudioContext||window.webkitAudioContext)){
+    if(mode==='voice'||!practice&&(needsReceiver()||cleanSelected()||lavSelected())&&(window.AudioContext||window.webkitAudioContext)){
       if(!(window.AudioContext||window.webkitAudioContext))throw Error('Здесь нет доступа к анализу звука. Открой суфлёр в Safari или выбери «По времени».');
       try{ctx=new (window.AudioContext||window.webkitAudioContext)();resumeAudio()}catch(e){if(mode==='voice')throw e}
     }
     if(needMic){
       await refreshInputs();
       if(my!==attempt)return;
+      if(!practice&&iosDevice()&&!micChoice&&usbChoices().length===1)chooseMic(usbMode);
       const media=await accessMedia(my);
       if(my!==attempt){media.getTracks().forEach(t=>t.stop());return}
       stream=media;
@@ -1396,6 +1514,7 @@ async function startStudio(isPractice){
     phase='ready';typeset();reportVideo();$('flip').disabled=false;keepAwake();$('meter').classList.remove('heard');$('meter').hidden=blockedInput||mode!=='voice';$('runtime').hidden=mode==='hand';$('clock').textContent='00:00';$('count').hidden=true;
     $('clock').classList.remove('on');rec.className=practice?'practice':'';rec.disabled=false;
     controls();paint(0);last=performance.now();raf=requestAnimationFrame(loop);
+    if(needsReceiver()&&!blockedInput)presentTest();
   }catch(e){
     if(my!==attempt)return;
     learning=false;toEdit();
@@ -1530,7 +1649,7 @@ function renderPrompt(dt){
   if(settledRow<pos&&dt>0){
     if(!slide){
       const seconds=60*lines[settledRow].words.length/num('wpm');
-      slideDuration=room>=4?clamp(seconds*.42,.16,.245):clamp(seconds*.66,.18,.32);
+      slideDuration=wordsSession&&cursor.lastWord>lines[pos].offset+lines[pos].words.length ? .16 : room>=4?clamp(seconds*.42,.16,.245):clamp(seconds*.66,.18,.32);
     }
     slide=Math.min(1,slide+Math.min(dt,.041)/slideDuration);
     if(slide>=1){settledRow++;slide=0}
@@ -1621,11 +1740,19 @@ function readFrame(dt){
   const pace=num('wpm')/60;
   const voiced=sessionMode==='voice';
   const step=voiced?cursor.advance(pace,dt,gate,$('sync').value!=='steady'):pace*dt;
+  // Preserve speech packets delivered together during a slow video frame.
+  // Never discard the remainder of an utterance at the end of a line.
   // Do not race through one-word lines or commit a second unseen line if
   // the browser delivers buffered audio after a long video frame.
   const minimum=num('lineCount')>=4?.20:.33;
-  beat+=voiced?Math.min(step,dt*l.words.length/minimum):step;
-  if(voiced&&settledRow<pos&&beat>=l.words.length){beat=l.words.length-.001;return}
+  const measured=wordsSession?cursor.reconcile(l.offset+beat,step,dt):step;
+  const paid=voiced?Math.min(cursor.buffered,dt*4):0;
+  cursor.buffered-=paid;
+  beat+=voiced?Math.min(measured+paid,dt*l.words.length/minimum):step;
+  if(voiced&&settledRow<pos&&beat>=l.words.length){
+    cursor.buffered=Math.min(6,cursor.buffered+beat-l.words.length+.001);
+    beat=l.words.length-.001;return;
+  }
   if(beat<l.words.length)return;
   const rest=beat-l.words.length;beat=l.words.length;
   if(sessionMode==='timer'&&l.pause)wait=l.pause;
@@ -1647,6 +1774,12 @@ function loop(t){
     const sec=Math.floor(Math.max(0,t-beginTime)/1000);
     if(sec!==clockSecond){put('clock',time(sec));clockSecond=sec}
     if(sessionMode==='timer')readFrame(dt);
+    // When the speaker pauses the decoder may finish its last phrase
+    // slightly later. Settle only up to the confirmed word, no clock drift.
+    if(wordsSession&&reading&&!dragging&&!detected&&settledRow===pos&&
+      !document.hidden&&cursor.lastWord>=lines[pos].offset+lines[pos].words.length){
+      beat=lines[pos].words.length;advance();
+    }
   }
   if(['ready','countdown','running'].includes(phase)){paint(dt);raf=requestAnimationFrame(loop)}
 }
@@ -1714,6 +1847,7 @@ function finish(){
 }
 rec.onclick=()=>{
   if(phase==='ready'){
+    if(needsReceiver()&&!matchesProof()){presentTest();return}
     if(stream&&usbGuard()&&!checkBeforeRecording())return;
     if(ended)moveTo(0);
     if(!practice)protect(true);
@@ -2112,17 +2246,19 @@ function chooseMic(id){
   try{localStorage.setItem('vkadre.input',JSON.stringify({version:2,id,name:wantedName}))}catch{}
   fillInputs();
 }
-let centerLaunch=false;
+let centerLaunch=false,receiverLink=false;
 function centerSetup(){
   mode='voice';$('lineCount').value='5';$('font').value='20';$('audioProfile').value='lav';
-  if($('sync').value==='steady')$('sync').value='rhythm';
+  if(receiverLink)$('sync').value='words';
+  else if($('sync').value==='steady')$('sync').value='rhythm';
   selectRate();
 }
 function applyUsbLaunch(){
   if(launchChosen||preferenceChanged||phase!=='edit'||scanning)return;
   const args=new URLSearchParams(location.search),hash=new URLSearchParams(location.hash.slice(1));
   const params=[args.get('mic'),args.get('tgWebAppStartParam'),hash.get('tgWebAppStartParam'),tg?.initDataUnsafe?.start_param];
-  const centered=params.includes('usb5')||params.includes('usb3');
+  receiverLink=params.includes('rx');
+  const centered=receiverLink||params.includes('usb5')||params.includes('usb3');
   if(centered||params.includes('usb')){
     launchChosen=true;
     if(!usbGuard()){micChoice=usbMode;wantedName=''}
@@ -2130,10 +2266,13 @@ function applyUsbLaunch(){
       // A purpose-specific link. Keep calibration, script, camera and the
       // explicitly selected receiver. Normal launches restore later edits.
       centerLaunch=true;centerSetup();update();showWordState();
+      if(receiverLink)prepareWords();
     }
     fillInputs();
   }
-  if(usbOnly())micMessage('Подключи приёмник к USB-C и открой камеру. Без внешнего входа запись не начнётся.');
+  if(mode==='voice'&&$('sync').value==='words'&&!args.has('check')&&!receiverLink&&
+    !navigator.connection?.saveData&&script.value.trim())prepareWords();
+  if(usbOnly())micMessage(receiverLink?'Включи петличку, подключи приёмник к USB-C и открой камеру. Сначала проверим, откуда идёт звук.':'Подключи приёмник к USB-C и открой камеру. Без внешнего входа запись не начнётся.');
 }
 // Record through native audio nodes, never through the speech model,
 // worker or main-thread sample callbacks. Keep the USB track for validation.
@@ -2173,7 +2312,7 @@ function lostPath(p){
   }else if(phase==='ready'||phase==='countdown'){
     if(phase==='countdown')finish();
     clearProbe();if($('soundDialog').open)$('soundDialog').close();
-    dropPath();routeNote('Обработка недоступна. Подключён прямой вход. Проверь звук перед записью.');
+    dropPath();resetReceiver();showInputControls();routeNote('Обработка недоступна. Подключён прямой вход. Проверь звук перед записью.');
   }
 }
 async function connectRecorderPath(){
@@ -2346,7 +2485,7 @@ function fillInputs(){
     b.onclick=()=>{
       if(phase!=='ready'||checkingInput)return;
       chooseMic(id);$('micDialog').close();
-      if(usbGuard())return reconnectUSB();
+      if(usbGuard()&&!needsReceiver())return reconnectUSB();
       return startStudio(practice);
     };
     $('inputList').append(b);
@@ -2422,6 +2561,9 @@ async function inspectInput(media,audio,retry){
     const track=media.getAudioTracks()[0];
     const device=validateRoute(track,audio);
     const auto=chosenInput();
+    if(!practice&&!micChoice&&iosDevice()&&auto&&usbChoices().length===1&&!retry){
+      chooseMic(usbMode);return {retry:true};
+    }
     if(!retry&&!micChoice&&!audio.deviceId&&auto&&device.id!==auto.deviceId&&device.label!==auto.label)return {retry:true};
     showInput(track);
     if(!external(device)&&!micChoice&&/iphone|ipad/i.test(navigator.userAgent))routeNote('Вход системы. Для петлички выбери «Только USB».');
@@ -2454,10 +2596,7 @@ function releaseInput(){
   ++listRevision;blockedInput=checkingInput=false;watchAt=0;activeId=activeName='';knownInList=false;
   for(const id of ['micDialog','routeHelp','soundDialog'])if($(id).open)$(id).close();
   $('usbTools').hidden=$('recordSource').hidden=true;
-  if(priorAudioMode!==null){
-    try{navigator.audioSession.type=priorAudioMode}catch{}
-    priorAudioMode=null;
-  }
+  resetReceiver();restoreSession();
 }
 function currentAttempt(my){if(my!==attempt)throw Error('Отменено')}
 async function audioOnly(spec,my){
@@ -2539,7 +2678,14 @@ function bindCaptureTrack(t){
     if(t.kind==='audio'&&usbGuard())return inputLost();
     endStream();
   };
-  t.onmute=()=>{clearTimeout(warningTimer);warningTimer=setTimeout(()=>{
+  t.onmute=()=>{
+    if(t.kind==='audio'&&needsReceiver()&&stream?.getTracks().includes(t)){
+      resetReceiver();
+      if(phase==='countdown')finish();
+      if(phase==='running'&&recording)return inputLost();
+      if(phase==='ready')showInputControls();
+    }
+    clearTimeout(warningTimer);warningTimer=setTimeout(()=>{
     if(!stream?.getTracks().some(tr=>tr.muted))return;
     if(usbGuard()&&stream?.getAudioTracks()[0]?.muted)inputLost();else endStream();
   },5000)};
@@ -2551,12 +2697,16 @@ function showInputControls(){
   $('recordSource').hidden=!(phase==='running'&&recording&&external({label:activeName}));
   $('source').disabled=$('retryUsb').disabled=$('listenTest').disabled=checkingInput;
   $('listenTest').hidden=!window.MediaRecorder||blockedInput;
-  $('retryUsb').textContent=checkingInput?'Проверяю…':'Проверить USB';
+  $('retryUsb').textContent=checkingInput?'Проверяю…':needsReceiver()?(receiverStrategy==='system'?'Выбрать RX напрямую':'Через iPhone'):'Проверить USB';
   if(phase==='ready')rec.disabled=!!(stream&&(blockedInput||checkingInput));
+  updateReceiver();
 }
-function checkBeforeRecording(){
+function checkBeforeRecording(testOnly=false){
   if(checkingInput||blockedInput)return false;
   ensureRecordPath();
+  if(!testOnly&&needsReceiver()&&!matchesProof()){
+    routeNote('Вход изменился. Проверь петличку ещё раз.');updateReceiver();return false;
+  }
   const t=stream?.getAudioTracks()[0];
   try{
     const actual=validateRoute(t,activeId?{deviceId:{exact:activeId}}:{});
@@ -2570,6 +2720,7 @@ function checkBeforeRecording(){
 }
 function inputLost(){
   if(!stream||checkingInput)return;
+  resetReceiver();
   if(phase==='running'&&recording){
     usbInterrupted=true;wasCut=true;finish();return;
   }
@@ -2586,6 +2737,10 @@ function inspectLiveRoute(listChanged=false){
   if(!t||!usbGuard())return;
   const now=currentInput(t);
   const disappeared=listChanged&&knownInList&&inputs.some(x=>!/^Микрофон \d+$/.test(x.label))&&!inputs.some(x=>x.deviceId===activeId);
+  if(listChanged&&proof&&proof.first&&inputs[0]?.deviceId&&proof.first!==inputs[0].deviceId){
+    if(phase==='running'||phase==='countdown')return inputLost();
+    resetReceiver();showInputControls();routeNote('Изменился системный вход. Проверь петличку.');
+  }
   if(disappeared||t.readyState==='ended'||(activeId&&now.id!==activeId)||now.label!==activeName||!external(now))inputLost();
 }
 function watchInput(t){
@@ -2594,6 +2749,22 @@ function watchInput(t){
 }
 async function reconnectUSB(preferSystem=false){
   if(checkingInput||phase!=='ready'||!stream)return;
+  if(needsReceiver()){
+    const current=trackIn();
+    if(!usbMatches(current))return startStudio(false,preferSystem?'system':'exact');
+    // Keep an OS route the user has just selected in Control Center.
+    if(blockedInput){
+      const my=attempt;
+      checkingInput=true;showInputControls();
+      try{
+        showInput(current);resumeAudio();await connectRecorderPath();
+        if(my===attempt&&sessionMode==='voice')await attachVoice();
+      }finally{if(my===attempt){checkingInput=false;controls()}}
+      if(my!==attempt)return;
+    }
+    if(!blockedInput)presentTest();
+    return;
+  }
   const my=attempt,video=stream.getVideoTracks?.()[0],old=stream.getAudioTracks()[0];
   const preserveRoute=blockedInput&&old?.readyState!=='ended'&&usbMatches(old);
   clearTimeout(warningTimer);clearProbe();clearVoice();dropPath();
@@ -2627,12 +2798,17 @@ async function reconnectUSB(preferSystem=false){
     }
   }
 }
-$('retryUsb').onclick=()=>reconnectUSB(true);
+$('retryUsb').onclick=()=>needsReceiver()?startStudio(false,receiverStrategy==='exact'?'system':'exact'):reconnectUSB(true);
 $('showRoute').onclick=()=>$('routeHelp').showModal();
-$('retryFromHelp').onclick=()=>{$('routeHelp').close();return reconnectUSB(true)};
+$('retryFromHelp').onclick=async()=>{
+  $('routeHelp').close();
+  if(needsReceiver())await refreshInputs();
+  return reconnectUSB(true);
+};
 $('probeRoute').onclick=()=>{
   $('soundDialog').close();clearProbe();
   if(!usbGuard())chooseMic(usbMode);
+  if(needsReceiver()){resetReceiver();showInputControls();return startStudio(false,receiverStrategy==='exact'?'system':'exact')}
   put('routeNow','Проверь вход в Пункте управления, даже если в суфлёре стоит '+(activeName||'USB')+'.');
   $('routeHelp').showModal();
 };
@@ -2670,7 +2846,7 @@ async function inputsChanged(){
   if(usbGuard()){
     const previouslyBlocked=blockedInput;
     inspectLiveRoute(listed);
-    if(phase==='ready'&&blockedInput){
+    if(phase==='ready'&&blockedInput&&(!needsReceiver()||!$('routeHelp').open)){
       const current=stream.getAudioTracks()[0];
       if(previouslyBlocked&&usbMatches(current)&&(!currentInput(current).id||inputs.some(x=>x.deviceId===currentInput(current).id)))await reconnectUSB();
       else if(chosenInput())routeNote('Найден вход · '+chosenInput().label+'. Нажми «Проверить USB».');
@@ -2686,7 +2862,12 @@ async function inputsChanged(){
   }
 }
 navigator.mediaDevices?.addEventListener?.('devicechange',inputsChanged);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&phase==='ready'&&usbGuard())inputsChanged()});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&phase==='ready'&&needsReceiver()){
+    resetReceiver();showInputControls();
+  }
+  if(!document.hidden&&phase==='ready'&&usbGuard())inputsChanged();
+});
 function clearProbe(){
   const s=probeSession;probeSession=null;
   if(!s)return;
@@ -2696,7 +2877,7 @@ function clearProbe(){
   if(s.url)URL.revokeObjectURL(s.url);
 }
 $('listenTest').onclick=()=>{
-  if(phase!=='ready'||!stream||!checkBeforeRecording())return;
+  if(phase!=='ready'||!stream||!checkBeforeRecording(true))return;
   $('probeMeter').hidden=!voiceInput&&!cleanPath;probeTick=0;
   put('probePath',pathLabel());$('probeAdvice').hidden=true;
   put('probeLevel','—');$('probeFill').style.transform='scaleX(0)';
@@ -2711,7 +2892,7 @@ $('probe').onclick=()=>{
   $('probeAdvice').hidden=true;
   const fail=()=>{if(probeSession===s){clearProbe();put('probeStatus','Проба недоступна. Сними короткий дубль для проверки.');$('probe').disabled=false}};
   try{
-    if(!checkBeforeRecording())return fail();
+    if(!checkBeforeRecording(true))return fail();
     put('probePath',pathLabel());
     const sound=new MediaStream(pathMedia().getAudioTracks());
     const type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(f=>MediaRecorder.isTypeSupported?.(f));
@@ -2792,6 +2973,268 @@ fillInputs();
 applyUsbLaunch();
 window.addEventListener('load',applyUsbLaunch);
 if(document.readyState==='complete')backUpControls();
+
+// iOS WebKit can label the stream with a requested device even when the
+// physical route has not moved. Keep track selection and sound checks separate.
+// WebKit #228753, #284617, #211192. Combined grant and post-grant session
+// activation also used in github.com/kentcdodds/kody-video (issue/PR 85).
+const iosDevice=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)||
+  (/Macintosh|MacIntel/i.test(navigator.userAgent+' '+navigator.platform)&&navigator.maxTouchPoints>1)||tg?.platform==='ios';
+let receiverStrategy='exact',proof=null,trial=null;
+const needsReceiver=()=>!practice&&usbGuard()&&(iosDevice()||receiverLink);
+const trackIn=()=>stream?.getAudioTracks()[0];
+const trackOut=()=>cleanPath?.track||trackIn();
+function matchesProof(){
+  return !!proof&&proof.attempt===attempt&&proof.raw===trackIn()&&proof.encoded===trackOut()&&
+    proof.id===activeId&&proof.label===activeName&&!proof.raw.muted&&proof.raw.readyState!=='ended';
+}
+function restoreSession(){
+  if(priorAudioMode===null)return;
+  try{
+    // Never set playback while a capture track is live.
+    if(iosDevice()&&priorAudioMode==='auto'&&navigator.audioSession.type==='play-and-record')navigator.audioSession.type='playback';
+    navigator.audioSession.type=priorAudioMode;
+  }catch{try{navigator.audioSession.type=priorAudioMode}catch{}}
+  priorAudioMode=null;
+}
+const canRetryInput=e=>['NotFoundError','OverconstrainedError','ConstraintNotSatisfiedError','NotReadableError','TypeError'].includes(e?.name);
+async function jointReceiver(my,video){
+  let media;
+  const waitRoute=async()=>{
+    useRecordingSession();
+    await new Promise(resolve=>setTimeout(resolve,240));
+    currentAttempt(my);await refreshInputs();currentAttempt(my);
+  };
+  const ask=async (choice,strict)=>{
+    currentAttempt(my);
+    if(media){stopTracks(media);media=null}
+    const audio=audioSpec(choice);
+    const allowed=navigator.mediaDevices.getSupportedConstraints?.()||{};
+    if(strict&&directInput())for(const k of ['echoCancellation','autoGainControl','noiseSuppression']){
+      if(allowed[k])audio[k]={exact:false};
+    }
+    media=await deadline(navigator.mediaDevices.getUserMedia({video,audio}),30000,
+      'Нет ответа от камеры или микрофона.',stopTracks);
+    currentAttempt(my);
+    if(!media.getAudioTracks()[0]||!media.getVideoTracks()[0])throw Error(missingMic);
+    // Keep this grant alive throughout preview, verification and take.
+    await waitRoute();
+  };
+  const open=async choice=>{
+    try{await ask(choice,true)}
+    catch(e){
+      if(!canRetryInput(e)||['width','height','frameRate','facingMode'].includes(e.constraint))throw e;
+      if(e.name==='OverconstrainedError'&&e.constraint==='deviceId')throw e;
+      await ask(choice,false);
+    }
+  };
+  try{
+    const initial=receiverStrategy==='system'?null:chosenInput();
+    try{await open(initial)}
+    catch(e){
+      if(!initial||!canRetryInput(e)||['width','height','frameRate','facingMode'].includes(e.constraint))throw e;
+      await open(null);receiverStrategy='system';
+    }
+    const selected=chosenInput();
+    // An implicit first grant may return the expected label while still
+    // using the phone. Always issue an explicit request once IDs are known.
+    if(receiverStrategy==='exact'&&selected&&(!initial||initial.deviceId!==selected.deviceId)){
+      try{await open(selected)}
+      catch(e){
+        if(!canRetryInput(e))throw e;
+        await open(null);receiverStrategy='system';
+      }
+    }
+    if(!usbMatches(media.getAudioTracks()[0])&&receiverStrategy==='exact'&&chosenInput()){
+      // Clear any preferred port so Control Center can supply the route.
+      await open(null);receiverStrategy='system';
+    }
+    const t=media.getAudioTracks()[0];
+    showInput(t,!usbMatches(t));
+    return media;
+  }catch(e){stopTracks(media);throw e}
+}
+
+// A timed A/B/A check using the receiver's own mute button. A user without
+// a mute button can compare local friction on the phone and on the lav.
+// A result belongs only to this live input + recording track pair.
+const testsRX={
+  mute:{
+    intro:'Считай вслух без пауз. По подсказке нажми Mute на петличке и потом включи звук обратно. Приёмник оставь в телефоне.',
+    steps:['Говори с включённой петличкой','Нажми Mute и продолжай говорить','Сними Mute и продолжай говорить'],
+    times:[2400,3300,3100],ranges:[[600,2200],[3800,5500],[7100,8600]]
+  },
+  rub:{
+    intro:'Поставь телефон на расстоянии вытянутой руки от петлички. Молчи. Сначала слегка потри пальцем корпус у нижнего края iPhone, потом ветрозащиту петлички.',
+    steps:['Потри корпус iPhone у разъёма','Убери руку от телефона','Теперь потри саму петличку'],
+    times:[2700,1600,3000],ranges:[[700,2450],[3150,4200],[5250,7150]]
+  }
+};
+function testVerdict(method,frames){
+  const values=testsRX[method].ranges.map(([a,b])=>{
+    const v=frames.filter(([ms,db])=>ms>=a&&ms<=b&&Number.isFinite(db)).map(([,db])=>db).sort((a,b)=>a-b);
+    if(v.length<11)return null;
+    return v[Math.floor(v.length*.78)];
+  });
+  const [a,b,c]=values;
+  if(values.includes(null))return {ok:false,reason:'Поток прервался. Повтори проверку.'};
+  if(method==='mute'){
+    if(Math.min(a,c)<-60)return {ok:false,reason:'До или после Mute не слышно голоса. Включи звук петлички и повтори.'};
+    if(b> -56||Math.min(a,c)-b<22)return {ok:false,reason:'При Mute звук не исчез. Возможно, пишет iPhone.'};
+    return {ok:true,reason:'При Mute звук исчез и вернулся.'};
+  }
+  if(c< -45||c-b<18||c-a<13)return {ok:false,reason:'Петличка не звучала заметно громче телефона. Проверь вход.'};
+  return {ok:true,reason:'Шорох на петличке заметно громче телефона.'};
+}
+function recordedFrames(audio){
+  const frames=[],n=Math.max(1,Math.round(audio.sampleRate*.032));
+  const l=audio.getChannelData(0),r=audio.numberOfChannels>1?audio.getChannelData(1):l;
+  for(let i=0;i+n<=l.length;i+=n){
+    let a=0,b=0;
+    for(let j=i;j<i+n;j++){a+=l[j]*l[j];b+=r[j]*r[j]}
+    frames.push([1000*i/audio.sampleRate,10*Math.log10(Math.max(a,b)/n+1e-12)]);
+  }
+  return frames;
+}
+function clearTrial(){
+  const s=trial;trial=null;
+  if(!s)return;
+  clearInterval(s.interval);clearTimeout(s.timeout);
+  if(s.writer?.state==='recording')try{s.writer.stop()}catch{}
+  for(const node of s.nodes)try{node.disconnect()}catch{}
+}
+function resetReceiver(){
+  proof=null;clearTrial();
+  if($('receiverDialog').open)$('receiverDialog').close();
+}
+function updateReceiver(){
+  const guard=needsReceiver()&&!!stream&&phase==='ready'&&!blockedInput&&!checkingInput;
+  const verified=matchesProof();
+  $('verifyRX').hidden=!guard;
+  if(!guard)return;
+  $('source').dataset.input=verified?'usb':'pending';
+  put('verifyRX',verified?'Сигнал проверен · проверить ещё раз':'Проверить петличку');
+  $('verifyRX').className=verified?'wide':'main';
+  if(!verified)rec.disabled=true;
+}
+function presentTest(mode='mute',notice=''){
+  if(phase!=='ready'||!stream||blockedInput||checkingInput)return;
+  clearTrial();
+  const dialog=$('receiverDialog');
+  dialog.dataset.mode=mode;
+  put('rxHead',activeName||'USB');
+  const first=inputs.find(d=>!alias(d.deviceId));
+  const phone=iosDevice()&&first&&internalLabel(first.label);
+  put('rxMethod',receiverStrategy==='system'?'Выбор через iPhone':'Прямой выбор входа');
+  put('rxNote',notice||(phone?'Первым в списке iOS стоит микрофон телефона. Проверь сигнал.':'Название входа сообщает система. Проверим сам звук.'));
+  put('rxPrompt',testsRX[mode].intro);
+  put('rxOther',mode==='mute'?'Нет кнопки Mute':'Проверить кнопкой Mute');
+  put('rxStart',notice?'Повторить проверку':'Начать проверку');
+  put('rxSwitch',receiverStrategy==='exact'?'Подключить через iPhone':'Подключить RX напрямую');
+  for(const id of ['rxOther','rxStart','rxSwitch','rxHelp'])$(id).hidden=false;
+  $('rxMeter').hidden=$('rxProgress').hidden=true;
+  if(!dialog.open)dialog.showModal();
+}
+function failTrial(s,reason){
+  if(trial!==s)return;
+  const mode=s.mode;
+  clearTrial();proof=null;updateReceiver();
+  presentTest(mode,reason+' Запись закрыта. Попробуй другой способ подключения.');
+}
+async function judgeTrial(s){
+  if(s!==trial)return;
+  put('rxPrompt','Сравниваю звук…');
+  const live=testVerdict(s.mode,s.frames);
+  let file=null;
+  const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(s.writer&&!s.parts.length)return failTrial(s,'Нет звука в файле пробы.');
+  if(Offline&&s.parts.length)try{
+    const blob=new Blob(s.parts,{type:s.parts[0].type||s.writer.mimeType});
+    if(blob.size>0&&blob.size<4000000){
+      const samples=await deadline(new Offline(2,1,48000).decodeAudioData(await blob.arrayBuffer()),3400,'Нет декодера');
+      file=testVerdict(s.mode,recordedFrames(samples));
+    }
+  }catch{} // The live meter still checks the exact track passed to MediaRecorder.
+  if(s!==trial)return;
+  const verdict=file||live;
+  if(!verdict.ok)return failTrial(s,verdict.reason);
+  if(live.ok===false&&s.frames.length>=120&&s.frames.some(([,db])=>db> -75))return failTrial(s,live.reason);
+  if(!checkBeforeRecording(true)||trackIn()!==s.raw||trackOut()!==s.encoded||s.id!==attempt||s.raw.muted||
+     s.encoded.muted||s.encoded.readyState==='ended')return failTrial(s,'Вход сменился.');
+  proof={raw:s.raw,encoded:s.encoded,attempt,id:activeId,label:activeName,first:inputs[0]?.deviceId};
+  clearTrial();$('receiverDialog').close();
+  routeNote(verdict.reason);controls();
+}
+function startTrial(){
+  if(trial||phase!=='ready'||!checkBeforeRecording(true))return;
+  proof=null;resumeAudio();updateReceiver();
+  const mode=$('receiverDialog').dataset.mode,plan=testsRX[mode];
+  const s=trial={mode,id:attempt,raw:trackIn(),encoded:trackOut(),frames:[],nodes:[],parts:[]};
+  const media=new MediaStream([s.encoded]);
+  try{
+    // Independent metering of the same output fed into the movie writer.
+    // Split to avoid cancellation on a one-sided or inverted receiver.
+    const source=ctx.createMediaStreamSource(media);s.nodes.push(source);
+    const split=ctx.createChannelSplitter(2);s.nodes.push(split);source.connect(split);
+    s.meters=[0,1].map(i=>{
+      const a=ctx.createAnalyser();a.fftSize=2048;s.nodes.push(a);
+      split.connect(a,i);return [a,new Float32Array(2048)];
+    });
+  }catch{s.meters=null}
+  try{
+    const type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported?.(t));
+    const writer=s.writer=new MediaRecorder(media,{...(type?{mimeType:type}:{}),audioBitsPerSecond:recordingRate()});
+    writer.ondataavailable=e=>{if(s===trial&&e.data?.size)s.parts.push(e.data)};
+    writer.onerror=()=>failTrial(s,'Ошибка записи пробы.');
+    writer.onstop=()=>{if(s===trial&&s.complete)judgeTrial(s)};
+    writer.start();
+  }catch{ s.writer=null;if(!s.meters)return failTrial(s,'Не удалось измерить сигнал.') }
+  for(const id of ['rxOther','rxStart','rxSwitch','rxHelp'])$(id).hidden=true;
+  $('rxMeter').hidden=$('rxProgress').hidden=false;
+  put('rxNote',mode==='mute'?'Всё время считай вслух. Не отключай приёмник.':'Без речи. Держи петличку подальше от iPhone.');
+  const start=performance.now(),[a,b,c]=plan.times,total=a+b+c;
+  let previous=-1;
+  const tick=()=>{
+    if(trial!==s)return;
+    const t=performance.now()-start,step=t<a?0:t<a+b?1:2;
+    if(document.hidden||s.raw!==trackIn()||s.encoded!==trackOut()||s.raw.muted||s.encoded.muted||
+      s.encoded.readyState==='ended'||phase!=='ready'||(s.last&&t-s.last>420))return failTrial(s,'Сигнал прервался.');
+    s.last=t;
+    if(step!==previous){
+      previous=step;put('rxPrompt',plan.steps[step]);put('rxMethod','Шаг '+(step+1)+' из 3');
+    }
+    $('rxProgress').value=t/total;
+    if(s.meters){
+      let energy=0;
+      for(const [meter,samples] of s.meters){
+        meter.getFloatTimeDomainData(samples);let sum=0;
+        for(const x of samples)sum+=x*x;
+        energy=Math.max(energy,sum/samples.length);
+      }
+      const db=10*Math.log10(energy+1e-12);
+      s.frames.push([t,db]);$('rxMeter').value=clamp((db+80)/72,0,1);
+    }
+    if(t<total)return;
+    s.complete=true;clearInterval(s.interval);
+    if(!s.writer)return judgeTrial(s);
+    if(s.writer.state!=='recording')return failTrial(s,'Проба прервалась.');
+    try{s.writer.stop()}catch{failTrial(s,'Ошибка пробы.')}
+  };
+  s.interval=setInterval(tick,36);s.timeout=setTimeout(()=>failTrial(s,'Нет ответа от микрофона.'),total+6500);tick();
+}
+$('rxStart').onclick=startTrial;
+$('rxOther').onclick=()=>presentTest($('receiverDialog').dataset.mode==='mute'?'rub':'mute');
+$('verifyRX').onclick=()=>presentTest();
+$('receiverDialog').addEventListener('close',()=>{clearTrial();if(phase==='ready')showInputControls()});
+$('rxSwitch').onclick=()=>{
+  if(phase!=='ready'||trial)return;
+  const next=receiverStrategy==='system'?'exact':'system';
+  resetReceiver();return startStudio(false,next);
+};
+$('rxHelp').onclick=()=>{
+  resetReceiver();
+  $('routeHelp').showModal();
+};
 
 // One local reading measures speech time, excluding silence. No raw audio,
 // transcript or calibration passage is persisted with the user's draft.
@@ -2928,7 +3371,7 @@ if(new URLSearchParams(location.search).get('check')==='voice'){
 // Local test for the optional recognizer. The input never leaves the browser.
 if(new URLSearchParams(location.search).get('check')==='words'){
   const panel=document.createElement('section');
-  panel.innerHTML='<h2>Проверка словаря</h2><p class="hint">Выбери короткую запись на русском. Проверка проходит на устройстве, без камеры и микрофона.</p><input aria-label="Запись на русском" style="width:100%" type="file" accept="audio/*"><button class="wide">Проверить слова</button><p role="status" class="hint"></p><p id="heardTest"></p>';
+  panel.innerHTML='<h2>Проверка словаря</h2><p class="hint">Выбери короткую запись на русском. Проверка проходит на устройстве, без камеры и микрофона.</p><input aria-label="Запись на русском" style="width:100%" type="file" accept="audio/*"><textarea aria-label="Текст записи" rows="3" maxlength="16000" style="width:100%" placeholder="Для проверки синхронизации вставь текст записи"></textarea><button class="wide">Проверить слова</button><p role="status" class="hint"></p><p id="heardTest"></p>';
   screenEdit.before(panel);panel.className='page';screenEdit.hidden=true;
   const input=panel.querySelector('input'),go=panel.querySelector('button'),out=panel.querySelector('[role=status]');
   go.onclick=async()=>{
@@ -2944,20 +3387,46 @@ if(new URLSearchParams(location.search).get('check')==='words'){
       const pcm=audio.getChannelData(0).subarray(0,16000*60);
       recog=new speechModel.KaldiRecognizer(16000);
       let words='',total=0;
+      const transcript=panel.querySelector('textarea').value.trim();
+      const rows=makeLines(parseText(transcript),20,393,undefined,5),index=wordIndex(rows);
+      const tracker=new ReadingCursor(),pulse=new SpeechPulse();
+      const vad=rows.length&&makeSilero($('silero-data').textContent.trim());
+      let row=0,at=0,matches=0,lastText='',lastLine=null;
+      function track(phrase){
+        // Replay the audio clock as recognition messages arrive. This checks
+        // the local recognizer and matcher, independent of RAF and camera I/O.
+        for(let i=(total-1)*2048;i<total*2048&&i+512<=pcm.length;i+=512){
+          const open=pulse.step(listenBlock(vad,pcm.subarray(i,i+512)),52);
+          tracker.packet(rows,row,at-rows[row].offset,pulse,true);
+          if(open){
+            const dt=.032*pulse.motion;
+            at+=tracker.reconcile(at,tracker.advance(175/60,dt,pulse,true),dt);
+            while(row+1<rows.length&&at>=rows[row+1].offset)row++;
+          }
+          if(lastLine===null&&row>=rows.length-4)lastLine=i/16000;
+        }
+        if(!phrase||phrase===lastText)return;
+        lastText=phrase;
+        const end=findAnchor(index,phrase,at,tracker.lastWord);
+        if(end!==null){tracker.align(end,at);matches++}
+      }
       const run=new Promise((resolve,reject)=>{
         function receive(m){
           total++;const value=m.result?.text;
+          if(rows.length)track(m.result?.partial||value||'');
           if(value)words+=value+' ';
           put('heardTest',words+(m.result?.partial||''));
-          if(total>=Math.ceil(pcm.length/4096)+1)resolve();
+          if(total>=Math.ceil(pcm.length/2048)+1)resolve();
         }
         recog.on('partialresult',receive);recog.on('result',receive);recog.on('error',()=>reject(Error('Ошибка чтения')));
-        for(let i=0;i<pcm.length;i+=4096)recog.acceptWaveformFloat(pcm.subarray(i,i+4096),16000);
+        for(let i=0;i<pcm.length;i+=2048)recog.acceptWaveformFloat(pcm.subarray(i,i+2048),16000);
         recog.retrieveFinalResult();
       });
       out.textContent='Слушаю запись…';
       await deadline(run,60000,'Обработка остановлена');
       out.textContent='Готово · '+russianWords(words).length+' сл.';
+      if(index.length)out.textContent+=' Совпадений фраз: '+matches+'. Последнее совпадение на слове '+Math.max(0,tracker.lastWord)+' из '+index.at(-1).end+'. '+
+        (lastLine===null?'Не дошли до конца.':'Последняя строка в расчётной области чтения за '+(pcm.length/16000-lastLine).toFixed(1)+' с до конца записи.');
     }catch(e){out.textContent=e.message}
     finally{go.disabled=false;try{recog?.remove()}catch{}}
   };
