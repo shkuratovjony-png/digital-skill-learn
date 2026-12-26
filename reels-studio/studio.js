@@ -1,22 +1,20 @@
 (() => {
-  const osButtons = document.querySelectorAll('button[data-os]');
-  const setSystem = id => osButtons.forEach(button => {
-    const chosen = button.dataset.os === id;
-    button.setAttribute('aria-pressed', String(chosen));
-    document.getElementById(button.dataset.os).hidden = !chosen;
-  });
-  osButtons.forEach(button => button.addEventListener('click', () => setSystem(button.dataset.os)));
-  setSystem(/Mac/i.test(navigator.platform) && navigator.maxTouchPoints < 2 ? 'mac' : 'win');
-  const examples = document.querySelectorAll('button[data-demo]');
-  function showDemo(id) {
-    examples.forEach(button => {
-      const selected = button.dataset.demo === id;
-      button.setAttribute('aria-pressed',String(selected));
-      document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
-    });
+  const groups = [...document.querySelectorAll('button[data-group]')];
+  function choose(button) {
+    for (const it of groups) {
+      if (it.dataset.group !== button.dataset.group) continue;
+      const selected = it === button;
+      it.setAttribute('aria-pressed', String(selected));
+      document.getElementById(it.getAttribute('aria-controls')).hidden = !selected;
+    }
   }
-  examples.forEach(button => button.addEventListener('click',()=>showDemo(button.dataset.demo)));
-  showDemo('0');
+  for (const btn of groups) {
+    btn.addEventListener('click', () => choose(btn));
+    if (btn.getAttribute('aria-pressed') === 'true') choose(btn);
+  }
+  if (/Mac/i.test(navigator.platform) && navigator.maxTouchPoints < 2) {
+    choose(groups.find(item => item.getAttribute('aria-controls') === 'mac'));
+  }
   const toast = document.querySelector('.toast');
   let timeout;
   function tell(message) {
@@ -45,7 +43,7 @@
           selection.removeAllRanges();
         } catch {
           selectText(el);
-          tell('Текст выделен. Выберите «Копировать» в меню или нажмите Ctrl + C / ⌘ + C.');
+          tell('Текст выделен. Выбери «Копировать» в меню или нажми Ctrl + C / ⌘ + C.');
           return;
         }
       }
@@ -53,7 +51,7 @@
       button.classList.add('done');
       button.querySelector('span').textContent = 'Скопировано';
       button.querySelector('use').setAttribute('href','#tick');
-      tell('Промпт скопирован. Вставьте его в чат Codex.');
+      tell('Промпт скопирован. Вставь его в чат Codex.');
       reset = setTimeout(() => {
         button.classList.remove('done');
         button.querySelector('span').textContent = 'Копировать';
@@ -70,17 +68,22 @@
       else link.removeAttribute('aria-current');
     }
   }
+  const before = document.querySelector('.side0');
+  const adapt = () => before.parentElement.style.setProperty('--split', before.offsetHeight+'px');
+  if (typeof ResizeObserver === 'function') new ResizeObserver(adapt).observe(before);
   function reveal() {
-    const item = document.getElementById(location.hash.slice(1));
-    if (item && item.tagName === 'DETAILS') {
-      item.open = true;
-      item.scrollIntoView();
+    const id = location.hash.slice(1);
+    const btn = groups.find(it => it.getAttribute('aria-controls') === id);
+    if (btn) {
+      choose(btn);
+      document.getElementById(id).scrollIntoView();
     }
   }
   document.documentElement.classList.add('js');
   addEventListener('hashchange', reveal);
   addEventListener('scroll', sync, {passive:true});
-  addEventListener('resize', sync);
+  addEventListener('resize', () => {sync();adapt();});
+  adapt();
   reveal();
   sync();
 })();

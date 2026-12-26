@@ -1,4 +1,4 @@
 interface:
   display_name: "Студия Instagram"
-  short_description: "Конкуренты, аномальные Reels, хуки и контент-план"
-  default_prompt: "Запусти $instagram-studio. Узнай мою нишу, найди сильные Reels конкурентов и предложи свой сценарий с тремя хуками."
+  short_description: "Конкуренты, аудит блога, сценарии и монтаж Reels"
+  default_prompt: "Запусти $instagram-studio. Разбери мой профиль и конкурентов, подбери подачу, напиши сценарий и смонтируй Reels, когда я дам запись."
