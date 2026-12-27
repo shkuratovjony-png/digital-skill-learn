@@ -1290,7 +1290,7 @@ function setRate(){rates[tempoKey()]=num('wpm')}
 const labels={voice:'Говоришь — текст движется. Молчишь — ждёт.',timer:'Текст идёт с заданной скоростью, учитывая паузы.',hand:'Переключай строки стрелками под текстом.'};
 let mode='voice',blocks=[],lines=[],tg,releaseLock,reading=false,recording=false,practice=false,facing='user',stream,ctx,recorder;
 let phase='edit',attempt=0,raf=0,beginTime=0,last=0,pos=0,beat=0,wait=0,ended=false,gate,detected=false,format='',countEnd=0;
-let savedClip,clipUrl,clipName,movieUrl,work,wasCut=false,streamNote='',warningTimer,stopTimer,moveNow=false;
+let savedClip,clipUrl,clipName,movieUrl,work,wasCut=false,streamNote='',suspendedAt=null,stopTimer,moveNow=false;
 let recordedCaptions=null;
 function takeCaptions(duration){return recordedCaptions?.cues(duration)||[]}
 let voiceInput=null,healthCheck=0,packetTime=0,signalTime=0,inputPath=0,meterLast=-1,cameraInfo='',clockSecond=-1;
@@ -1501,7 +1501,7 @@ function showStyles(){
 }
 $('tones').onclick=()=>{showStyles();$('intonation').showModal()};
 $('restore').onclick=()=>{blocks=parseText(script.value);showStyles();save();update()};
-function launchUrl(){return webUrl+(phoneSelected()?'?mic=phone':usbGuard()?(lavLink?'?mic=edit20':'?mic=usb'):'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
+function launchUrl(){return webUrl+(phoneSelected()?'?mic=phone':usbGuard()?(lavLink?'?mic=take21':'?mic=usb'):'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
 function browserHelp(){$('webUrl').value=launchUrl();$('browser').showModal()}
 $('retryBrowser').onclick=browserHelp;$('outside').onclick=browserHelp;$('goSafari').onclick=browserHelp;
 $('launch').onclick=()=>{try{if(tg?.initData){tg.openLink(launchUrl());return}}catch{}window.open(launchUrl(),'_blank','noopener,noreferrer')};
@@ -1517,7 +1517,7 @@ copyOn('copyText',()=>script.value);copyOn('copyLink',launchUrl);
 function page(el){for(let x of [screenEdit,studio,review])x.hidden=el!==x;window.scrollTo(0,0)}
 function releaseMedia(){
   wordsSession?.stop();wordsSession=null;dragging=null;clearProbe();
-  clearVoice();dropPath();clearTimeout(stopTimer);clearTimeout(warningTimer);cancelAnimationFrame(raf);raf=0;releaseLock?.release().catch(()=>{});releaseLock=null;
+  clearVoice();dropPath();clearTimeout(stopTimer);suspendedAt=null;cancelAnimationFrame(raf);raf=0;releaseLock?.release().catch(()=>{});releaseLock=null;
 
   if(ctx){ctx.close().catch(()=>{});ctx=null}
   if(stream)stream.getTracks().forEach(t=>{t.onended=t.onmute=t.onunmute=null;t.stop()});
@@ -1526,7 +1526,7 @@ function releaseMedia(){
 function toEdit(){recordedCaptions=null;take=null;learning=false;script.readOnly=false;$('camera').innerHTML='<svg><use href="#cam"/></svg>Открыть фронтальную камеру';try{if(tg?.isOrientationLocked)tg.unlockOrientation()}catch{}attempt++;releaseMedia();phase='edit';reading=recording=false;protect(false);page(screenEdit);update();if(mobilePicker())describeInputs()}
 function endStream(){
   if(!['ready','running','countdown'].includes(phase))return;
-  if(recording){wasCut=true;finish()}else{toEdit();report('Камера или микрофон отключены. Открой съёмку ещё раз.')}
+  if(recording){wasCut=true;streamNote='Система отключила камеру или микрофон · проверь дубль';finish()}else{toEdit();report('Камера или микрофон отключены. Открой съёмку ещё раз.')}
 }
 function target(){
   const w=({'4k':3840,hd:1920,lite:1280})[$('quality').value];
@@ -1733,7 +1733,7 @@ function micPacket(data){
   }
   detected=gate.step(data,num('level'));
   $('meter').classList.toggle('heard',detected);
-  if(phase==='running'&&sessionMode==='voice'&&reading&&!dragging&&!document.hidden){
+  if(phase==='running'&&sessionMode==='voice'&&suspendedAt===null&&reading&&!dragging&&!document.hidden){
     cursor.packet(lines,pos,beat,gate,$('sync').value!=='steady');
     if(data.pcm)wordsSession?.feed(data.pcm);
     if(detected&&gate.motion>0)timedRead(.032*gate.motion,now);
@@ -1861,6 +1861,11 @@ function paint(dt=0){
   const needsMic=voiceProblem&&sessionMode==='voice'&&phase!=='stopping';
   if($('restartMic').hidden===needsMic)$('restartMic').hidden=!needsMic;
   if(voiceProblem&&sessionMode==='voice')s=ctx?.state!=='running'?'Коснись экрана для микрофона':'Нет звука с микрофона';
+  if(phase==='running'&&recording){
+    const mic=stream?.getAudioTracks()[0],video=stream?.getVideoTracks()[0];
+    if(mic?.muted)s='Нет звука · жду микрофон';
+    else if(video?.muted)s='Нет изображения · жду камеру';
+  }
   if(phase==='ready'&&sessionMode==='voice'&&$('sync').value==='words')s+=' · '+wordStatus();
   if(learning&&phase==='ready')s='Репетиция · прочитай и нажми стоп';
   if(phase==='ready'&&!practice&&stream&&!voiceProblem&&!streamNote)s=[s,profileName()].filter(Boolean).join(' · ');
@@ -1940,7 +1945,7 @@ function loop(t){
     if(t>=countEnd)begin();
     else put('count',String(Math.ceil((countEnd-t)/1000)));
   }
-  if(phase==='running'){
+  if(phase==='running'&&suspendedAt===null){
     const sec=Math.floor(Math.max(0,t-beginTime)/1000);
     if(sec!==clockSecond){put('clock',time(sec));clockSecond=sec}
     if(sessionMode==='timer')timedRead(dt,t);
@@ -1972,10 +1977,20 @@ function begin(){
     try{
       const writer=recorderFor(pathMedia());recorder=writer;
       writer.ondataavailable=e=>{if(e.data?.size)data.push(e.data)};
-      writer.onerror=()=>{wasCut=true;if(phase==='running')finish()};
+      writer.onerror=event=>{
+        if(my!==attempt||writer!==recorder)return;
+        wasCut=true;
+        const code=event?.error?.name;
+        streamNote='Ошибка видеозаписи'+(code?' ('+code+')':'')+' · проверь дубль';
+        if(phase==='running')finish();
+      };
       writer.onstop=()=>{
         if(my!==attempt||writer!==recorder)return;
-        recordedCaptions?.finish(performance.now());
+        // A native stop without a stop request is not a successful take.
+        if(phase!=='stopping'){
+          wasCut=true;streamNote='Система прервала запись · сохрани доступную часть';
+        }
+        recordedCaptions?.finish(suspendedAt??performance.now());
         clearTimeout(stopTimer);cancelAnimationFrame(raf);
         const soundDetails=describeGain(cleanPath);
         recording=false;recorder=null;releaseMedia();
@@ -2012,7 +2027,7 @@ function finish(){
   wordsSession?.stop();wordsSession=null;
   if(learning&&practice){finishTiming();return}
   if(practice){phase='ready';reading=false;moveTo(0);$('clock').textContent='00:00';return}
-  recordedCaptions?.finish(performance.now());
+  recordedCaptions?.finish(suspendedAt??performance.now());
   clearVoice();phase='stopping';reading=false;rec.disabled=true;$('status').textContent='Готовлю видео…';
   const writer=recorder;
   stopTimer=setTimeout(()=>{
@@ -2048,11 +2063,35 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden)clearProbe();
   if(document.hidden&&phase==='countdown')finish();
   if(document.hidden)dragging=null;
-  if(document.hidden&&phase==='running'&&!practice){wasCut=true;finish()}
+  // A transient WebView hide is not a request to finish the take. Pause
+  // the existing recorder while hidden, never request a second USB grant.
+  if(recording&&phase==='running'&&recorder){
+    if(document.hidden&&suspendedAt===null&&recorder.state==='recording'){
+      try{
+        recorder.pause();
+        suspendedAt=performance.now();
+        if(sessionMode==='hand')recordedCaptions?.hand(suspendedAt,null);
+        recordedCaptions?.cut();
+      }catch{
+        // If a platform cannot pause, do not record in the background.
+        wasCut=true;streamNote='Страница скрыта · запись прервана';finish();
+      }
+    }else if(!document.hidden&&suspendedAt!==null){
+      const now=performance.now(),gap=now-suspendedAt;
+      if(recorder.state==='paused'){
+        try{recorder.resume()}
+        catch{wasCut=true;streamNote='Система не возобновила запись · проверь дубль';finish();return}
+      }
+      beginTime+=gap;
+      if(recordedCaptions)recordedCaptions.origin+=gap;
+      if(cleanPath){cleanPath.alive=now;cleanPath.message=now}
+      last=now;suspendedAt=null;
+    }
+  }
   if(!document.hidden&&['ready','running'].includes(phase)){keepAwake();resumeAudio()}
 });
 window.addEventListener('blur',()=>{dragging=null});
-window.addEventListener('pagehide',()=>{if(recording)finish();if(phase!=='stopping'&&phase!=='review')toEdit()});
+window.addEventListener('pagehide',()=>{if(recording&&phase==='running'){wasCut=true;streamNote='Страница закрылась · проверь дубль';finish()}if(phase!=='stopping'&&phase!=='review')toEdit()});
 // Only script progress and elapsed time are used. No rehearsal audio is stored.
 function sampleTiming(now){
   const progress=lines[pos].offset+beat,points=take.points;
@@ -2447,8 +2486,8 @@ function applyUsbLaunch(){
   if(launchChosen||preferenceChanged||phase!=='edit'||scanning)return;
   const args=new URLSearchParams(location.search),hash=new URLSearchParams(location.hash.slice(1));
   const params=[args.get('mic'),args.get('tgWebAppStartParam'),hash.get('tgWebAppStartParam'),tg?.initDataUnsafe?.start_param];
-  mic15=['edit20','mic19','mic18','mic17','mic16','mic15'].some(v=>params.includes(v));
-  lavLink=['edit20','mic19','mic18','mic17','mic16','mic15','mic14','rxnow','lav','rx'].some(v=>params.includes(v));
+  mic15=['take21','edit20','mic19','mic18','mic17','mic16','mic15'].some(v=>params.includes(v));
+  lavLink=['take21','edit20','mic19','mic18','mic17','mic16','mic15','mic14','rxnow','lav','rx'].some(v=>params.includes(v));
   receiverLink=lavLink;
   const centered=receiverLink||params.includes('usb5')||params.includes('usb3');
   if(params.includes('phone')){
@@ -2600,7 +2639,7 @@ function ambienceGain(p,db,time){
 }
 function checkCleanPath(){
   const p=cleanPath;
-  if(!p||!ctx)return;
+  if(!p||!ctx||suspendedAt!==null)return;
   const stamp=performance.now(),time=ctx.currentTime;
   if(time!==p.time){p.time=time;p.alive=stamp;p.kicked=false}
   if(stamp-p.alive>600&&!p.kicked&&ctx.state==='running'&&ctx.suspend){
@@ -2973,22 +3012,22 @@ function bindCaptureTrack(t){
     if(t.kind==='audio'&&(usbGuard()||lockedInput()))return inputLost(true);
     endStream();
   };
+  // 'mute' is reversible. Never turn a temporary loss of samples into
+  // a stop, or leave a delayed task able to stop a later track or take.
   t.onmute=()=>{
-    if(t.kind==='audio'&&lockedInput()&&stream?.getTracks().includes(t)){
+    if(!stream?.getTracks().includes(t))return;
+    if(phase==='running'&&recording){
+      if(t.kind==='audio')detected=false;
+      return;
+    }
+    if(t.kind==='audio'&&lockedInput()){
       if(phase==='countdown')finish();
-      if(phase==='running'&&recording)routeNote('Звук приостановлен системой…');
       if(phase==='ready'){
         showInputControls();
-        if(mobileCapture()){
-          routeNote('iOS приостановила микрофон. Жду возобновления звука.');
-          return;
-        }
+        routeNote('Микрофон на паузе. Жду возобновления звука.');
       }
     }
-    clearTimeout(warningTimer);warningTimer=setTimeout(()=>{
-    if(!stream?.getTracks().some(tr=>tr.muted))return;
-    if((usbGuard()||lockedInput())&&stream?.getAudioTracks()[0]?.muted)inputLost(true);else endStream();
-  },phase==='running'&&recording&&t.kind==='audio'?1100:5000)};
+  };
   t.onunmute=()=>{
     if(!stream?.getTracks().includes(t))return;
     resumeAudio();
@@ -3102,7 +3141,7 @@ async function reconnectUSB(preferSystem=false){
   if(strictRX())return rebindRX();
   const my=attempt,video=stream.getVideoTracks?.()[0],old=stream.getAudioTracks()[0];
   const preserveRoute=blockedInput&&old?.readyState!=='ended'&&usbMatches(old);
-  clearTimeout(warningTimer);clearProbe();clearVoice();dropPath();
+  clearProbe();clearVoice();dropPath();
   checkingInput=true;blockedInput=true;showInputControls();
   $('flip').disabled=true;$('meter').hidden=true;routeNote('Проверяю вход…');
   let replacement;
@@ -3144,7 +3183,7 @@ async function rebindRX(devices=navigator.mediaDevices,manual=false,systemRoute=
   const failedSelection=blockedInput&&strictRX();
   const previous=strictRX()?requestedRX:null;
   checkingInput=blockedInput=true;
-  clearTimeout(warningTimer);clearProbe();clearVoice();dropPath();
+  clearProbe();clearVoice();dropPath();
   if(old){old.onended=old.onmute=old.onunmute=null;old.stop()}
   stream=new MediaStream([video]);bindDevice(null);showInput(null,true);
   $('flip').disabled=true;$('meter').hidden=true;showInputControls();
@@ -3286,12 +3325,14 @@ async function readChangedInputs(){
     // Confirm an actual removal with a second list before cutting a take.
     const missing=()=>knownInList&&!inputs.some(x=>x.deviceId===activeId||
       x.label===activeName&&!alias(x.deviceId));
-    // An iOS devicechange during preview may hide a still-live port.
-    // The active track and its settings are authoritative for preview.
-    if(missing()&&!(phase==='ready'&&mobileCapture()&&liveMatch(t,boundDevice,true))){
+    // The OS list can omit an active port in the middle of a take.
+    // The granted track is authoritative. inspectLiveRoute still rejects
+    // ended/disabled tracks, a switched ID or a conflicting iPhone label.
+    const stillBound=()=>mobileCapture()&&liveMatch(t,boundDevice,true);
+    if(missing()&&!stillBound()){
       await rxPause(580);
       if(!current()||!await refreshInputs()||!current())return;
-      if(missing()&&inputs.some(x=>!/^Микрофон \d+$/.test(x.label)))return inputLost();
+      if(missing()&&!stillBound()&&inputs.some(x=>!/^Микрофон \d+$/.test(x.label)))return inputLost();
       await inspectLiveRoute();
     }
     if(current())noteRX();
