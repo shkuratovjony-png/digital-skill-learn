@@ -1369,7 +1369,7 @@ function showStyles(){
 }
 $('tones').onclick=()=>{showStyles();$('intonation').showModal()};
 $('restore').onclick=()=>{blocks=parseText(script.value);showStyles();save();update()};
-function launchUrl(){return webUrl+(phoneSelected()?'?mic=phone':usbGuard()?(lavLink?'?mic=mic18':'?mic=usb'):'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
+function launchUrl(){return webUrl+(phoneSelected()?'?mic=phone':usbGuard()?(lavLink?'?mic=mic19':'?mic=usb'):'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
 function browserHelp(){$('webUrl').value=launchUrl();$('browser').showModal()}
 $('retryBrowser').onclick=browserHelp;$('outside').onclick=browserHelp;$('goSafari').onclick=browserHelp;
 $('launch').onclick=()=>{try{if(tg?.initData){tg.openLink(launchUrl());return}}catch{}window.open(launchUrl(),'_blank','noopener,noreferrer')};
@@ -1487,58 +1487,56 @@ async function startStudio(isPractice,rescan=false){
     if(mode==='voice'&&$('sync').value==='words')prepareWords();
     if(!lockedInput()&&(!iosDevice()||practice))startAudioGraph();
     if(needMic){
-      if(lockedInput()&&mobileCapture())useRecordingSession();
+      // Unlock the voice clock inside the tap, before any async permission
+      // request. The iOS recording session is set after the mic grant.
+      if(lockedInput()&&mobileCapture())try{startAudioGraph()}catch{voiceProblem=true}
       await refreshInputs();
       if(my!==attempt)return;
       if(!practice&&iosDevice()&&!micChoice)chooseMic(usbMode);
       const paired=lockedInput()&&mobileCapture();
-      if(paired){
-        // Initialize the voice engine before opening the selected hardware
-        // so creating an AudioContext cannot move an already open route.
-        try{startAudioGraph()}catch{voiceProblem=true}
+      const media=await accessMedia(my,false,rescan);
+      if(my!==attempt){stopTracks(media);return}
+      stream=media;
+      if(!lockedInput()&&stream.getAudioTracks&&!stream.getAudioTracks().length)throw Error('Нет сигнала с микрофона. Проверь доступ Telegram к микрофону или открой ссылку в Safari.');
+      if(!practice&&!window.MediaRecorder)throw Error('Здесь нельзя записывать видео. Открой суфлёр в Safari.');
+      stream.getTracks().forEach(bindCaptureTrack);
+      if(!practice){
+        const s=stream.getVideoTracks()[0].getSettings?.()||{};
+        feed.hidden=false;feed.style.transform=(s.facingMode||facing)==='user'?'scaleX(-1)':'none';
+        // Never attach microphone audio to the preview. Its lifetime and
+        // autoplay policy are independent of the recorder and speech meter.
+        feed.muted=true;
+        feed.srcObject=window.MediaStream?new MediaStream(stream.getVideoTracks()):media;
+        $('format').textContent='';page(studio);
+        try{await deadline(feed.play(),8500,'Нет изображения. Закрой другие приложения с камерой и повтори.')}
+        catch(e){
+          if(e.name!=='NotAllowedError')throw e;
+          throw Error('Камера подключена, но предпросмотр не запустился. Открой суфлёр в Safari.')
+        }
       }
-      let micFirst=rescan;
-      for(let opening=0;opening<2;opening++){
-        const media=await accessMedia(my,false,micFirst);
-        if(my!==attempt){stopTracks(media);return}
-        stream=media;
-        if(!lockedInput()&&stream.getAudioTracks&&!stream.getAudioTracks().length)throw Error('Нет сигнала с микрофона. Проверь доступ Telegram к микрофону или открой ссылку в Safari.');
-        if(!practice&&!window.MediaRecorder)throw Error('Здесь нельзя записывать видео. Открой суфлёр в Safari.');
-        stream.getTracks().forEach(bindCaptureTrack);
-        if(!practice){
-          const s=stream.getVideoTracks()[0].getSettings?.()||{};
-          feed.hidden=false;feed.style.transform=(s.facingMode||facing)==='user'?'scaleX(-1)':'none';
-          feed.muted=true;
-          feed.srcObject=paired||!window.MediaStream?media:new MediaStream(stream.getVideoTracks());
-          $('format').textContent='';page(studio);
-          try{await deadline(feed.play(),8500,'Нет изображения. Закрой другие приложения с камерой и повтори.')}
-          catch(e){
-            if(e.name!=='NotAllowedError')throw e;
-            throw Error('Камера подключена, но предпросмотр не запустился. Открой суфлёр в Safari.')
-          }
+      if(my!==attempt)return;
+      if(paired&&trackIn()?.enabled===false&&trackIn().readyState==='live'){
+        adoptInput(stream,navigator.mediaDevices);
+        if(usableTrack(trackIn())&&blockedInput){
+          const selected=inputTarget(trackIn(),requestedRX);
+          if(liveMatch(trackIn(),selected,true)){bindDevice(selected);showInput(trackIn())}
         }
+      }
+      if(paired&&!usableTrack(trackIn()))await restoreAfterFrame(my);
+      if(my!==attempt)return;
+      if(!blockedInput&&(!paired||usableTrack(trackIn()))){
+        try{
+          startAudioGraph();resumeAudio();await connectRecorderPath();
+          if(my!==attempt)return;
+          if(mode==='voice')await attachVoice();
+        }catch(e){if(!paired)throw e;voiceProblem=true}
+      }
+      if(my!==attempt)return;
+      if(paired&&!usableTrack(trackIn())&&!blockedInput){
+        // Isolate an analyser failure. Keep the recovered microphone raw.
+        await restoreAfterFrame(my);
         if(my!==attempt)return;
-        if(!blockedInput&&(!paired||usableTrack(trackIn()))){
-          try{
-            startAudioGraph();resumeAudio();await connectRecorderPath();
-            if(my!==attempt)return;
-            if(mode==='voice')await attachVoice();
-          }catch(e){if(!paired)throw e;voiceProblem=true}
-        }
-        if(my!==attempt)return;
-        if(!paired||usableTrack(trackIn()))break;
-        // A port can disappear as the first frame arrives. Retry once
-        // with a fresh pair only if the audio really ended or was absent.
-        captureError=trackIn()?'ended':'missing';
-        clearVoice();dropPath();
-        if(opening){bindDevice(null);showInput(null,true);break}
-        lastRecovery=performance.now();
-        // A joint stream with no audio needs a different acquisition order.
-        // On a first-frame interruption after a real grant, reopen the pair.
-        micFirst=!micFirst&&strictRX()&&!trackIn();
-        for(const t of media.getTracks())t.onended=t.onmute=t.onunmute=null;
-        feed.srcObject=null;stopTracks(media);stream=null;
-        await rxPause(250);currentAttempt(my);await refreshInputs();currentAttempt(my);
+        voiceProblem=!blockedInput&&mode==='voice';
       }
     }
     if(my!==attempt)return;
@@ -2304,8 +2302,8 @@ function applyUsbLaunch(){
   if(launchChosen||preferenceChanged||phase!=='edit'||scanning)return;
   const args=new URLSearchParams(location.search),hash=new URLSearchParams(location.hash.slice(1));
   const params=[args.get('mic'),args.get('tgWebAppStartParam'),hash.get('tgWebAppStartParam'),tg?.initDataUnsafe?.start_param];
-  mic15=['mic18','mic17','mic16','mic15'].some(v=>params.includes(v));
-  lavLink=['mic18','mic17','mic16','mic15','mic14','rxnow','lav','rx'].some(v=>params.includes(v));
+  mic15=['mic19','mic18','mic17','mic16','mic15'].some(v=>params.includes(v));
+  lavLink=['mic19','mic18','mic17','mic16','mic15','mic14','rxnow','lav','rx'].some(v=>params.includes(v));
   receiverLink=lavLink;
   const centered=receiverLink||params.includes('usb5')||params.includes('usb3');
   if(params.includes('phone')){
@@ -2585,6 +2583,7 @@ function selectInput(id){
     ++attempt;++listRevision;checkingInput=false;
   }
   if($('micDialog').open)$('micDialog').close();
+  if(id===usbMode&&mobileCapture()&&strictRX()&&blockedInput&&!usableTrack(trackIn())&&requestedRX&&!needPicker())return retrySelection();
   // A tap on an already active receiver must not tear down the track.
   if(!alternate&&!blockedInput&&trackIn()?.readyState==='live'&&(!lockedInput()||liveMatch(trackIn(),boundDevice,true))&&(id===micChoice||
       id===activeId||id===usbMode&&strictRX()||id==='phone'&&phoneSelected()))return;
@@ -2819,7 +2818,7 @@ function bindCaptureTrack(t){
     // During startup the controller still owns this pair. Do not clear
     // its selection here or launch another request from the event handler.
     if(t.kind==='audio'&&lockedInput()&&mobileCapture()){
-      captureError='ended';
+      noteLostInput(t);
       if(phase==='loading')return;
     }
     if(t.kind==='audio'&&blockedInput&&lockedInput()&&phase==='ready'){
@@ -2989,7 +2988,7 @@ async function reconnectUSB(preferSystem=false){
     }
   }
 }
-async function rebindRX(devices=navigator.mediaDevices,manual=false){
+async function rebindRX(devices=navigator.mediaDevices,manual=false,systemRoute=false){
   if(checkingInput||phase!=='ready'||!stream||!lockedInput())return;
   const my=attempt,video=stream.getVideoTracks()[0],old=trackIn();
   if(!blockedInput&&liveMatch(old,targetDevice())){
@@ -2998,6 +2997,7 @@ async function rebindRX(devices=navigator.mediaDevices,manual=false){
   // A tap on an already failed USB choice must not repeat a failed joint
   // request if the open camera prevents selecting the microphone.
   const failedSelection=blockedInput&&strictRX();
+  const previous=strictRX()?requestedRX:null;
   checkingInput=blockedInput=true;
   clearTimeout(warningTimer);clearProbe();clearVoice();dropPath();
   if(old){old.onended=old.onmute=old.onunmute=null;old.stop()}
@@ -3008,17 +3008,17 @@ async function rebindRX(devices=navigator.mediaDevices,manual=false){
   try{
     if(mobileCapture()&&(devices===navigator.mediaDevices||devices.iosJoint)){
       resetAlternate();
-      fresh=await iosCapture(my,null,devices,video);
+      fresh=await iosCapture(my,null,devices,video,false,!manual&&strictRX()?previous:null,systemRoute);
       currentAttempt(my);
       stream=fresh;
-      feed.muted=true;feed.srcObject=stream;
+      // The muted, video-only preview is never replaced during a mic swap.
       const t=trackIn();
       if(t)bindCaptureTrack(t);
       if(blockedInput){
         target=targetDevice();
         // Only a failed user switch may rebuild the pair. A route event or
         // a running take can never restart the camera in the background.
-        if(manual&&(target||strictRX())&&phase==='ready'&&my===attempt)return startStudio(false,failedSelection);
+        if(manual&&usableTrack(t)&&(target||strictRX())&&phase==='ready'&&my===attempt)return startStudio(false,failedSelection);
         return;
       }
       try{
@@ -3061,9 +3061,9 @@ async function rebindRX(devices=navigator.mediaDevices,manual=false){
   }catch(e){
     if(fresh)for(const tr of fresh.getAudioTracks())tr.stop();
     if(my!==attempt)return;
+    if(mobileCapture())noteLostInput(null,e);
     clearVoice();dropPath();bindDevice(null);stream=new MediaStream([video]);showInput(null,true);
     if(e.name==='NotAllowedError')routeNote('Для записи нужен доступ к микрофону.');
-    else if(manual&&mobileCapture()&&canRetryInput(e)&&phase==='ready')return startStudio(false,failedSelection);
   }finally{
     if(my===attempt){
       if(blockedInput)rxWaitingFor=routeKey(target||targetDevice());
@@ -3073,7 +3073,19 @@ async function rebindRX(devices=navigator.mediaDevices,manual=false){
     }
   }
 }
-$('retryUsb').onclick=()=>lockedInput()?(mobileCapture()?startStudio(false,true):rebindRX()):reconnectUSB(true);
+function retrySelection(){
+  if(phase!=='ready'||checkingInput)return;
+  if(!lockedInput())return reconnectUSB(true);
+  if(!mobileCapture())return rebindRX();
+  if(!usableTrack(trackIn())||trackIn()?.muted){
+    const trySystem=strictRX()&&lastRecovery!==-Infinity&&!!requestedRX&&!needPicker()&&
+      ['ended','missing','NotReadableError','disabled','AbortError'].includes(captureError);
+    return rebindRX(navigator.mediaDevices,false,trySystem);
+  }
+  // An explicit switch away from a live, wrong input may need mic-first order.
+  return startStudio(false,true);
+}
+$('retryUsb').onclick=retrySelection;
 $('showRoute').onclick=()=>{if(phase==='ready'&&(blockedInput||trackIn()?.muted)){toEdit();$('launch').onclick()}};
 micMenu.onchange=()=>{chooseMic(micMenu.value);describeInputs()};
 $('scan').onclick=async()=>{
@@ -3281,6 +3293,11 @@ function resetReceiver(){
 }
 function restoreSession(){
   if(priorAudioMode===null)return;
+  // Restore the mode we inherited, only after the mic has been released.
+  try{
+    if(iosDevice()&&priorAudioMode==='auto'&&navigator.audioSession.type==='play-and-record')
+      navigator.audioSession.type='playback';
+  }catch{}
   try{navigator.audioSession.type=priorAudioMode}catch{}
   priorAudioMode=null;
 }
@@ -3354,9 +3371,11 @@ function rxUnavailable(t){
       if(source&&source!==requested)return 'Запрошен '+requested+'. iOS вернула «'+source+'».';
       return 'iOS не подтвердила вход «'+requested+'». Можно выбрать доступный вход при записи.';
     }
-    if(captureError==='ended')return 'Звук с «'+(requested||'микрофона')+'» прервался при запуске камеры.';
+    if(captureError==='ended')return 'iOS закрыла звуковую дорожку'+(lostSource?' «'+lostSource+'»':'')+'. Камера работает.';
+    if(captureError==='disabled')return 'iOS отключила звук. Дорожка есть, но она выключена.';
+    if(captureError==='NotFoundError'||captureError==='OverconstrainedError')return 'Вход '+(requested?'«'+requested+'» ':'')+'недоступен для записи.';
     if(captureError==='missing')return 'Камера запустилась без звука. Видеопоток не содержит микрофона.';
-    if(captureError==='NotReadableError')return 'iOS не смогла открыть микрофон. Закрой другие приложения, которые записывают звук.';
+    if(captureError==='NotReadableError'||captureError==='AbortError')return 'iOS не открыла звуковую дорожку. Камера работает.';
     if(captureError==='NotAllowedError')return 'Доступ к микрофону не выдан.';
     if(requested&&!phoneSelected())return 'Нет активного звука с «'+requested+'».';
   }
@@ -3522,9 +3541,44 @@ async function autoRX(){
 // preview starts. Matching identity and readiness are separate checks.
 const mobileCapture=()=>iosDevice()||mic15;
 const usableTrack=t=>!!t&&t.readyState!=='ended'&&t.enabled!==false;
-let captureError='',alternate=null,offer=null,requestedRX=null;
+let captureError='',lostSource='',alternate=null,offer=null,requestedRX=null;
+// See VDO.Ninja recorder and WebKit MediaConstraints::setDefaultAudioConstraints.
+// An omitted echoCancellation defaults to true. Ask for the non-voice path
+// from the first grant; leave the rate/channel count to the audio hardware.
+function usbAudioSpec(device){
+  const audio={echoCancellation:false,noiseSuppression:false,autoGainControl:false};
+  if(device?.deviceId&&!alias(device.deviceId))audio.deviceId={exact:device.deviceId};
+  return audio;
+}
+// Kody Video, src/lib/audio-session.ts; WebKit #282939 comment 6.
+// Keep capture and playback modes independent until the grant actually arrives.
+function prepareMobileInput(){
+  try{
+    const session=navigator.audioSession;
+    if(!iosDevice()||!session)return;
+    if(priorAudioMode===null)priorAudioMode=session.type;
+    if(session.type!=='auto')session.type='auto';
+  }catch{}
+}
+function adoptInput(media,devices){
+  const t=media?.getAudioTracks()[0];
+  if(t?.readyState==='live'){
+    if(t.enabled===false)try{t.enabled=true}catch{}
+    if(devices===navigator.mediaDevices&&iosDevice())useRecordingSession();
+  }
+  return t;
+}
+function noteLostInput(t,err){
+  captureError=err?.name||(t?.readyState==='ended'?'ended':t?'disabled':'missing');
+  lostSource=t?.label||'';
+}
+function detachInput(t){
+  if(!t)return;
+  t.onended=t.onmute=t.onunmute=null;
+  t.stop();
+}
 function resetAlternate(){
-  alternate=null;offer=null;captureError='';requestedRX=null;
+  alternate=null;offer=null;captureError='';lostSource='';requestedRX=null;
   if($('otherInput').open)$('otherInput').close();
 }
 function actualDevice(t){
@@ -3570,8 +3624,10 @@ async function probeReceivers(my,devices,initial=null,picker=null,held=null){
     }
   };
   try{
-    temp=await audioOnly(true,my,devices);
-    const t=temp.getAudioTracks()[0];
+    const mobile=devices===navigator.mediaDevices&&mobileCapture();
+    if(mobile)prepareMobileInput();
+    temp=await audioOnly(usbGuard()?usbAudioSpec(null):true,my,devices);
+    const t=adoptInput(temp,devices);
     await read(t);
     if(held&&strictRX()){
       const target=inputTarget(t,candidate);
@@ -3580,7 +3636,10 @@ async function probeReceivers(my,devices,initial=null,picker=null,held=null){
         return target;
       }
     }
-  }finally{stopTracks(temp)}
+  }finally{
+    stopTracks(temp);
+    if(!held?.media&&attempt===my&&devices===navigator.mediaDevices)restoreSession();
+  }
   await read();
   if(!candidate&&usbChoices().length<2){
     await rxPause(230);currentAttempt(my);await read();
@@ -3613,21 +3672,28 @@ async function listReceivers(){
     if(my===attempt)micMessage(e.name==='NotAllowedError'?'Нет доступа к микрофону.':'Не удалось получить список микрофонов.');
   }finally{scanning=false;update()}
 }
-// WebRTC input-output sample: request only the chosen USB deviceId.
-// https://github.com/webrtc/samples/blob/gh-pages/src/content/devices/input-output/js/main.js
-// Recheck the returned hardware identity after video starts. Never use a
-// device name from the picker as evidence of a successful connection.
-async function iosCapture(my,options,devices,preview=null,rescan=false){
+// Capture lifetimes are independent. An existing preview means this
+// request may only acquire audio. Late grants belong to their own attempt.
+async function iosCapture(my,options,devices,preview=null,rescan=false,prior=null,systemRoute=false){
   let selected=targetDevice(),media=null,cameraOnly=null;
-  const usb=strictRX(),held={media:null};
+  const usb=strictRX(),held={media:null},real=devices===navigator.mediaDevices;
   const {w,h,fps}=target();
   const video={facingMode:facing,width:{ideal:w},height:{ideal:h},frameRate:{ideal:fps,max:60}};
-  async function open(query){
+  const request=async query=>{
     currentAttempt(my);
+    if(real)prepareMobileInput();
     const result=await deadline(devices.getUserMedia(query),30000,'Камера не ответила.',stopTracks);
     if(my!==attempt){stopTracks(result);throw Error('Отменено')}
+    adoptInput(result,devices);
     return result;
-  }
+  };
+  const requestMic=async spec=>{
+    currentAttempt(my);
+    if(real)prepareMobileInput();
+    const result=await audioOnly(spec,my,devices);
+    adoptInput(result,devices);
+    return result;
+  };
   try{
     if(!preview&&!selected){
       try{selected=await probeReceivers(my,devices,null,null,held)}
@@ -3636,23 +3702,35 @@ async function iosCapture(my,options,devices,preview=null,rescan=false){
         if(!canRetryInput(e))throw e;
         selected=targetDevice();
       }
-      if(!selected&&usb&&namedChoice()&&!inputs.some(x=>x.deviceId===micChoice&&x.label!==wantedName))
-        selected={deviceId:micChoice,label:wantedName};
     }
     currentAttempt(my);
+    // Keep a previously resolved hardware ID across temporarily empty lists.
+    const sameReceiver=prior&&(external(prior)||namedChoice()&&prior.label===wantedName);
+    if(usb&&sameReceiver&&(!selected||!preferenceChanged&&prior.label!==selected.label)&&
+        !inputs.some(x=>x.deviceId===prior.deviceId&&x.label!==prior.label))selected=prior;
+    if(!selected&&usb&&namedChoice()&&!inputs.some(x=>x.deviceId===micChoice&&x.label!==wantedName))
+      selected={deviceId:micChoice,label:wantedName};
     const preferred=!!selected?.deviceId&&!alias(selected.deviceId);
     requestedRX=usb?selected:null;
-    captureError='';
-    const audio=usb?(preferred?rxSpec(selected,true):true):
+    captureError=lostSource='';
+    const audio=usb?usbAudioSpec(selected):
       {echoCancellation:true,noiseSuppression:true,...(preferred?rxSpec(selected,true):{})};
-    // Some views ignore the chosen input when a camera owns the session.
-    // On an explicit retry start that input first, before opening video.
     if(rescan&&usb&&preferred&&!preview&&!held.media){
-      try{held.media=await audioOnly(audio,my,devices)}
+      try{held.media=await requestMic(audio)}
       catch(e){currentAttempt(my);if(!canRetryInput(e))throw e}
     }
     if(preview){
-      held.media=await audioOnly(audio,my,devices);
+      // A receiver may be available only as the current iOS route. On an
+      // explicit retry after a failed hardware grant, request that route
+      // without changing the selected target or its identity checks.
+      try{held.media=await requestMic(systemRoute&&usb?usbAudioSpec(null):audio)}
+      catch(e){
+        currentAttempt(my);
+        // Some devices expose only a system route. An exact rejection
+        // produced no track, so allow one verified, audio-only grant.
+        if(systemRoute||!usb||!preferred||!['OverconstrainedError','NotFoundError','ConstraintNotSatisfiedError'].includes(e.name))throw e;
+        held.media=await requestMic(usbAudioSpec(null));
+      }
       media=new MediaStream([preview,...held.media.getAudioTracks()]);
     }else if(held.media){
       cameraOnly=await rxCamera(my,options,devices);
@@ -3662,13 +3740,16 @@ async function iosCapture(my,options,devices,preview=null,rescan=false){
       for(const extra of cameraOnly.getTracks())if(extra!==camera&&extra!==t)extra.stop();
       media=new MediaStream(t?[camera,t]:[camera]);
     }else{
-      try{media=await open({video,audio})}
+      try{media=await request({video,audio})}
       catch(e){
         currentAttempt(my);
         if(!canRetryInput(e))throw e;
-        captureError=e.name;
-        // An exception leaves no track. Verify the default just as strictly.
-        media=await open({video:{facingMode:facing},audio:true});
+        // A combined grant may fail even when each device works. Establish
+        // video now, then start the specific mic after the first frame.
+        if(usb&&preferred){
+          if(real)restoreSession();
+          media=await rxCamera(my,options,devices);
+        }else media=await request({video:{facingMode:facing},audio:usb?usbAudioSpec(null):true});
       }
     }
     const camera=media.getVideoTracks()[0],t=media.getAudioTracks()[0];
@@ -3680,20 +3761,16 @@ async function iosCapture(my,options,devices,preview=null,rescan=false){
       await refreshInputs(devices);currentAttempt(my);
       selected=inputTarget(t,selected);
     }
-    // A receiver first revealed by camera permission can be requested once.
-    // There is no recursive retry if the new list changes yet again.
+    // Camera permission may be what exposes the hardware IDs. Replace
+    // only the default microphone and preserve this exact video track.
     if(!preferred&&!preview&&!held.media&&selected?.deviceId&&!alias(selected.deviceId)&&
         !liveMatch(t,selected,true)&&targetDevice()?.deviceId===selected.deviceId){
-      stopTracks(media);media=null;
-      const named={...(usb?{}:audio),...rxSpec(selected,true)};
+      detachInput(t);
       requestedRX=usb?selected:null;
-      media=await open({video,audio:named});
-      if(!usableTrack(media.getVideoTracks()[0]))throw Error('Камера отключилась.');
-      await refreshInputs(devices);currentAttempt(my);
-      selected=inputTarget(media.getAudioTracks()[0],selected);
+      media=new MediaStream([camera]);
     }
     const actual=media.getAudioTracks()[0];
-    if(!usableTrack(actual))captureError=actual?'ended':'missing';
+    if(!usableTrack(actual))noteLostInput(actual);
     const match=liveMatch(actual,selected,true);
     bindDevice(match?selected:null);
     if(!match)rxWaitingFor=routeKey(selected);
@@ -3703,6 +3780,31 @@ async function iosCapture(my,options,devices,preview=null,rescan=false){
     for(const src of [media,cameraOnly,held.media])
       for(const tr of src?.getTracks()||[])if(tr!==preview&&tr.readyState!=='ended')tr.stop();
     throw e;
+  }
+}
+// LiveKit LocalTrack.restart and WebRTC's recorder sample: end only the
+// failed source, then acquire its replacement independently of the camera.
+// This recovery runs once across startup and the preview's ended handler.
+async function restoreAfterFrame(my,devices=navigator.mediaDevices){
+  const video=stream.getVideoTracks()[0],old=trackIn();
+  const prior=requestedRX||boundDevice;
+  noteLostInput(old);
+  clearVoice();dropPath();detachInput(old);
+  stream=new MediaStream([video]);bindDevice(null);showInput(null,true);
+  if(lastRecovery!==-Infinity||!usableTrack(video))return;
+  lastRecovery=performance.now();
+  // Let WebKit finish dismantling the failed audio unit; the camera stays live.
+  await rxPause(180);currentAttempt(my);
+  await refreshInputs(devices);currentAttempt(my);
+  if(!usableTrack(video))throw Error('Камера отключилась.');
+  let replacement;
+  try{
+    replacement=await iosCapture(my,null,devices,video,false,prior);
+    if(my!==attempt){stopTracks(replacement);return}
+    stream=replacement;
+    if(trackIn())bindCaptureTrack(trackIn());
+  }catch(error){
+    currentAttempt(my);noteLostInput(null,error);showInput(null,true);
   }
 }
 function displayMismatch(){
@@ -3718,7 +3820,7 @@ function displayMismatch(){
 }
 $('retryOther').onclick=()=>{
   $('otherInput').close();offer=null;
-  if(phase==='ready'&&blockedInput)return needPicker()?$('source').onclick():startStudio(false,true);
+  if(phase==='ready'&&blockedInput)return needPicker()?$('source').onclick():retrySelection();
 };
 $('recordOther').onclick=async()=>{
   const approved=offer;offer=null;$('otherInput').close();
@@ -4044,10 +4146,10 @@ if(new URLSearchParams(location.search).get('check')==='rx'){
           if(q.video){
             if(probes!==1||tmpMic.readyState!=='ended')throw Error('Отдельный поиск не завершён');
             if(!q.audio||q.audio.deviceId?.exact!=='test-rx'||++opens!==1)throw Error('Нет запроса по адресу приёмника');
-            if(Object.keys(q.audio).some(k=>k!=='deviceId'))throw Error('Неверные параметры аудиовхода');
+            if(q.audio.echoCancellation!==false||q.audio.noiseSuppression!==false||q.audio.autoGainControl!==false)throw Error('Неверные параметры аудиовхода');
             return returned=new MediaStream([video,rxMic]);
           }
-          if(q.audio===true&&!opens&&!probes){
+          if(q.audio?.echoCancellation===false&&!q.audio?.deviceId&&!opens&&!probes){
             probes++;return new MediaStream([tmpMic]);
           }
           const id=q.audio.deviceId.exact;
@@ -4071,6 +4173,15 @@ if(new URLSearchParams(location.search).get('check')==='rx'){
       stream=tmp;phase='ready';
       if(pathMedia()!==returned)throw Error('Исходный поток заменён');
       if(trackIn()!==rxMic||tmpMic.readyState!=='ended'||stream.getVideoTracks()[0]!==video)throw Error('Дорожки не разделены');
+      // Reproduce the iOS first-frame failure with a stopped audio track.
+      // Verify that only the audio track is replaced before encoding.
+      const firstMic=rxMic;
+      feed.srcObject=new MediaStream([video]);feed.muted=true;
+      firstMic.stop();
+      await restoreAfterFrame(attempt,fake);
+      if(trackIn()!==rxMic||rxMic===firstMic||feed.srcObject.getAudioTracks().length||
+         stream.getVideoTracks()[0]!==video||video.readyState!=='live'||opens!==1)
+        throw Error('Камера или звуковая дорожка не сохранилась');
       async function sample(route){
         const prior=trackIn();
         if(route!==micChoice){
@@ -4078,7 +4189,7 @@ if(new URLSearchParams(location.search).get('check')==='rx'){
           if(prior.readyState!=='ended')throw Error('Предыдущая дорожка осталась открыта');
         }
         if(!checkBeforeRecording()||stream.getVideoTracks()[0]!==video||
-           trackIn()!==(route==='phone'?tmpMic:rxMic))throw Error('Ошибка переключения');
+           trackIn()!==(route==='phone'?tmpMic:rxMic))throw Error('Не удалось выбрать '+(route==='phone'?'iPhone':'USB')+'.');
         writer=recorderFor(pathMedia());
         const parts=[],done=new Promise((resolve,reject)=>{
           writer.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
@@ -4109,7 +4220,7 @@ if(new URLSearchParams(location.search).get('check')==='rx'){
       const ok=probes===1&&opens===1&&first>-35&&first-leakFirst>30&&rx>-35&&phone>-35&&rx-leakPhone>30&&phone-leakRX>30;
       msg.textContent=[ok?'Проверка пройдена':'Проверь сигнал',writer.mimeType,
         'iPhone '+phone+' дБFS (RX '+leakRX+')','RX '+rx+' дБFS (iPhone '+leakPhone+')',
-        'Первый RX '+first+' дБFS (iPhone '+leakFirst+')','USB по ID · поиск до камеры '+probes+' · запусков камеры '+opens].join(' · ');
+        'Первый RX '+first+' дБFS (iPhone '+leakFirst+')','RX восстановлен отдельно · поиск до камеры '+probes+' · запусков камеры '+opens].join(' · ');
     }catch(error){msg.textContent='Не удалось проверить запись. '+error.message}
     finally{
       clearInterval(tick);if(writer?.state==='recording')writer.stop();
