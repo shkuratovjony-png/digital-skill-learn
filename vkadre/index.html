@@ -293,7 +293,7 @@ body:has(#post:not([hidden])){overflow:hidden}
 <symbol id="back" viewBox="0 0 24 24"><path d="m13 5-7 7 7 7M7 12h14"/></symbol>
 </defs></svg>
 <main id="edit" class="page">
-<header><h1><svg><use href="#mark"/></svg>В кадре</h1><button id="outside" hidden>Открыть в Safari ↗</button></header>
+<header><h1><svg><use href="#mark"/></svg>В кадре <small style="font-size:12px;color:#a9b0ad;letter-spacing:0">v22</small></h1><button id="outside" hidden>Открыть в Safari ↗</button></header>
 <div class="between"><h2>Сценарий</h2><span id="estimate" class="muted"></span></div>
 <div class="paper">
 <textarea id="script" rows="5" maxlength="16000" aria-label="Сценарий" placeholder="Вставь свой текст сюда…" autocapitalize="sentences"></textarea>
@@ -372,6 +372,7 @@ body:has(#post:not([hidden])){overflow:hidden}
 <section class="page" hidden id="review">
 <h2 id="reviewTitle">Дубль готов</h2><video controls playsinline id="result"></video>
 <p id="info" class="hint"></p><p id="soundReport" class="hint" hidden role="status"></p>
+<div id="takeParts"></div>
 <button id="openPost" class="main">Субтитры и фон <span aria-hidden="true">↗</span></button>
 <button id="share" class="wide">Поделиться / Сохранить</button>
 <a id="download" class="wide">Скачать видео</a>
@@ -1501,7 +1502,7 @@ function showStyles(){
 }
 $('tones').onclick=()=>{showStyles();$('intonation').showModal()};
 $('restore').onclick=()=>{blocks=parseText(script.value);showStyles();save();update()};
-function launchUrl(){return webUrl+(phoneSelected()?'?mic=phone':usbGuard()?(lavLink?'?mic=take21':'?mic=usb'):'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
+function launchUrl(){return webUrl+(phoneSelected()?'?mic=phone':usbGuard()?(lavLink?'?mic=take22':'?mic=usb'):'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
 function browserHelp(){$('webUrl').value=launchUrl();$('browser').showModal()}
 $('retryBrowser').onclick=browserHelp;$('outside').onclick=browserHelp;$('goSafari').onclick=browserHelp;
 $('launch').onclick=()=>{try{if(tg?.initData){tg.openLink(launchUrl());return}}catch{}window.open(launchUrl(),'_blank','noopener,noreferrer')};
@@ -1613,6 +1614,7 @@ async function startStudio(isPractice,rescan=false){
   $('switchMode').hidden=true;$('format').classList.remove('lower');
   const my=++attempt;update();$('camera').textContent='Подключение…';
   let needMic=mode==='voice'||!practice;
+  if(!practice&&typeof prepareReserve==='function')prepareReserve();
   try{
     if(!practice&&tg?.initData&&tg.isVersionAtLeast('8.0')){try{if(!tg.isFullscreen)tg.requestFullscreen();tg.lockOrientation()}catch{}}
     if(needMic&&!navigator.mediaDevices?.getUserMedia)throw Error('Камера или микрофон здесь недоступны. Открой страницу в Safari либо выбери репетицию по времени.');
@@ -1975,7 +1977,8 @@ function begin(){
   if(!practice){
     const data=[];const my=attempt;const sourceLabel=[activeName,profileName(),inputFormat(stream.getAudioTracks()[0])].filter(Boolean).join(' · ');
     try{
-      const writer=recorderFor(pathMedia());recorder=writer;
+      const media=pathMedia();
+      const writer=typeof captureWriter==='function'&&mobileCapture()?captureWriter(media):recorderFor(media);recorder=writer;
       writer.ondataavailable=e=>{if(e.data?.size)data.push(e.data)};
       writer.onerror=event=>{
         if(my!==attempt||writer!==recorder)return;
@@ -1988,12 +1991,13 @@ function begin(){
         if(my!==attempt||writer!==recorder)return;
         // A native stop without a stop request is not a successful take.
         if(phase!=='stopping'){
-          wasCut=true;streamNote='Система прервала запись · сохрани доступную часть';
+          wasCut=true;streamNote=streamNote||'Система прервала запись · сохрани доступную часть';
         }
         recordedCaptions?.finish(suspendedAt??performance.now());
         clearTimeout(stopTimer);cancelAnimationFrame(raf);
         const soundDetails=describeGain(cleanPath);
         recording=false;recorder=null;releaseMedia();
+        if(typeof pinnedInput!=='undefined')pinnedInput=null;
         if(!data.length){toEdit();report('Телефон не вернул видео. Попробуй 720p или открой суфлёр в Safari.');return}
         const mime=(data[0].type||writer.mimeType||'video/mp4').split(';')[0];
         savedClip=new Blob(data,{type:mime});
@@ -2009,10 +2013,12 @@ function begin(){
 
         $('share').hidden=!navigator.canShare?.({files:[new File([savedClip],clipName,{type:mime})]});
         phase='review';page(review);reviewLevel(savedClip,soundDetails);
+        if(typeof showPartLinks==='function')showPartLinks();
         if(!wasCut)$('status').textContent='Дубль готов';
       };
-      writer.start(1000);recording=true;
-    }catch{recorder=null;phase='ready';streamNote='Не удалось записать. Выбери 720p или Safari.';protect(false);controls();return}
+      if(mobileCapture())writer.start();else writer.start(1000);
+      recording=true;
+    }catch{if(typeof pinnedInput!=='undefined')pinnedInput=null;recorder=null;phase='ready';streamNote='Не удалось записать. Выбери 720p или Safari.';protect(false);controls();return}
   }
   beginTime=performance.now();phase='running';reading=true;controls();
   recordedCaptions=!practice&&typeof SubtitleClock==='function'?new SubtitleClock(blocks,beginTime):null;
@@ -2031,10 +2037,10 @@ function finish(){
   clearVoice();phase='stopping';reading=false;rec.disabled=true;$('status').textContent='Готовлю видео…';
   const writer=recorder;
   stopTimer=setTimeout(()=>{
-    if(phase==='stopping'&&writer===recorder){wasCut=true;writer.onstop()}
+    if(phase==='stopping'&&writer===recorder){wasCut=true;if(writer.finishPending)writer.finishPending();else writer.onstop()}
   },12000);
   if(writer&&writer.state!=='inactive'){
-    try{writer.stop()}catch{wasCut=true;writer.onstop()}
+    try{writer.stop()}catch{wasCut=true;if(writer.finishPending)writer.finishPending();else writer.onstop()}
   }
 }
 rec.onclick=()=>{
@@ -2056,6 +2062,7 @@ $('share').onclick=async()=>{
 $('return').onclick=()=>{
   if(!confirm('Сохрани видео до выхода. Вернуться к сценарию и закрыть этот дубль?'))return;
   result.pause();result.onloadedmetadata=null;result.removeAttribute('src');result.load();$('download').removeAttribute('href');
+  if(typeof clearPartLinks==='function')clearPartLinks();
   URL.revokeObjectURL(clipUrl);savedClip=clipUrl=null;toEdit()
 };
 window.addEventListener('beforeunload',event=>{if(recording||savedClip){event.preventDefault();event.returnValue=''}});
@@ -2486,8 +2493,8 @@ function applyUsbLaunch(){
   if(launchChosen||preferenceChanged||phase!=='edit'||scanning)return;
   const args=new URLSearchParams(location.search),hash=new URLSearchParams(location.hash.slice(1));
   const params=[args.get('mic'),args.get('tgWebAppStartParam'),hash.get('tgWebAppStartParam'),tg?.initDataUnsafe?.start_param];
-  mic15=['take21','edit20','mic19','mic18','mic17','mic16','mic15'].some(v=>params.includes(v));
-  lavLink=['take21','edit20','mic19','mic18','mic17','mic16','mic15','mic14','rxnow','lav','rx'].some(v=>params.includes(v));
+  mic15=['take22','take21','edit20','mic19','mic18','mic17','mic16','mic15'].some(v=>params.includes(v));
+  lavLink=['take22','take21','edit20','mic19','mic18','mic17','mic16','mic15','mic14','rxnow','lav','rx'].some(v=>params.includes(v));
   receiverLink=lavLink;
   const centered=receiverLink||params.includes('usb5')||params.includes('usb3');
   if(params.includes('phone')){
@@ -2553,6 +2560,7 @@ function describeGain(p){
 function lostPath(p){
   if(!p||cleanPath!==p)return;
   if(recording&&phase==='running'){
+    if(recorder?.toDirect?.())return;
     wasCut=true;streamNote='Остановился звук · проверь дубль';finish();
   }else if(phase==='ready'||phase==='countdown'){
     if(phase==='countdown')finish();
@@ -3113,7 +3121,7 @@ function inspectLiveRoute(listChanged=false){
   const t=trackIn();
   if(!t||!usbGuard()&&!lockedInput())return;
   if(lockedInput()){
-    if(!liveMatch(t,boundDevice,true))return inputLost(true);
+    if(!liveMatch(t,boundDevice,true)&&!(typeof sameRecordingInput==='function'&&sameRecordingInput(t)))return inputLost(true);
     return;
   }
   const now=currentInput(t);
@@ -3328,7 +3336,7 @@ async function readChangedInputs(){
     // The OS list can omit an active port in the middle of a take.
     // The granted track is authoritative. inspectLiveRoute still rejects
     // ended/disabled tracks, a switched ID or a conflicting iPhone label.
-    const stillBound=()=>mobileCapture()&&liveMatch(t,boundDevice,true);
+    const stillBound=()=>mobileCapture()&&(liveMatch(t,boundDevice,true)||typeof sameRecordingInput==='function'&&sameRecordingInput(t));
     if(missing()&&!stillBound()){
       await rxPause(580);
       if(!current()||!await refreshInputs()||!current())return;
@@ -4136,6 +4144,482 @@ function measuredRate(wordCount,seconds){
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden&&current)reset('Измерение приостановлено. Начни заново, когда будешь готов.');
   });
+}
+
+// A take owns its original camera and microphone until the operator stops.
+// A system encoder may stop independently of both live tracks. Resume the
+// same take without opening another input or restarting script tracking.
+let pinnedInput=null,spareParts=[],partLinks=[];
+function clearPartLinks(){
+  for(const u of partLinks)URL.revokeObjectURL(u);
+  partLinks=[];spareParts=[];
+  $('takeParts')?.replaceChildren();
+}
+function showPartLinks(){
+  const el=$('takeParts');
+  if(!el||!spareParts.length)return;
+  for(const [i,part] of spareParts.entries()){
+    const link=document.createElement('a');
+    link.className='wide';link.textContent='Сохранить часть '+(i+1)+' из '+spareParts.length;
+    link.download='Vkadre-'+(i+1)+(/webm/.test(part.type)?'.webm':'.mp4');
+    const file=new File([part],link.download,{type:part.type});
+    if(navigator.canShare?.({files:[file]}))link.onclick=async e=>{
+      e.preventDefault();
+      try{await navigator.share({files:[file]})}
+      catch(err){if(err.name!=='AbortError'){link.onclick=null;link.textContent='Скачать часть '+(i+1)}}
+    };
+    link.href=URL.createObjectURL(part);partLinks.push(link.href);el.append(link);
+  }
+  spareParts=[];
+}
+// Only a track verified at Record can survive a disappearing list. A new
+// track, a new input label or evidence of an internal mic is never accepted.
+function sameRecordingInput(t){
+  if(!recording||phase!=='running'||!pinnedInput||pinnedInput.track!==t||
+    !mobileCapture()||!usableTrack(t)||!boundDevice||pinnedInput.bound!==boundDevice)return false;
+  const {name,id}=pinnedInput;
+  if(!name||!strictRX()||!external({label:name})||boundDevice===alternate)return false;
+  const s=t.getSettings?.()||{},label=t.label||'';
+  if(internalLabel(label)||wirelessLabel(label)||label&&label!==name)return false;
+  if(s.deviceId&&!alias(s.deviceId)){
+    const mapped=inputs.find(x=>x.deviceId===s.deviceId);
+    if(mapped&&(internalLabel(mapped.label)||wirelessLabel(mapped.label)||
+      selectableInput(mapped)&&mapped.label!==name))return false;
+  }
+  // An unchanged hardware label identifies the same live object even when
+  // iOS renews its per-session id and hides the device list simultaneously.
+  return label===name||!label&&(!s.deviceId||id===s.deviceId&&!alias(id));
+}
+function captureWriter(media){
+  let audio=media.getAudioTracks()[0];
+  const video=media.getVideoTracks()[0];
+  const input=trackIn(),my=attempt;
+  pinnedInput={track:input,bound:boundDevice,name:input?.label||activeName,id:input?.getSettings?.().deviceId};
+  clearPartLinks();
+  let active,closing=false,failedStop=false,settled=false,retries=0,error='',seq=0,missed=false;
+  const parts=[];
+  let direct=false,switching=false;
+  const toDirect=()=>{
+    if(switching)return true;
+    if(direct||closing||settled||audio===input||!cleanPath||!usableTrack(input)||
+        phase!=='running'||my!==attempt||recorder!==api||!usableTrack(video)||
+        (lockedInput()&&!liveMatch(input,boundDevice,true)&&!sameRecordingInput(input)))return false;
+    switching=true;
+    const previous=active;
+    if(previous.state!=='inactive')try{previous.stop()}catch{switching=false;return false}
+    return true;
+  };
+  const api={
+    state:'inactive',mimeType:'',ondataavailable:null,onstop:null,onerror:null,
+    start(){launch()},
+    pause(){active.pause();api.state='paused'},
+    resume(){active.resume();api.state='recording'},
+    stop(){
+      if(closing)return;
+      closing=true;api.state='inactive';
+      if(active?.state!=='inactive')active.stop();
+    },
+    toDirect,
+    finishPending(){
+      if(settled)return;
+      closing=true;failedStop=true;
+      if(active?.state!=='inactive')try{active.stop()}catch{}
+      if(!settled)active?.onstop?.();
+    },
+  };
+  function safeToResume(){
+    return !closing&&!settled&&my===attempt&&api===recorder&&phase==='running'&&recording&&
+      !document.hidden&&suspendedAt===null&&trackIn()===input&&trackOut()===audio&&
+      stream.getVideoTracks()[0]===video&&[audio,video,input].every(usableTrack)&&
+      (!lockedInput()||liveMatch(input,boundDevice,true)||sameRecordingInput(input));
+  }
+  function deliver(blob){
+    if(direct&&!wasCut)streamNote='Запись восстановлена · прямой вход · проверь звук';
+    if(recorder!==api||my!==attempt)return;
+    api.state='inactive';
+    if(blob){api.mimeType=blob.type;api.ondataavailable?.({data:blob})}
+    if(error&&(!closing||failedStop)){
+      wasCut=true;streamNote=error;
+    }
+    api.onstop?.();
+  }
+  function complete(){
+    if(settled)return;
+    settled=true;clearTimeout(stopTimer);
+    const warn=()=>{
+      if(!wasCut&&retries){
+        streamNote=missed?'Запись возобновлена · проверь начало и звук':'Запись восстановлена · проверь стык';
+      }
+    };
+    if(parts.length<2){warn();deliver(parts[0]);return}
+    $('status').textContent='Соединяю части дубля…';
+    // The encoder has flushed. Release the camera, microphone and speech
+    // worker while converting a long take, even if the device is offline.
+    releaseMedia();
+    const cancel=new AbortController();
+    const assemble=joinTakes(parts).catch(()=>{
+      if(cancel.signal.aborted)throw Error('Сборка остановлена');
+      return convertTakes(parts,cancel.signal);
+    });
+    deadline(assemble,120000,'Сохрани части отдельно').then(blob=>{
+      warn();deliver(blob);
+    }).catch(()=>{
+      cancel.abort();spareParts=parts.slice();
+      streamNote='Сохрани части отдельно · в плеере самый большой файл';
+      const best=parts.reduce((a,b)=>a.size>b.size?a:b);
+      recordedCaptions=null;
+      deliver(best);
+    });
+  }
+  function launch(){
+    const n=++seq,chunks=[];
+    let writer;
+    // Do not request one MP4 fragment per second on iOS. The first fallback
+    // uses the same codec and tracks, so compatible parts can be remuxed.
+    if(retries>=2&&canStartBackup(media))writer=backupRecorder(media);
+    else if(retries>=2)writer=new MediaRecorder(media,api.mimeType?{mimeType:api.mimeType.split(';')[0]}:{});
+    else writer=recorderFor(media);
+    active=writer;
+    let ended=false,timeout;
+    const valid=()=>!ended&&n===seq&&my===attempt&&recorder===api&&!settled;
+    writer.ondataavailable=e=>{if(valid()&&e.data?.size)chunks.push(e.data)};
+    writer.onstop=()=>{
+      if(!valid())return;
+      ended=true;clearTimeout(timeout);
+      const mime=(chunks[0]?.type||writer.mimeType||'video/mp4').split(';')[0];
+      if(chunks.length)parts.push(new Blob(chunks,{type:mime}));else missed=true;
+      if((switching||!usableTrack(audio))&&!closing&&audio!==input&&usableTrack(input)&&cleanPath){
+        switching=false;direct=true;dropPath();media=stream;audio=input;
+      }
+      if(safeToResume()&&retries<2){
+        retries++;
+        try{launch();return}
+        catch{
+          if(retries<2){retries++;try{launch();return}catch{}}
+        }
+      }
+      if(!closing){
+        error=error||'Система остановила запись · сохрани доступную часть';
+        wasCut=true;streamNote=error;
+      }
+      if(!closing&&phase==='running'){
+        recordedCaptions?.finish(suspendedAt??performance.now());
+        phase='stopping';reading=false;rec.disabled=true;
+        wordsSession?.stop();wordsSession=null;clearVoice();
+      }
+      complete();
+    };
+    writer.onerror=e=>{
+      if(!valid())return;
+      if(closing)failedStop=true;
+      error='Ошибка видеозаписи'+(e?.error?.name?' ('+e.error.name+')':'');
+      // dataavailable and stop normally follow error. Preserve their bytes.
+      if(writer.state!=='inactive')try{writer.stop()}catch{}
+      if(!ended)timeout=setTimeout(()=>{
+        if(!valid())return;
+        if(writer.state!=='inactive'){failedStop=true;retries=2}
+        writer.onstop();
+      },1400);
+    };
+    writer.start();
+    api.mimeType=writer.mimeType||'video/mp4';api.state='recording';
+    if(retries){
+      put('recordSource',activeName+(direct?' · прямой вход':' · запись возобновлена'));
+      $('recordSource').hidden=false;
+    }
+  }
+  return api;
+}
+
+
+// Preflight an independent MP4 encoder while the camera is being opened.
+// No device is opened or cloned for this check.
+let reserveEngine=null,reserveCheck=null;
+function prepareReserve(){
+  if(!mobileCapture()||reserveCheck||!window.VideoEncoder||!window.AudioEncoder||
+     !window.VideoFrame||!window.AudioData||!window.WritableStream)return;
+  reserveCheck=import('./post/mb.mjs').then(async m=>{
+    const {w,h}=target();
+    const [video,audio]=await Promise.all([
+      m.canEncodeVideo('avc',{width:h,height:w}),
+      m.canEncodeAudio('aac',{sampleRate:ctx?.sampleRate||48000,numberOfChannels:2})
+    ]);
+    if(video&&audio)reserveEngine=m;
+  }).catch(()=>{reserveCheck=null});
+}
+function canStartBackup(media){
+  return !!(reserveEngine&&media===stream&&feed.readyState>=2&&ctx?.state==='running'&&ctx.createScriptProcessor);
+}
+// After two failures of the native recorder keep the same preview and Web
+// Audio context. Encode the original frames and full-rate audio independently.
+function backupRecorder(media){
+  const m=reserveEngine,audio=ctx,track=media.getAudioTracks()[0];
+  const {width,height,fps}=videoDetails(media.getVideoTracks()[0]);
+  const rate=clamp(Math.round(fps||30),1,60);
+  const bytes=1<<20,blocks=[];
+  const target=new m.StreamTarget(new WritableStream({write({data,position}){
+    const i=Math.floor(position/bytes),p=position%bytes,b=blocks[i]||new Blob();
+    blocks[i]=new Blob([b.slice(0,p),data,b.slice(p+data.length)]);
+  }}),{chunked:true,chunkSize:bytes});
+  const out=new m.Output({format:new m.Mp4OutputFormat({fastStart:false}),target});
+  const frames=new m.VideoSampleSource({codec:'avc',latencyMode:'realtime',sizeChangeBehavior:'contain',
+    quality:new m.Quality({bitrate:Math.round((width*height>=7500000?36000000:14000000)*Math.max(1,rate/30))}),keyFrameInterval:2});
+  const sound=new m.AudioBufferSource({codec:'aac',quality:new m.Quality({bitrate:recordingRate()})});
+  out.addVideoTrack(frames);out.addAudioTrack(sound);
+  let src,tap,raf,pending,start,closed=false,failed=false,videoTime=-1,audioTime=0,n=0;
+  let queued=0,lastFrame=-1;
+  function detach(){
+    if(feed.cancelVideoFrameCallback)feed.cancelVideoFrameCallback(raf);else cancelAnimationFrame(raf);
+    if(tap){tap.onaudioprocess=null;tap.disconnect()}
+    src?.disconnect();
+  }
+  function fail(error){
+    if(failed)return;
+    failed=true;detach();api.state='inactive';
+    if(out.state==='started')out.cancel().catch(()=>{});
+    api.onerror?.({error});api.onstop?.();
+  }
+  function tick(){
+    if(closed||failed)return;
+    raf=feed.requestVideoFrameCallback?feed.requestVideoFrameCallback(tick):requestAnimationFrame(tick);
+    if(api.state!=='recording'||pending||feed.readyState<2||feed.currentTime===lastFrame)return;
+    const timestamp=Math.max(audioTime,audio.currentTime-start);
+    if(timestamp<=videoTime||videoTime>=0&&timestamp-videoTime<.65/rate)return;
+    videoTime=timestamp;lastFrame=feed.currentTime;
+    try{
+      const sample=new m.VideoSample(feed,{timestamp,duration:1/rate});
+      pending=frames.add(sample).then(()=>n++).catch(fail).finally(()=>{sample.close();pending=null});
+    }catch(error){fail(error)}
+  }
+  const api={
+    state:'inactive',mimeType:'video/mp4',
+    start(){
+      api.state='recording';
+      ready=out.start().then(()=>{
+        if(closed||failed)return;
+        const channels=track.getSettings?.().channelCount===1?1:2;
+        src=audio.createMediaStreamSource(new MediaStream([track]));
+        tap=audio.createScriptProcessor(2048,channels,1);
+        tap.onaudioprocess=event=>{
+          if(api.state!=='recording'||failed||closed)return;
+          try{
+            if(queued>24)throw Error('Аудиокодировщик перегружен');
+            const b=event.inputBuffer,copy=audio.createBuffer(b.numberOfChannels,b.length,b.sampleRate);
+            for(let c=0;c<b.numberOfChannels;c++)copy.copyToChannel(b.getChannelData(c),c);
+            audioTime+=b.length/b.sampleRate;queued++;
+            sound.add(copy).catch(fail).finally(()=>queued--);
+          }catch(error){fail(error)}
+        };
+        start=audio.currentTime;
+        src.connect(tap);tap.connect(audio.destination);tick();
+      }).catch(fail);
+    },
+    pause(){api.state='paused'},
+    resume(){start=audio.currentTime-audioTime;api.state='recording'},
+    stop(){
+      if(closed||failed)return;
+      closed=true;api.state='inactive';detach();
+      Promise.resolve(ready).then(async()=>{
+        await pending;
+        if(!n||!audioTime)throw Error('Нет данных для записи');
+        await out.finalize();
+        api.ondataavailable?.({data:new Blob(blocks,{type:api.mimeType})});
+        api.onstop?.();
+      }).catch(fail);
+    }
+  };
+  let ready;return api;
+}
+
+
+// Recovery encoders may use a different H.264 profile or audio codec. In
+// that case decode in order and export one continuous MP4 locally. Never
+// transcode a normal take, and never discard the inputs on conversion error.
+async function convertTakes(parts,signal){
+  if(!window.VideoEncoder||!window.VideoDecoder||!window.AudioEncoder||!window.AudioDecoder)
+    throw Error('Нет запасного кодировщика');
+  const m=await import('./post/mb.mjs');
+  const read=blob=>new m.Input({formats:[m.MP4,m.QTFF,m.WEBM],source:new m.BlobSource(blob)});
+  const size=1<<20,blocks=[];
+  const target=new m.StreamTarget(new WritableStream({write({data,position}){
+    const i=Math.floor(position/size),at=position%size,prev=blocks[i]||new Blob();
+    blocks[i]=new Blob([prev.slice(0,at),data,prev.slice(at+data.length)]);
+  }}),{chunked:true,chunkSize:size});
+  const out=new m.Output({format:new m.Mp4OutputFormat({fastStart:false}),target});
+  const frames=new m.VideoSampleSource({codec:'avc',quality:new m.Quality('high'),keyFrameInterval:2});
+  const audio=new m.AudioSampleSource({codec:'aac',quality:new m.Quality({bitrate:256000})});
+  out.addVideoTrack(frames);out.addAudioTrack(audio);
+  let base=0,lastV=-1,lastA=-1;
+  function check(){if(signal.aborted)throw Error('Сборка остановлена')}
+  try{
+    await out.start();
+    for(const [i,part] of parts.entries()){
+      check();
+      const f=read(part);
+      try{
+        const v=await f.getPrimaryVideoTrack(),a=await f.getPrimaryAudioTrack();
+        if(!a||!v)throw Error('Нет дорожки');
+        const origin=await f.getFirstTimestamp([a,v]);
+        let end=base;
+        async function append(sink,src,video){
+          let count=0;
+          for await(const sample of sink.samples()){
+            try{
+              check();
+              const stamp=Math.max(base,base+sample.timestamp-origin);
+              if(stamp<=(video?lastV:lastA))continue;
+              sample.setTimestamp(stamp);
+              await src.add(sample);
+              if(video)lastV=stamp;else lastA=stamp;
+              end=Math.max(end,stamp+sample.duration);
+              count++;
+            }finally{sample.close()}
+          }
+          if(!count)throw Error('Пустая дорожка');
+        }
+        $('status').textContent='Собираю видео · '+(i+1)+' из '+parts.length;
+        await Promise.all([append(new m.VideoSampleSink(v),frames,true),append(new m.AudioSampleSink(a),audio,false)]);
+        base=end;
+      }finally{f.dispose()}
+    }
+    await out.finalize();check();
+    const file=new Blob(blocks,{type:'video/mp4'}),f=read(file);
+    try{
+      const v=await f.getPrimaryVideoTrack(),a=await f.getPrimaryAudioTrack();
+      if(!v||!a||Math.abs(await v.computeDuration()-base)>.35||Math.abs(await a.computeDuration()-base)>.35)
+        throw Error('Проверь части видео');
+      return file;
+    }finally{f.dispose()}
+  }catch(e){
+    if(out.state==='started')await out.cancel().catch(()=>{});
+    throw e;
+  }
+}
+
+// Each part is a complete recording, not an individual dataavailable chunk.
+// Remux encoded packets as-is. The caller retains all originals on failure.
+async function joinTakes(parts){
+  if(!Array.isArray(parts)||parts.length<1||parts.length>3||parts.some(b=>!(b instanceof Blob)||!b.size))
+    throw Error('Нет полных частей записи.');
+  const m=await import('./post/mb.mjs');
+  const open=blob=>new m.Input({formats:[m.MP4,m.QTFF,m.WEBM],source:new m.BlobSource(blob)});
+  const mismatch=()=>{throw Error('Форматы частей различаются. Сохрани их отдельно.')};
+  const broken=()=>{throw Error('Не удалось собрать целую запись. Сохрани части отдельно.')};
+  function signature(c){
+    const d=c.description;
+    const bytes=ArrayBuffer.isView(d)?new Uint8Array(d.buffer,d.byteOffset,d.byteLength):new Uint8Array(d||0);
+    return [c.codec,c.codedWidth,c.codedHeight,c.sampleRate,c.numberOfChannels,Array.from(bytes)];
+  }
+  // MediaRecorder can switch colour range and transfer characteristics
+  // between takes. avc3 permits each independent IDR to carry its own SPS
+  // and PPS, retaining the VUI instead of relabelling the decoded pixels.
+  // Limit this path to one parameter-set pair and 4-byte NAL length fields.
+  function avcHeaders(config){
+    const d=Uint8Array.from(signature(config)[5]);
+    if(d[0]!==1||(d[4]&3)!==3||(d[5]&31)!==1)mismatch();
+    let at=6;
+    function unit(type){
+      const size=d[at]*256+d[at+1];at+=2;
+      if(!size||at+size>d.length||(d[at]&31)!==type)mismatch();
+      const bytes=d.subarray(at,at+size);at+=size;return bytes;
+    }
+    const sps=unit(7);
+    if(d[at++]!==1)mismatch();
+    const pps=unit(8);
+    if(sps.length<5||pps.length<2)mismatch();
+    return {sps,pps,layout:JSON.stringify([...d.subarray(0,6),...pps,...d.subarray(at)])};
+  }
+  function withHeaders(packet,{sps,pps}){
+    const data=new Uint8Array(8+sps.length+pps.length+packet.data.length);
+    const view=new DataView(data.buffer);
+    view.setUint32(0,sps.length);data.set(sps,4);
+    view.setUint32(sps.length+4,pps.length);data.set(pps,8+sps.length);
+    data.set(packet.data,8+sps.length+pps.length);
+    return data;
+  }
+  // The muxer seeks back to patch headers. Store the file as fixed-size Blob
+  // slices so a long 4K recording need not fit in a single ArrayBuffer.
+  const step=1<<20,pages=[];
+  const target=new m.StreamTarget(new WritableStream({write({data,position}){
+    const i=Math.floor(position/step),at=position%step,old=pages[i]||new Blob();
+    pages[i]=new Blob([old.slice(0,at),data,old.slice(at+data.length)]);
+  }}),{chunked:true,chunkSize:step});
+  let out,video,audio,expected,orientation,end=0,avc3=false;
+  const inputs=[],segments=[];
+  try{
+    // Inspect all first packets before committing to an MP4 sample entry.
+    for(const blob of parts){
+      const input=open(blob);inputs.push(input);
+      const webm=(await input.getFormat())===m.WEBM;
+      const v=await input.getPrimaryVideoTrack(),a=await input.getPrimaryAudioTrack();
+      if(!v)broken();
+      const matrix=await v.getTransformationMatrix(),rows=[];
+      for(const track of [v,a].filter(Boolean)){
+        const codec=await track.getCodec(),config=await track.getDecoderConfig();
+        if(!codec||!config)mismatch();
+        const sink=new m.EncodedPacketSink(track);
+        const packet=await sink.getFirstPacket({verifyKeyPackets:true});
+        if(!packet||track===v&&packet.type!=='key')broken();
+        rows.push({codec,config,sink,packet,first:true});
+      }
+      const avc=!webm&&rows[0].codec==='avc';
+      const videoKey=signature(rows[0].config);
+      const avcKey=avc?JSON.stringify(videoKey.pop()):null;
+      const key=JSON.stringify([webm,matrix,rows[0].codec,videoKey,a&&signature(rows[1].config)]);
+      if(!segments.length){expected=key;orientation=matrix}
+      else if(key!==expected)mismatch();
+      else if(avc&&avcKey!==segments[0].avcKey)avc3=true;
+      segments.push({webm,rows,avcKey});
+    }
+    const first=segments[0];
+    if(avc3){
+      for(const segment of segments){
+        segment.headers=avcHeaders(segment.rows[0].config);
+        if(segment.headers.layout!==first.headers.layout)mismatch();
+      }
+    }
+    const format=first.webm?new m.WebMOutputFormat():new m.Mp4OutputFormat({fastStart:false});
+    out=new m.Output({format,target});
+    video=new m.EncodedVideoPacketSource(first.rows[0].codec);
+    out.addVideoTrack(video,{transformationMatrix:orientation});
+    if(first.rows[1]){audio=new m.EncodedAudioPacketSource(first.rows[1].codec);out.addAudioTrack(audio)}
+    await out.start();
+    for(const {rows,headers} of segments){
+        // One shift for BOTH tracks preserves their relative delay, including
+        // AAC/Opus lead-in. Each stream keeps its own decode order (B frames).
+        const shift=end-Math.min(...rows.map(r=>r.packet.timestamp));
+        const start=end;
+        while(rows.some(r=>r.packet)){
+          const r=!rows[0].packet||rows[1]?.packet&&rows[1].packet.timestamp<rows[0].packet.timestamp?rows[1]:rows[0];
+          const p=r.packet,timestamp=shift+p.timestamp;
+          if(!Number.isFinite(timestamp)||!Number.isFinite(p.duration)||!p.data.byteLength)broken();
+          const source=r===rows[0]?video:audio;
+          const inBand=source===video&&avc3;
+          const config=inBand?{...r.config,codec:r.config.codec.replace(/^avc1/,'avc3')}:r.config;
+          const packet=inBand&&p.type==='key'?p.clone({timestamp,data:withHeaders(p,headers)}):p.clone({timestamp});
+          await source.add(packet,r.first?{decoderConfig:config}:undefined);
+          r.first=false;
+          end=Math.max(end,timestamp+p.duration);
+          r.packet=await r.sink.getNextPacket(p);
+        }
+        if(!(end>start))broken();
+    }
+    await out.finalize();
+    const file=new Blob(pages,{type:out.format.mimeType});
+    const check=open(file);
+    try{
+      const v=await check.getPrimaryVideoTrack(),a=await check.getPrimaryAudioTrack();
+      if(!v||!!a!==!!audio||JSON.stringify(await v.getTransformationMatrix())!==JSON.stringify(orientation))broken();
+      for(const track of [v,a].filter(Boolean)){
+        if(await track.getFirstTimestampOrNull()===null||!(await track.computeDuration()>0))broken();
+      }
+      if(Math.abs(await check.computeDuration()-end)>.15)broken();
+      return file;
+    }finally{check.dispose()}
+  }catch(error){
+    if(out?.state==='started')await out.cancel().catch(()=>{});
+    throw error;
+  }finally{for(const input of inputs)input.dispose()}
 }
 
 'use strict';
