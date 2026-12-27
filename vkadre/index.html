@@ -203,6 +203,82 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 #liveRoute:not([hidden])+#inputTools #source[data-input=wrong]:disabled{display:none}
 @media(max-height:740px){.micSwitch button{min-height:40px}#dock .micSwitch{padding:2px}}
 
+@font-face{font-family:VKonest;src:url("./post/fonts/onest.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:VKmarck;src:url("./post/fonts/marck.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:VKcaveat;src:url("./post/fonts/caveat.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:VKoswald;src:url("./post/fonts/oswald.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:VKplayfair;src:url("./post/fonts/playfair.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:VKcormorant;src:url("./post/fonts/cormorant.woff2") format("woff2");font-weight:700;font-display:swap}
+#post{position:fixed;inset:0;z-index:90;background:#0e100f;overflow:auto;overscroll-behavior:contain}
+body:has(#post:not([hidden])){overflow:hidden}
+.postBody{width:min(100%,560px);margin:auto;padding:calc(var(--top) + 6px) 15px calc(22px + var(--bot))}
+#post button{min-width:40px}
+.pHead{padding-bottom:8px;font-size:17px}
+#pBack{font-size:16px;padding-left:0;color:#d9dedb}
+#pExport{background:var(--lime);color:#18220b;border-radius:22px;padding:0 15px;min-height:39px}
+#pSource{pointer-events:none;position:absolute;opacity:0;width:1px;height:1px}
+#pStage{height:clamp(170px,39dvh,490px);background:#070807;border-radius:17px;display:grid;place-items:center;overflow:hidden;grid-template:100% / 100%}
+#pView{display:block;width:auto;height:auto;max-height:100%;max-width:100%;touch-action:none;cursor:ns-resize}
+#post .pPlayer{gap:10px;font-size:12px;font-variant-numeric:tabular-nums;padding:3px 1px}
+#pTime{white-space:nowrap}#pPlay{padding:0;font-size:17px}
+.pTabs{display:flex;padding:4px;gap:4px;border-radius:14px;background:#1f2421;margin:0 0 9px}
+.pTabs button{flex:1;min-height:38px;font-size:14px;color:#bcc5c0;padding:0 6px}
+.pTabs [aria-pressed=true]{background:#393f3b;color:var(--lime);border-radius:11px}
+#pMsg:not(:empty),#pError:not(:empty){font-size:14px;color:#f6d692;margin:10px 0}
+#pLooks>.between:first-child,#pBackgrounds>.between{min-height:34px}
+#pLooks label,#pChosen{font-size:14px;display:flex;align-items:center;gap:5px;color:#d7dfdb}
+#pTitles{width:18px;height:18px;accent-color:var(--lime)}
+.pGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:6px 0 10px}
+#post .pGrid button{border:2px solid transparent;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden;background:#212522;border-radius:13px;font-size:12px;font-weight:500;line-height:1.2;color:#c5ccc7;min-height:77px;padding:0 0 6px;position:relative}
+#post .pGrid [aria-pressed=true]{border-color:var(--lime);color:var(--lime)}
+#pStyles canvas{display:block;width:100%;max-height:78px;object-fit:contain}
+.pColors label{cursor:pointer;flex:1;justify-content:center;background:#252a26;padding:6px 4px;border-radius:12px}
+#post input[type=color]{height:32px;width:32px;border:0;background:none;padding:0;cursor:pointer}
+#post input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+#post input[type=color]::-webkit-color-swatch{border:none;border-radius:50%}
+#pSwap,#pPrev,#pNext{font-size:24px;color:var(--lime)}
+#pPairs{margin:8px 0;gap:0}
+#pPairs button{padding:4px;gap:0}
+#pPairs i{height:26px;width:26px;border-radius:50%;border:2px solid var(--base)}
+#pPairs i+i{margin-left:-9px}
+#post .pScale{display:grid;grid-template-columns:80px 1fr 44px;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.pScale output{text-align:right;font-size:13px;color:var(--lime)}
+#pEdit textarea{background:#242925;font-size:17px;height:76px;margin:5px 0;resize:vertical}
+#pEdit #pScript{height:134px}
+.pTimes{padding:6px 0}
+.pTimes label{color:var(--muted);font-size:14px;flex:1;display:flex;align-items:center;gap:8px}
+.pTimes input{flex:1;min-width:0;width:60px;border:1px solid #343934;border-radius:11px;padding:9px 5px;text-align:center;background:#1b201c;font-size:16px}
+.pActions button{font-size:14px;padding:0 4px;color:var(--lime)}
+#pRemove{color:#ffa799}
+#pPaste summary{padding:10px 0}
+#post #pRooms{grid-template-columns:repeat(4,minmax(0,1fr))}
+#post #pRooms button{padding:0 0 6px;gap:6px;min-height:94px}
+#pRooms img,#pRooms span{width:100%;height:clamp(72px,11dvh,115px);object-fit:cover;display:grid;place-items:center;font-size:26px}
+#pRooms span{background:#292e2a}#pOutput{max-width:min(420px,95vw)}
+#pOutput label{margin:16px auto}#pOutput progress{width:100%;accent-color:var(--lime)}
+#pFinal{display:block;max-height:56dvh;width:100%;background:#000;border-radius:14px;margin:14px auto}
+#pProg{margin-bottom:14px}
+@media(min-width:840px) and (min-height:560px){
+.postBody{width:min(92%,990px)}
+#pWork{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr auto;column-gap:26px}
+#pStage{grid-column:1;grid-row:1/4;height:calc(100dvh - 156px - var(--top) - var(--bot))}
+.pPlayer{grid-column:1;grid-row:4}.pTabs{grid-column:2;grid-row:1;align-self:start}
+#pMsg{grid-column:2;grid-row:2}#pPanels{grid-column:2;grid-row:3/5;overflow:auto;max-height:calc(100dvh - 190px - var(--top) - var(--bot))}
+#pDone{max-width:530px;margin:auto}}
+@media(max-height:680px){#pStage{height:31dvh}}
+@media(max-width:355px){.postBody{padding-inline:9px}.pHead{font-size:15px}.pTabs button{font-size:13px}}
+
+
+@media(max-width:839px) and (min-height:535px){
+.postBody:has(#pWork:not([hidden])){height:100%;display:flex;flex-direction:column;padding-bottom:var(--bot)}
+#pWork{display:flex;flex:1;min-height:0;flex-direction:column}
+#pStage,.pPlayer,.pTabs{flex-shrink:0}
+#pPanels{flex:1;overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 2px 24px;scrollbar-width:thin}
+#pWork:has(#pEdit:not([hidden])) #pStage{height:clamp(145px,32dvh,300px)}
+#post .pGrid button{min-height:72px}
+.pTabs{margin-bottom:4px}
+}
+
 </style>
 <script>if(location.hash.includes('tgWebApp') || window.TelegramWebviewProxy){let s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';document.head.append(s)}</script>
 
@@ -254,6 +330,7 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <div id="alert" role="alert" hidden></div><button id="retryBrowser" class="wide" hidden>Открыть в браузере ↗</button>
 <button class="main" id="camera"><svg><use href="#cam"/></svg>Открыть фронтальную камеру</button>
 <div class="pair"><button id="practice">Репетиция</button><button id="floating"><svg><use href="#fl"/></svg>Киноэффект iPhone</button></div>
+<button id="importPost" class="wide">Субтитры и фон для готового видео</button><input id="postFile" type="file" accept="video/*,.mov,.mp4,.webm" hidden>
 <div class="options">
 <label class="slider">Темп<input type="range" min="65" max="320" step="5" id="wpm" value="175"><output for="wpm" id="wpmOut"></output></label>
 <button id="tune" type="button"><svg><use href="#wave"/></svg>Подобрать мой темп</button>
@@ -295,11 +372,64 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 <section class="page" hidden id="review">
 <h2 id="reviewTitle">Дубль готов</h2><video controls playsinline id="result"></video>
 <p id="info" class="hint"></p><p id="soundReport" class="hint" hidden role="status"></p>
-<button id="share" class="main">Поделиться / Сохранить</button>
+<button id="openPost" class="main">Субтитры и фон <span aria-hidden="true">↗</span></button>
+<button id="share" class="wide">Поделиться / Сохранить</button>
 <a id="download" class="wide">Скачать видео</a>
 <p class="hint" id="saveHelp">На iPhone выбери «Сохранить видео» в меню «Поделиться». Сохрани дубль до закрытия страницы.</p>
 <button id="return" class="wide">К сценарию</button>
 </section>
+<section id="post" hidden aria-label="Монтаж">
+<div class="postBody">
+<div class="between pHead"><button id="pBack">‹ Дубль</button><b>Монтаж</b><button id="pExport" disabled>Экспорт ↗</button></div>
+<div id="pWork">
+  <video id="pSource" playsinline preload="auto" disablepictureinpicture></video>
+  <div id="pStage"><canvas id="pView" width="270" height="480" aria-label="Кадр. Перетаскивай субтитры вверх или вниз"></canvas></div>
+  <div class="between pPlayer"><button id="pPlay" aria-label="Воспроизвести">▶</button><input id="pSeek" aria-label="Позиция видео" type="range" min="0" max="1" step=".01" value="0"><output id="pTime">0:00 / 0:00</output></div>
+  <div class="pTabs"><button id="pStyle">Субтитры</button><button id="pWords">Текст</button><button id="pRoom">Фон</button></div>
+  <div role="status" id="pMsg"></div>
+  <div id="pPanels">
+    <div id="pLooks">
+      <div class="between"><b>Стиль</b><label><input id="pTitles" type="checkbox" checked> Показывать титры</label></div>
+      <div class="pGrid" id="pStyles"></div>
+      <div class="between pColors"><label><input type="color" id="pA">Основа</label><button id="pSwap" aria-label="Поменять цвета местами">⇄</button><label><input type="color" id="pB">Акцент</label></div>
+      <div id="pPairs" class="between"></div>
+      <label class="pScale">Размер<input id="pSize" type="range" min="60" max="155" step="1"><output id="pSizeOut"></output></label>
+      <label class="pScale">Высота<input id="pY" type="range" min="10" max="90" step="1"><output id="pYOut"></output></label>
+      <p class="hint">Перетаскивай титры прямо на видео. Вкладка «Текст» позволяет поправить фразы и время.</p>
+    </div>
+    <div id="pEdit" hidden>
+      <div class="between"><button id="pPrev" aria-label="Предыдущая фраза">‹</button><strong id="pIndex"></strong><button id="pNext" aria-label="Следующая фраза">›</button></div>
+      <textarea rows="2" placeholder="Напиши фразу" maxlength="160" id="pText" aria-label="Текст фразы"></textarea>
+      <div class="between pTimes"><label>С, сек<input id="pStart" type="number" step=".01" min="0" inputmode="decimal"></label><label>До, сек<input id="pEnd" type="number" step=".01" min="0" inputmode="decimal"></label></div>
+      <div class="between pActions"><button id="pAdd">＋ Фраза</button><button id="pSplit">Разделить</button><button id="pRemove">Удалить</button></div>
+      <p class="hint" id="pGuide">Текст взят из сценария. Время определяется по ходу чтения. Перенос строки отделяет акцент.</p>
+      <details id="pPaste"><summary>Вставить весь текст</summary>
+      <textarea id="pScript" placeholder="Текст ролика" aria-label="Текст ролика"></textarea>
+      <button id="pFill" class="wide">Разбить по времени ролика</button></details>
+      <div class="between"><button id="pLoadSrt" class="wide">Открыть .srt</button><button id="pSrt" class="wide">Скачать .srt</button></div><input id="pSrtFile" type="file" accept=".srt,text/plain,application/x-subrip" hidden>
+    </div>
+    <div id="pBackgrounds" hidden>
+      <div class="between"><b>Интерьеры</b><span id="pChosen"></span></div>
+      <div id="pRooms" class="pGrid"></div>
+      <label class="pScale">Размытие<input id="pBlur" type="range" min="0" max="10" step="1" value="0"><output id="pBlurOut">0</output></label>
+      <p class="hint">Выбери интерьер, чтобы автоматически отделить человека от фона. Обработка идёт на устройстве.</p>
+    </div>
+  </div>
+</div>
+<div id="pDone" hidden><h2>Видео готово</h2><video controls playsinline id="pFinal"></video>
+<p class="hint" id="pInfo"></p><button id="pShare" class="main">Поделиться / Сохранить</button>
+<a class="wide" id="pDownload">Скачать видео</a><button class="wide" id="pAgain">Продолжить монтаж</button></div>
+<dialog id="pOutput" aria-labelledby="pTitle">
+<div class="between"><h2 id="pTitle">Экспорт видео</h2><button id="pClose">Закрыть</button></div>
+<label class="between">Размер<select id="pQuality"></select></label>
+<p class="hint">Сохраним новый ролик со звуком. Исходный дубль останется доступен. Во время экспорта держи экран открытым.</p>
+<div id="pProg" hidden><progress max="1" value="0" id="pBar"></progress><p id="pPercent" role="status"></p></div>
+<p role="alert" id="pError"></p>
+<button class="main" id="pGo">Собрать видео</button><button id="pCancel" class="wide" hidden>Отменить</button>
+</dialog>
+</div>
+</section>
+
 <dialog id="otherInput" aria-labelledby="otherTitle">
 <form method="dialog" class="between"><h2 id="otherTitle">Источник звука</h2><button class="accent">Назад</button></form>
 <p id="otherNote" class="hint"></p>
@@ -1161,6 +1291,8 @@ const labels={voice:'Говоришь — текст движется. Молч�
 let mode='voice',blocks=[],lines=[],tg,releaseLock,reading=false,recording=false,practice=false,facing='user',stream,ctx,recorder;
 let phase='edit',attempt=0,raf=0,beginTime=0,last=0,pos=0,beat=0,wait=0,ended=false,gate,detected=false,format='',countEnd=0;
 let savedClip,clipUrl,clipName,movieUrl,work,wasCut=false,streamNote='',warningTimer,stopTimer,moveNow=false;
+let recordedCaptions=null;
+function takeCaptions(duration){return recordedCaptions?.cues(duration)||[]}
 let voiceInput=null,healthCheck=0,packetTime=0,signalTime=0,inputPath=0,meterLast=-1,cameraInfo='',clockSecond=-1;
 const cursor=new ReadingCursor();
 let scanning=false,wordsSession=null,dragging=null,take=null,timing=null,learning=false;
@@ -1369,7 +1501,7 @@ function showStyles(){
 }
 $('tones').onclick=()=>{showStyles();$('intonation').showModal()};
 $('restore').onclick=()=>{blocks=parseText(script.value);showStyles();save();update()};
-function launchUrl(){return webUrl+(phoneSelected()?'?mic=phone':usbGuard()?(lavLink?'?mic=mic19':'?mic=usb'):'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
+function launchUrl(){return webUrl+(phoneSelected()?'?mic=phone':usbGuard()?(lavLink?'?mic=edit20':'?mic=usb'):'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
 function browserHelp(){$('webUrl').value=launchUrl();$('browser').showModal()}
 $('retryBrowser').onclick=browserHelp;$('outside').onclick=browserHelp;$('goSafari').onclick=browserHelp;
 $('launch').onclick=()=>{try{if(tg?.initData){tg.openLink(launchUrl());return}}catch{}window.open(launchUrl(),'_blank','noopener,noreferrer')};
@@ -1391,7 +1523,7 @@ function releaseMedia(){
   if(stream)stream.getTracks().forEach(t=>{t.onended=t.onmute=t.onunmute=null;t.stop()});
   stream=null;feed.srcObject=null;feed.hidden=true;releaseInput();
 }
-function toEdit(){take=null;learning=false;script.readOnly=false;$('camera').innerHTML='<svg><use href="#cam"/></svg>Открыть фронтальную камеру';try{if(tg?.isOrientationLocked)tg.unlockOrientation()}catch{}attempt++;releaseMedia();phase='edit';reading=recording=false;protect(false);page(screenEdit);update();if(mobilePicker())describeInputs()}
+function toEdit(){recordedCaptions=null;take=null;learning=false;script.readOnly=false;$('camera').innerHTML='<svg><use href="#cam"/></svg>Открыть фронтальную камеру';try{if(tg?.isOrientationLocked)tg.unlockOrientation()}catch{}attempt++;releaseMedia();phase='edit';reading=recording=false;protect(false);page(screenEdit);update();if(mobilePicker())describeInputs()}
 function endStream(){
   if(!['ready','running','countdown'].includes(phase))return;
   if(recording){wasCut=true;finish()}else{toEdit();report('Камера или микрофон отключены. Открой съёмку ещё раз.')}
@@ -1569,6 +1701,7 @@ function controls(){
   $('clock').classList.toggle('on',recording);
 }
 function moveTo(to){
+  recordedCaptions?.cut();
   cursor.reset();wordsSession?.reset();
   pos=Math.max(0,Math.min(lines.length-1,to));beat=wait=0;ended=false;moveNow=true;if(phase==='running')reading=true;controls();paint(0);
 }
@@ -1603,7 +1736,7 @@ function micPacket(data){
   if(phase==='running'&&sessionMode==='voice'&&reading&&!dragging&&!document.hidden){
     cursor.packet(lines,pos,beat,gate,$('sync').value!=='steady');
     if(data.pcm)wordsSession?.feed(data.pcm);
-    if(detected&&gate.motion>0)readFrame(.032*gate.motion);
+    if(detected&&gate.motion>0)timedRead(.032*gate.motion,now);
     if(take)sampleTiming(now);
   }
 }
@@ -1763,6 +1896,11 @@ function advance(){
   if(pos===lines.length-1){ended=true;reading=false;controls()}
   else{pos++;beat=0}
 }
+function timedRead(dt,now){
+  const from=lines[pos].offset+beat;
+  readFrame(dt);
+  recordedCaptions?.step(now,from,lines[pos].offset+beat,dt);
+}
 function readFrame(dt){
   if(!reading||dragging||sessionMode==='hand'||!detected)return;
   const l=lines[pos];
@@ -1805,12 +1943,15 @@ function loop(t){
   if(phase==='running'){
     const sec=Math.floor(Math.max(0,t-beginTime)/1000);
     if(sec!==clockSecond){put('clock',time(sec));clockSecond=sec}
-    if(sessionMode==='timer')readFrame(dt);
+    if(sessionMode==='timer')timedRead(dt,t);
+    if(sessionMode==='hand')recordedCaptions?.hand(t,reading&&!dragging?lines[pos]:null);
     // When the speaker pauses the decoder may finish its last phrase
     // slightly later. Settle only up to the confirmed word, no clock drift.
     if(wordsSession&&reading&&!dragging&&!detected&&settledRow===pos&&
       !document.hidden&&cursor.lastWord>=lines[pos].offset+lines[pos].words.length){
-      beat=lines[pos].words.length;advance();
+      beat=lines[pos].words.length;
+      recordedCaptions?.settle(lines[pos].offset+beat);
+      advance();
     }
   }
   if(['ready','countdown','running'].includes(phase)){paint(dt);raf=requestAnimationFrame(loop)}
@@ -1834,6 +1975,7 @@ function begin(){
       writer.onerror=()=>{wasCut=true;if(phase==='running')finish()};
       writer.onstop=()=>{
         if(my!==attempt||writer!==recorder)return;
+        recordedCaptions?.finish(performance.now());
         clearTimeout(stopTimer);cancelAnimationFrame(raf);
         const soundDetails=describeGain(cleanPath);
         recording=false;recorder=null;releaseMedia();
@@ -1858,6 +2000,8 @@ function begin(){
     }catch{recorder=null;phase='ready';streamNote='Не удалось записать. Выбери 720p или Safari.';protect(false);controls();return}
   }
   beginTime=performance.now();phase='running';reading=true;controls();
+  recordedCaptions=!practice&&typeof SubtitleClock==='function'?new SubtitleClock(blocks,beginTime):null;
+  if(sessionMode==='hand')recordedCaptions?.hand(beginTime,lines[pos]);
   cursor.reset();
   if(sessionMode==='voice'&&$('sync').value==='words')wordsSession=followWords(lines,cursor,()=>lines[pos].offset+beat);
   if(learning)take={start:beginTime,points:[],text:script.value};
@@ -1868,6 +2012,7 @@ function finish(){
   wordsSession?.stop();wordsSession=null;
   if(learning&&practice){finishTiming();return}
   if(practice){phase='ready';reading=false;moveTo(0);$('clock').textContent='00:00';return}
+  recordedCaptions?.finish(performance.now());
   clearVoice();phase='stopping';reading=false;rec.disabled=true;$('status').textContent='Готовлю видео…';
   const writer=recorder;
   stopTimer=setTimeout(()=>{
@@ -2302,8 +2447,8 @@ function applyUsbLaunch(){
   if(launchChosen||preferenceChanged||phase!=='edit'||scanning)return;
   const args=new URLSearchParams(location.search),hash=new URLSearchParams(location.hash.slice(1));
   const params=[args.get('mic'),args.get('tgWebAppStartParam'),hash.get('tgWebAppStartParam'),tg?.initDataUnsafe?.start_param];
-  mic15=['mic19','mic18','mic17','mic16','mic15'].some(v=>params.includes(v));
-  lavLink=['mic19','mic18','mic17','mic16','mic15','mic14','rxnow','lav','rx'].some(v=>params.includes(v));
+  mic15=['edit20','mic19','mic18','mic17','mic16','mic15'].some(v=>params.includes(v));
+  lavLink=['edit20','mic19','mic18','mic17','mic16','mic15','mic14','rxnow','lav','rx'].some(v=>params.includes(v));
   receiverLink=lavLink;
   const centered=receiverLink||params.includes('usb5')||params.includes('usb3');
   if(params.includes('phone')){
@@ -3951,6 +4096,930 @@ function measuredRate(wordCount,seconds){
     if(document.hidden&&current)reset('Измерение приостановлено. Начни заново, когда будешь готов.');
   });
 }
+
+'use strict';
+// A recording keeps a snapshot of the script, independent of the microphone,
+// display rows and any ellipses the prompter adds for delivery.
+class SubtitleClock{
+  constructor(blocks,start){
+    this.words=blocks.flatMap(b=>b.text.trim().split(/\s+/));
+    this.origin=start;this.spans=[];this.duration=null;
+  }
+  elapsed(t){return Math.max(0,(t-this.origin)/1000)}
+  cut(){this.current=null}
+  step(t,from,to,dt){
+    if(this.duration!==null||!(to>from))return;
+    const time=this.elapsed(t),start=Math.max(0,time-dt);
+    let span=this.current;
+    // Leave long pauses blank. Never fill skipped lines or merge retakes.
+    if(!span||Math.abs(span.to-from)>.001||start-span.end>.4){
+      span=this.current={from,to:from,start,end:start,marks:[]};
+      this.spans.push(span);
+    }
+    const a=Math.max(span.end,start),end=Math.max(a,time);
+    // Keep only word boundaries. Several voice packets may arrive together.
+    for(let i=Math.floor(from)+1;i<=to;i++){
+      span.marks[i-Math.floor(span.from)]=a+(end-a)*(i-from)/(to-from);
+    }
+    span.to=to;span.end=end;
+  }
+  settle(to){
+    // The local decoder may confirm the last word during silence.
+    const s=this.current;
+    if(s&&this.duration===null&&to>s.to)s.to=to;
+  }
+  hand(t,line){
+    if(this.duration!==null||this.line===line)return;
+    const end=this.elapsed(t),prev=this.line;
+    if(prev&&end-this.since>=.12){
+      this.spans.push({from:prev.offset,to:prev.offset+prev.words.length,start:this.since,end,marks:[]});
+    }
+    this.line=line;this.since=end;
+  }
+  finish(t){
+    if(this.duration!==null)return;
+    this.hand(t,null);this.cut();this.duration=this.elapsed(t);
+  }
+  // Prefer 3–4 words, avoid breaking a sentence just after a preposition,
+  // and avoid a one-word tail unless that is all the speaker read.
+  groups(first,last){
+    const costs=new Float64Array(last-first+1),sizes=new Uint8Array(last-first);
+    for(let i=last-1;i>=first;i--){
+      const idx=i-first;
+      costs[idx]=Infinity;
+      let chars=0,internal=0;
+      for(let j=i;j<last&&j<i+5;j++){
+        const w=this.words[j],size=j-i+1;
+        const stop=/[.!?…][»”"]?$/.test(w);
+        chars+=w.length+(j>i?1:0);
+        const dangling=/^(в|и|у|к|с|а|на|по|не|о|для|но|за|без|от|из|под|что|как|—|–)$/i.test(w);
+        if(size>=2||last-first===1){
+          const cost=costs[idx+size]+(size-3.5)**2*.4+Math.max(0,chars-24)*.4+internal+
+            (j+1===last?0:dangling?4:stop?-1:/[,;:]$/.test(w)?-.5:0);
+          if(cost<costs[idx]){costs[idx]=cost;sizes[idx]=size}
+        }
+        if(stop)internal+=4;
+      }
+    }
+    return sizes;
+  }
+  cues(duration){
+    if(!this.duration)return [];
+    const length=Number.isFinite(duration)&&duration>0?duration:this.duration;
+    // Small recorder clock differences may be rescaled. A genuinely
+    // truncated file must be clipped, not filled with later script lines.
+    const scale=Math.abs(length/this.duration-1)<.05?length/this.duration:1;
+    const out=[];
+    for(const s of this.spans){
+      const first=Math.round(s.from),last=Math.min(this.words.length,Math.round(s.to));
+      if(first>=last||s.start>=length/scale)continue;
+      const sizes=this.groups(first,last);
+      // Distribute a burst of packets across available time if a slow
+      // frame gave multiple words the same timestamp.
+      const minWord=Math.min(.06,(s.end-s.start)/(last-first));
+      let a=s.start;
+      for(let i=first;i<last;i+=sizes[i-first]){
+        const j=i+sizes[i-first];
+        const mark=s.marks[j-Math.floor(s.from)]??(s.start+(s.end-s.start)*(j-first)/(last-first));
+        const b=j===last?s.end:Math.min(s.end-(last-j)*minWord,Math.max(a+(j-i)*minWord,mark));
+        const start=Math.max(out[out.length-1]?.end||0,a*scale);
+        const end=Math.min(length,b*scale);
+        if(end>start)out.push({start,end,text:this.words.slice(i,j).join(' ')});
+        a=b;
+      }
+    }
+    return out;
+  }
+}
+
+// Read plain SubRip as text only, and keep the timeline sorted and non-overlapping.
+function parseSubRip(source,duration){
+  const read=s=>s.replace(',','.').split(':').reduce((n,x)=>n*60+Number(x),0);
+  const items=[];
+  for(const group of source.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split(/\n[\t ]*\n+/)){
+    const lines=group.trim().split('\n');
+    if(/^\d+$/.test(lines[0]))lines.shift();
+    const m=lines.shift()?.match(/^\s*(\d{1,3}:[0-5]\d:[0-5]\d[.,]\d{1,3})\s*-->\s*(\d{1,3}:[0-5]\d:[0-5]\d[.,]\d{1,3})/);
+    if(!m)continue;
+    const start=read(m[1]),end=Math.min(duration,read(m[2]));
+    const text=lines.join('\n').replace(/<[^>]*>/g,'').trim();
+    if(text&&end>start)items.push({start,end,text});
+  }
+  items.sort((a,b)=>a.start-b.start);
+  const cues=[];
+  for(const item of items){
+    item.start=Math.max(item.start,cues[cues.length-1]?.end||0);
+    if(item.end>item.start)cues.push(item);
+  }
+  return cues;
+}
+
+
+// Google MediaPipe Tasks Vision (Apache-2.0) and the two-class Selfie Segmenter.
+// Only the model/runtime are downloaded. Decoded frames stay on the device.
+async function createPersonMatte(){
+  const model=new URL('./post/selfie.tflite',location.href).href;
+  async function load(base){
+    const {FilesetResolver,ImageSegmenter}=await import(base+'/vision_bundle.mjs');
+    const files=await FilesetResolver.forVisionTasks(base+'/wasm');
+    return ImageSegmenter.createFromOptions(files,{
+      baseOptions:{modelAssetPath:model,delegate:'CPU'},
+      runningMode:'VIDEO',outputConfidenceMasks:true,outputCategoryMask:false
+    });
+  }
+  async function initialize(){
+    try{return await load(new URL('./post/vision',location.href).href)}catch{}
+    const pkg='/@mediapipe/tasks-vision@0.10.14';
+    try{return await load('https://cdn.jsdelivr.net/npm'+pkg)}
+    catch{return load('https://unpkg.com'+pkg)}
+  }
+  const input=document.createElement('canvas'),out=document.createElement('canvas');
+  const src=input.getContext('2d',{alpha:false}),dst=out.getContext('2d');
+  if(!src||!dst||!window.WebAssembly)throw Error('Для замены фона нужен браузер с поддержкой WebAssembly и Canvas.');
+  const loading='Не удалось загрузить модель для фона. Проверь интернет и выбери фон снова.';
+  let engine;
+  try{engine=await deadline(initialize(),45000,loading,late=>late.close())}
+  catch{throw Error(loading)}
+  let rgba=null,history=null,previous=-1,clock=0,done=false;
+
+  // MediaPipe owns the confidence buffer. Consume it before its callback
+  // returns. A single-class selfie model reports foreground in channel zero.
+  function paint(result,dt){
+    const mask=result.confidenceMasks?.[0];
+    if(!mask)throw Error('Нет маски человека.');
+    const w=mask.width,h=mask.height,prob=mask.getAsFloat32Array();
+    if(!w||!h||prob.length!==w*h)throw Error('Не удалось получить маску человека.');
+    if(!rgba||out.width!==w||out.height!==h){
+      out.width=w;out.height=h;
+      rgba=dst.createImageData(w,h);rgba.data.fill(255);
+      history=new Float32Array(w*h);dt=0;
+    }
+    // Feather the fringe. Smooth small confidence fluctuations between
+    // adjacent frames, never blend across a seek, a cut or a moving edge.
+    const blend=dt>0&&dt<.18?.48*Math.exp(-dt*9):0,bytes=rgba.data;
+    for(let i=0,k=3;i<prob.length;i++,k+=4){
+      let p=prob[i];
+      if(p>.015&&p<.985&&i>=w&&i+w<prob.length&&i%w!==0&&(i+1)%w!==0)
+        p=.6*p+.1*(prob[i-1]+prob[i+1]+prob[i-w]+prob[i+w]);
+      const d=history[i]-p;
+      p+=d*blend*Math.max(0,1-Math.abs(d)*3);
+      history[i]=p;
+      const a=Math.max(0,Math.min(1,(p-.23)/.56));
+      bytes[k]=255*a*a*(3-2*a);
+    }
+    dst.putImageData(rgba,0,0);done=true;
+  }
+  // Returns the same canvas every frame. Composite it with destination-in
+  // before requesting another frame. Seek position and graph time differ.
+  async function segment(source,tSec){
+    if(!engine)throw Error('Обработка фона завершена.');
+    const width=source.videoWidth??source.naturalWidth??source.width;
+    const height=source.videoHeight??source.naturalHeight??source.height;
+    if(!width||!height)throw Error('Видеокадр ещё не готов.');
+    const scale=Math.min(1,384/Math.max(width,height));
+    const w=Math.max(1,Math.round(width*scale)),h=Math.max(1,Math.round(height*scale));
+    if(w!==input.width||h!==input.height){input.width=w;input.height=h;previous=-1}
+    src.drawImage(source,0,0,w,h);
+    const time=Number.isFinite(tSec)?tSec:performance.now()/1000;
+    const dt=previous<0?0:time-previous;
+    clock+=Math.max(1,Math.min(1000,Math.round(dt*1000)));
+    done=false;
+    engine.segmentForVideo(input,clock,result=>paint(result,dt));
+    if(!done)throw Error('Модель не вернула маску человека.');
+    previous=time;
+    return out;
+  }
+  function close(){
+    if(!engine)return;
+    const current=engine;engine=null;
+    try{current.close()}finally{
+      history=rgba=null;
+      input.width=input.height=out.width=out.height=1;
+    }
+  }
+  return {segment,close};
+}
+
+// The recorder has already stopped. Never open a microphone or camera here.
+async function exportTake({blob,width,height,duration,render,progress=()=>{},signal}){
+  const canceled=()=>new DOMException('Экспорт отменён.','AbortError');
+  function check(){if(signal?.aborted)throw canceled()}
+  check();
+  if(!blob?.size||!width||!height)throw Error('Нет записи для экспорта.');
+  let last=-1,renderError;
+  function report(p){
+    if(Number.isFinite(p)&&p>last&&!signal?.aborted){last=Math.min(1,p);progress(last)}
+  }
+  async function paint(source,t){
+    check();
+    try{
+      const out=await render(source,Math.max(0,t));
+      if(out?.width!==width||out?.height!==height)throw Error('Неверный размер кадра при экспорте.');
+      check();
+      return out;
+    }catch(error){renderError=error;throw error}
+  }
+  report(0);
+  const codecs=window.VideoEncoder&&window.VideoDecoder&&window.VideoFrame;
+  const library=import('./post/mb.mjs').catch(()=>null);
+  const open=(mb,data)=>new mb.Input({
+    source:new mb.BlobSource(data),formats:[mb.MP4,mb.QTFF,mb.WEBM,mb.MATROSKA]
+  });
+  async function inspect(mb,file,original,realtime=false){
+    const output=open(mb,file);
+    try{
+      const video=await output.getPrimaryVideoTrack();
+      if(!video||await video.getDisplayWidth()!==width||await video.getDisplayHeight()!==height||
+        await video.getFirstTimestampOrNull()===null)throw Error('В файле нет готового видео.');
+      if(original){
+        const audio=await output.getPrimaryAudioTrack();
+        if(!audio||await audio.getFirstTimestampOrNull()===null)
+          throw Error('В файле пропал звук. Оригинал сохранён.');
+        const length=async track=>(await track.computeDuration())-(await track.getFirstTimestamp());
+        const tolerance=realtime ? .45 : .15;
+        if(await length(audio)+tolerance<await length(original))
+          throw Error('Звук в файле обрывается. Оригинал сохранён.');
+      }
+    }finally{output.dispose()}
+  }
+
+  // Keep the large video in separate Blob parts. The muxer can seek back to
+  // patch the MP4 mdat length or WebM index without duplicating a whole 4K take.
+  function blobWriter(mb){
+    const step=2**20,parts=[];
+    const sink=new WritableStream({write({position,data}){
+      const i=Math.floor(position/step),at=position%step,old=parts[i]||new Blob();
+      parts[i]=new Blob([old.slice(0,at),data,old.slice(at+data.byteLength)]);
+    }});
+    return {
+      target:new mb.StreamTarget(sink,{chunked:true,chunkSize:step}),
+      finish:type=>new Blob(parts,{type})
+    };
+  }
+  async function convert(mb,input,original){
+    const canvas=document.createElement('canvas');
+    canvas.width=width;canvas.height=height;
+    const g=canvas.getContext('2d',{alpha:false});
+    if(!g)throw Error('Невозможно создать видеокадр.');
+    let conversion,frames=0,origin;
+    const cancel=()=>{conversion?.cancel().catch(()=>{})};
+    try{
+      const audioCodec=await original?.getCodec();
+      const webm=(audioCodec==='opus'||audioCodec==='vorbis')&&
+        await mb.canEncodeVideo('vp9',{width,height});
+      const format=webm?new mb.WebMOutputFormat():new mb.Mp4OutputFormat({fastStart:false});
+      const writer=blobWriter(mb);
+      const output=new mb.Output({format,target:writer.target});
+      // No frameRate override. Conversion rebases the timestamps and copies
+      // compatible encoded audio packets, including the original channel layout.
+      conversion=await mb.Conversion.init({
+        input,output,tracks:'primary',showWarnings:false,tags:{},
+        // WebM cannot store a negative Opus pre-roll. Shift both timelines
+        // together if required so the audio never has to be decoded for this.
+        copy:{shiftTolerance:.1},
+        video:{
+          codec:webm?'vp9':'avc',width,height,fit:'contain',
+          allowTransformationMetadata:false,keyFrameInterval:2,
+          quality:new mb.Quality('high'),
+          async process(sample){
+            check();
+            sample.draw(g,0,0,width,height);
+            origin??=sample.timestamp;
+            const painted=await paint(canvas,sample.timestamp-origin);
+            frames++;
+            return painted;
+          }
+        }
+      });
+      check();
+      if(!conversion.isValid||!conversion.utilizedTracks.some(t=>t.type==='video')||
+        (original&&!conversion.utilizedTracks.some(t=>t.type==='audio')))
+        throw Error('Кодек записи не поддерживается.');
+      conversion.onProgress=p=>report(p*.98);
+      signal?.addEventListener('abort',cancel,{once:true});
+      await conversion.execute();
+      check();
+      if(!frames)throw Error('Нет кадров для экспорта.');
+      const file=writer.finish(format.mimeType);
+      await inspect(mb,file,original);
+      return file;
+    }finally{
+      signal?.removeEventListener('abort',cancel);
+      canvas.width=canvas.height=1;
+    }
+  }
+
+  // Older WebViews can record an animated canvas but cannot encode VideoFrames.
+  // Route the *file* to a MediaStreamDestination without an audible speaker loop.
+  async function realtime(){
+    const Context=window.AudioContext||window.webkitAudioContext;
+    if(!Context||!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)
+      throw Error('Этот браузер не умеет экспортировать видео. Оригинал сохранён.');
+    const player=document.createElement('video'),chunks=[];
+    player.playsInline=true;player.preload='auto';
+    const url=URL.createObjectURL(blob);
+    let ctx,stream,audio,writer,source,raf,timeout,monitor,input,finished=false;
+    let fail,done;
+    const stopped=new Promise((resolve,reject)=>{done=resolve;fail=reject});
+    stopped.catch(()=>{});
+    const abort=()=>fail(canceled());
+    const unsupported=()=>fail(Error('Не удалось воспроизвести запись для экспорта.'));
+    const paused=()=>{if(document.hidden)fail(Error('При экспорте оставь суфлёр открытым. Оригинал сохранён.'))};
+    signal?.addEventListener('abort',abort,{once:true});
+    document.addEventListener('visibilitychange',paused);
+    try{
+      check();
+      ctx=new Context();
+      source=ctx.createMediaElementSource(player);
+      audio=ctx.createMediaStreamDestination();
+      source.connect(audio);
+      player.onerror=unsupported;
+      const loaded=new Promise(resolve=>{player.onloadeddata=resolve});
+      player.src=url;
+      const playing=player.play();
+      // Start both actions inside the tap on older iOS. Pause before capture
+      // while the first composited frame and the recorder are being prepared.
+      timeout=setTimeout(unsupported,15000);
+      await Promise.race([stopped,Promise.all([loaded,ctx.resume(),playing])]);
+      player.pause();
+      if(player.currentTime>0&&player.seekable.length){
+        const seeked=new Promise(resolve=>{player.onseeked=resolve});
+        player.currentTime=0;
+        await Promise.race([stopped,seeked]);
+      }
+      clearTimeout(timeout);
+      check();
+      const mb=await Promise.race([library,stopped]);
+      let original;
+      if(mb){
+        input=open(mb,blob);
+        original=await input.getPrimaryAudioTrack();
+      }
+      const canvas=await paint(player,0);
+      stream=canvas.captureStream(30);
+      if(!mb||original)stream.addTrack(audio.stream.getAudioTracks()[0]);
+      const mimeType=['video/mp4','video/webm;codecs=vp8,opus','video/webm']
+        .find(m=>MediaRecorder.isTypeSupported?.(m));
+      const opts={videoBitsPerSecond:Math.max(4000000,Math.min(45000000,width*height*7)),audioBitsPerSecond:256000};
+      if(mimeType)opts.mimeType=mimeType;
+      try{writer=new MediaRecorder(stream,opts)}catch{writer=new MediaRecorder(stream)}
+      const length=Number.isFinite(player.duration)?player.duration:duration;
+      let lastTime=0,lastPaint=performance.now();
+      writer.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};
+      writer.onerror=()=>fail(Error('Не удалось записать обработанное видео.'));
+      writer.onstop=()=>finished?done():fail(Error('Запись прервалась. Оригинал сохранён.'));
+      player.onended=()=>{
+        finished=true;cancelAnimationFrame(raf);
+        timeout=setTimeout(unsupported,12000);
+        if(writer.state!=='inactive')writer.stop();
+      };
+      async function draw(){
+        try{
+          if(finished)return;
+          check();
+          const t=player.currentTime;
+          if(t-lastTime>=1/32){
+            const frame=await paint(player,t);
+            if(finished)return;
+            if(frame!==canvas)canvas.getContext('2d').drawImage(frame,0,0);
+            lastTime=t;lastPaint=performance.now();report(.98*t/length);
+          }
+          if(!finished)raf=requestAnimationFrame(draw);
+        }catch(error){fail(error)}
+      }
+      monitor=setInterval(()=>{
+        if(!finished&&(ctx.state!=='running'||performance.now()-lastPaint>10000))unsupported();
+      },1000);
+      check();
+      writer.start(1000);
+      player.play().catch(fail);
+      raf=requestAnimationFrame(draw);
+      await stopped;
+      check();
+      if(!chunks.length)throw Error('Пустой файл. Оригинал сохранён.');
+      const type=(chunks[0].type||writer.mimeType||'video/mp4').split(';')[0];
+      const file=new Blob(chunks,{type});
+      if(mb)await inspect(mb,file,original,true);
+      return file;
+    }finally{
+      finished=true;
+      signal?.removeEventListener('abort',abort);
+      document.removeEventListener('visibilitychange',paused);
+      clearTimeout(timeout);clearInterval(monitor);cancelAnimationFrame(raf);
+      player.onerror=player.onended=player.onloadeddata=player.onseeked=null;
+      player.pause();player.removeAttribute('src');player.load();
+      if(writer&&writer.state!=='inactive')try{writer.stop()}catch{}
+      stream?.getTracks().forEach(t=>t.stop());
+      audio?.stream.getTracks().forEach(t=>t.stop());
+      source?.disconnect();ctx?.close().catch(()=>{});
+      URL.revokeObjectURL(url);input?.dispose();
+    }
+  }
+
+  let file;
+  if(codecs){
+    const mb=await library;
+    check();
+    if(mb){
+      const input=open(mb,blob);
+      try{
+        const original=await input.getPrimaryAudioTrack();
+        file=await convert(mb,input,original);
+      }catch(error){
+        check();
+        if(renderError)throw renderError;
+        console.warn('Видеокодек недоступен, пробую экспорт через MediaRecorder.',error);
+      }finally{input.dispose()}
+    }
+  }
+  check();
+  if(!file)file=await realtime();
+  check();report(1);
+  return file;
+}
+
+// After recording the source is immutable. No media capture, speech service or uploads.
+;(()=>{
+  const root=$('post'),source=$('pSource'),view=$('pView'),final=$('pFinal'),output=$('pOutput');
+  if(!root)return;
+  const canvas=()=>document.createElement('canvas'), make=tag=>document.createElement(tag);
+  const fonts={onest:800,marck:400,caveat:700,oswald:700,playfair:800,cormorant:700};
+  const font=(name,size)=>fonts[name]+' '+size+'px VK'+name+', sans-serif';
+  // name, face pair, two ink colors, normalized sizes, accent angle, placement, entrance
+  const styles=[
+    ['Мои','onest','marck','#fff1cf','#64f4d6',87,111,-3.3,61,'rise'],
+    ['Бирюза','oswald','caveat','#62f2b9','#fcf8f1',116,125,-3,60,'pop'],
+    ['Кино','cormorant','oswald','#f9e9c9','#ffb768',104,87,0,70,'fade'],
+    ['Маркер','oswald','marck','#fff2ab','#ff9ebc',103,117,-5,64,'swipe'],
+    ['Обложка','playfair','onest','#edd8ff','#bde3ff',92,84,0,62,'slide'],
+    ['Неон','onest','caveat','#fcf8f1','#6ff5ee',86,129,-2,72,'neon']
+  ];
+  const rooms=[['','Оригинал'],['milan','Милан'],['city','Сити'],['paris','Париж'],['loft','Лофт'],['bali','Бали'],['library','Кабинет'],['med','Санторини'],['neon','Неон'],['tokyo','Токио'],['sunset','Закат']];
+  const select=(el,on)=>el.setAttribute('aria-pressed',String(!!on));
+  const buttons=(id,i)=>Array.from($(id).children).forEach((el,k)=>select(el,k===i));
+  const msg=s=>{$('pMsg').textContent=s};
+  const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  const prefs='vkadre.titles.v1';
+  let active=0,ink=['#fff1cf','#64f4d6'],size=100,y=61;
+  try{
+    const p=JSON.parse(localStorage.getItem(prefs));
+    if(p&&Number.isInteger(p.active)&&styles[p.active]&&Array.isArray(p.ink)&&p.ink.length===2&&p.ink.every(c=>/^#[0-9a-f]{6}$/i.test(c))){
+      active=p.active;ink=p.ink;size=clamp(+p.size||100,60,155);y=clamp(+p.y||61,10,90);
+    }
+  }catch{}
+  function remember(){try{localStorage.setItem(prefs,JSON.stringify({active,ink,size,y}))}catch{}}
+  let blob,dur=0,url='',edited,saveURL='',imported=false,session=0,cues=[],idx=-1,ready=false,loading=false;
+  let matte,loadingMatte,background,roomRequest=0,abort,dirty=false,painting=false,customURL='';
+  let lastTake=null,titles=true,tab=0,fontsReady,drag=null;
+  function current(t){
+    let lo=0,hi=cues.length;
+    while(lo<hi){
+      const mid=(lo+hi)>>1;
+      if(cues[mid].end<=t)lo=mid+1;else hi=mid;
+    }
+    return lo<cues.length&&cues[lo].start<=t?lo:-1;
+  }
+  function splitText(raw){
+    const explicit=raw.trim().split(/\n+/).map(x=>x.trim()).filter(Boolean);
+    if(explicit.length>=2)return [explicit[0],explicit.slice(1).join(' ')];
+    const words=raw.trim().split(/\s+/);
+    if(words.length<2)return ['',words[0]];
+    let at=1,min=Infinity;
+    for(let i=1;i<words.length;i++){
+      const left=words.slice(0,i).join(' '),right=words.slice(i).join(' ');
+      const cost=Math.abs(left.length-right.length*1.12)+(/^(не|в|у|к|на|для|и|по|о|с|а|от|из|за)$/i.test(words[i-1])?4:0);
+      if(cost<min){at=i;min=cost}
+    }
+    return [words.slice(0,at).join(' '),words.slice(at).join(' ')];
+  }
+  function letter(ctx,w,h,style,colors,scale,center,raw,elapsed,length,sample=false){
+    const [,f,g,,,a,b,angle,,effect]=style;
+    const pair=splitText(raw),left=effect==='neon',base=sample?w:Math.min(w,h*.78);
+    const unit=base/1080,ratio=scale/100;
+    const gap=(a+b)*.54*ratio;
+    const cy=clamp(center*h/100,unit*(gap*.56+b*.8*ratio),h-unit*(gap*.56+b*.8*ratio));
+    const maxW=sample?1000:895,upper=effect==='pop'||effect==='swipe'||left;
+    for(let i=0;i<2;i++){
+      if(!pair[i])continue;
+      const text=(i===0?upper:effect==='fade'||effect==='slide')?pair[i].toLocaleUpperCase('ru'):pair[i];
+      const face=i?g:f,px=(i?b:a)*ratio;
+      ctx.save();
+      ctx.font=font(face,px);
+      const measured=ctx.measureText(text), fit=Math.min(1,maxW/Math.max(1,measured.width));
+      const progress=clamp((elapsed-(i?.07:0)*Math.min(1,length/.55))/Math.min(.22,length*.4),0,1);
+      const ease=(1-progress)**3,fade=effect==='fade';
+      ctx.globalAlpha=sample?1:(.2+.8*(1-ease))*clamp((length-elapsed)/.07,0,1);
+      const drift=effect==='swipe'?80:effect==='slide'?-60:0;
+      const zoom=effect==='pop'?.89+.11*(1-ease)+.055*Math.sin(progress*Math.PI):1;
+      const x=left?w/2-base*.413:w/2;
+      const off=pair[0]&&pair[1]?(i?.5:-.5)*gap:0;
+      ctx.translate(x+unit*drift*ease,cy+unit*(off+(fade?0:ease*(i?59:31))));
+      ctx.scale(unit*fit*zoom,unit*fit*zoom);
+      if(i)ctx.rotate(angle*Math.PI/180);
+      ctx.textAlign=left?'left':'center';ctx.textBaseline='alphabetic';
+      const baseline=Number.isFinite(measured.actualBoundingBoxAscent)?(measured.actualBoundingBoxAscent-measured.actualBoundingBoxDescent)*.5:px*.34;
+      ctx.fillStyle=colors[i];ctx.shadowColor='rgba(0,0,0,.92)';ctx.shadowBlur=unit*15;ctx.shadowOffsetY=unit*5;
+      ctx.strokeStyle='rgba(0,0,0,.52)';ctx.lineJoin='round';ctx.lineWidth=px*.043;
+      ctx.strokeText(text,0,baseline);ctx.shadowOffsetY=0;
+      if(left&&i){ctx.shadowColor=colors[i];ctx.shadowBlur=unit*18}
+      ctx.fillText(text,0,baseline);ctx.restore();
+    }
+  }
+  function samples(){
+    for(const [k,s] of styles.entries()){
+      const c=$('pStyles').children[k].firstChild,ctx=c.getContext('2d');
+      ctx.clearRect(0,0,c.width,c.height);
+      letter(ctx,c.width,c.height,s,k===active?ink:s.slice(3,5),161,50,'В ритме\nгорода',1,3,true);
+    }
+  }
+  function showPreferences(){
+    $('pA').value=ink[0];$('pB').value=ink[1];$('pSize').value=size;$('pY').value=100-y;
+    $('pSizeOut').textContent=size+'%';$('pYOut').textContent=(100-y)+'%';
+    $('pTitles').checked=titles;
+    buttons('pStyles',active);samples();remember();request();
+  }
+  function showTitle(){
+    titles=true;
+    if(cues.length&&current(source.currentTime)<0&&source.paused)goto(idx<0?0:idx);
+    showPreferences();
+    if(!cues.length)msg('Для титров добавь фразу или вставь сценарий во вкладке «Текст».');
+  }
+  function controls(){
+    $('pExport').disabled=!ready||loading||!!abort;
+    $('pPlay').disabled=$('pSeek').disabled=!ready;
+    $('pPlay').textContent=source.paused?'▶':'Ⅱ';
+    $('pPlay').setAttribute('aria-label',source.paused?'Воспроизвести':'Пауза');
+    $('pTime').textContent=clock(source.currentTime||0)+' / '+clock(dur);
+    $('pSeek').value=source.currentTime||0;
+  }
+  function chooseTab(n){
+    tab=n;$('pPanels').scrollTop=0;
+    ['pLooks','pEdit','pBackgrounds'].forEach((key,i)=>$(key).hidden=i!==n);
+    ['pStyle','pWords','pRoom'].forEach((key,i)=>select($(key),i===n));
+    if(!loading)msg(n===0&&!cues.length?'Вставь сценарий во вкладке «Текст» или выбери только фон.':'');
+    if(n===1){source.pause();editCue();if(idx>=0&&current(source.currentTime)<0)goto(idx)}
+  }
+  function editCue(){
+    const c=cues[idx];
+    $('pIndex').textContent=c?'Фраза '+(idx+1)+' из '+cues.length:'Нет фраз';
+    $('pText').value=c?.text||'';$('pStart').value=c?.start.toFixed(2)||'';$('pEnd').value=c?.end.toFixed(2)||'';
+    for(const id of ['pText','pStart','pEnd','pRemove','pSplit','pSrt'])$(id).disabled=!c;
+    $('pPrev').disabled=idx<=0;$('pNext').disabled=idx>=cues.length-1;
+    $('pAdd').disabled=!ready;
+  }
+  function goto(n){
+    source.pause();idx=clamp(n,0,cues.length-1);editCue();
+    if(cues[idx])source.currentTime=(cues[idx].start+cues[idx].end)/2;
+    request();
+  }
+  function distribute(){
+    const parts=parseText($('pScript').value).filter(b=>b.text.trim());
+    if(!parts.length||!ready){msg('Вставь текст ролика.');return}
+    if(cues.length&&!confirm('Заменить текущие фразы и разметить новый текст по длине ролика?'))return;
+    const sheet=new SubtitleClock(parts,0),n=sheet.words.length;
+    sheet.step(dur*1000,0,n,dur);sheet.finish(dur*1000);
+    cues=sheet.cues(dur);$('pPaste').open=false;titles=$('pTitles').checked=true;
+    msg('Текст распределён по длительности ролика. Проверь время фраз.');goto(0);
+  }
+  function splitCue(add){
+    source.pause();
+    const c=cues[idx],t=source.currentTime;
+    let at=idx+1;
+    if(add&&current(t)===-1){
+      at=cues.filter(x=>x.end<=t).length;
+      const end=Math.min(t+1.6,cues[at]?.start??dur);
+      if(end-t<.1){msg('Поставь ползунок чуть раньше.');return}
+      cues.splice(at,0,{start:t,end,text:''});
+    }else if(c){
+      if(c.end-c.start<.2){msg('У фразы слишком короткий интервал.');return}
+      const mid=t>c.start+.09&&t<c.end-.09?t:(c.start+c.end)/2;
+      const pair=splitText(c.text);
+      if(!add&&!pair[0]){msg('В этой фразе только одно слово.');return}
+      cues.splice(at,0,{start:mid,end:c.end,text:add?'':pair[1]});
+      if(!add)c.text=pair[0];c.end=mid;
+    }else return;
+    msg('');titles=$('pTitles').checked=true;goto(at);$('pText').focus();
+  }
+  function changeTime(){
+    const c=cues[idx];if(!c)return;
+    const a=$('pStart').valueAsNumber,b=$('pEnd').valueAsNumber;
+    if(!Number.isFinite(a+b)||a<0||b-a<.05||b>dur+.005||a<=(cues[idx-1]?.start??-1)+.05||b>=(cues[idx+1]?.end??dur+1)-.05){
+      msg('Укажи время внутри ролика, оставив место для соседних фраз.');editCue();return;
+    }
+    if(idx&&cues[idx-1].end>a)cues[idx-1].end=a;
+    if(cues[idx+1]&&cues[idx+1].start<b)cues[idx+1].start=b;
+    c.start=a;c.end=Math.min(b,dur);msg('');goto(idx);
+  }
+  async function loadSrt(file){
+    const token=session;
+    if(!ready||!file)return;
+    try{
+      if(file.size>2e6)throw Error('Размер файла субтитров превышает 2 МБ.');
+      const text=await file.text();
+      if(session!==token)return;
+      const parsed=parseSubRip(text,dur);
+      if(!parsed.length)throw Error('В файле нет фраз для этого отрезка видео. Нужен файл .srt в кодировке UTF-8.');
+      if(cues.length&&!confirm('Заменить текущие фразы субтитрами из файла?'))return;
+      cues=parsed;titles=$('pTitles').checked=true;$('pPaste').open=false;
+      goto(0);msg('Загружено фраз — '+cues.length);
+    }catch(error){msg(error.message)}
+  }
+  function srt(){
+    const stamp=t=>new Date(Math.round(t*1000)).toISOString().slice(11,23).replace('.',',');
+    const text=cues.filter(c=>c.text.trim()).map((c,k)=>(k+1)+'\r\n'+stamp(c.start)+' --> '+stamp(c.end)+'\r\n'+splitText(c.text).filter(Boolean).join('\r\n')+'\r\n').join('\r\n');
+    const a=make('a');a.href=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'}));
+    a.download='Vkadre.srt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
+
+
+  // Composite decoded pixels at final resolution. Only the segmentation input is reduced.
+  const plate=canvas();
+  let originalPlate,blurCache;
+  function paintPlate(ctx,w,h,img){
+    const blur=+$('pBlur').value;
+    if(originalPlate!==img||plate.width!==w||plate.height!==h||blur!==blurCache){
+      plate.width=w;plate.height=h;
+      const p=plate.getContext('2d',{alpha:false});
+      const sw=img.naturalWidth,sh=img.naturalHeight,k=Math.max(w/sw,h/sh);
+      const dw=sw*k,dh=sh*k;
+      p.imageSmoothingQuality='high';
+      p.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);
+      if(blur){
+        // Repeated bilinear resampling also works on iOS without CanvasFilter.
+        const small=canvas(),s=small.getContext('2d',{alpha:false});
+        const factor=Math.max(2,Math.min(w,h)*blur/550);
+        small.width=Math.max(2,Math.round(w/factor));small.height=Math.max(2,Math.round(h/factor));
+        s.imageSmoothingQuality='high';
+        for(let i=0;i<3;i++){s.drawImage(plate,0,0,small.width,small.height);p.drawImage(small,0,0,w,h)}
+        small.width=small.height=1;
+      }
+      originalPlate=img;blurCache=blur;
+    }
+    ctx.drawImage(plate,0,0);
+  }
+  async function render(target,frame,time){
+    const ctx=target.getContext('2d'),w=target.width,h=target.height;
+    const bg=background;
+    ctx.clearRect(0,0,w,h);ctx.drawImage(frame,0,0,w,h);
+    if(bg){
+      const mask=await matte.segment(target,time);
+      ctx.save();
+      try{
+        ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0,w,h);
+        ctx.globalCompositeOperation='destination-over';paintPlate(ctx,w,h,bg);
+      }finally{ctx.restore()}
+    }
+    if(titles){
+      const c=cues[current(time)];
+      if(c&&c.text.trim())letter(ctx,w,h,styles[active],ink,size,y,c.text,time-c.start,c.end-c.start);
+    }
+    return target;
+  }
+  let raf=0,lastPaint=-1;
+  function request(){
+    dirty=true;
+    if(!raf&&ready&&!root.hidden&&!abort&&$('pDone').hidden)raf=requestAnimationFrame(draw);
+  }
+  async function draw(){
+    raf=0;
+    if(!ready||abort||root.hidden||!$('pDone').hidden)return;
+    const t=source.currentTime;
+    if(source.readyState>=2&&!source.seeking&&!painting&&(dirty||t!==lastPaint)){
+      dirty=false;lastPaint=t;painting=true;
+      const n=current(t);
+      if(n!==-1&&n!==idx){idx=n;if(tab===1)editCue()}
+      controls();
+      try{await render(view,source,t)}
+      catch(e){
+        if(background){chooseRoom(0);msg('Не удалось отделить фон. Выбери интерьер ещё раз.')}
+        else msg('Не удалось отобразить видеокадр.');
+      }finally{painting=false}
+    }
+    if(!source.paused&&!raf)raf=requestAnimationFrame(draw);
+  }
+  function loadImage(src){
+    return new Promise((ok,fail)=>{
+      const img=new Image();img.onload=()=>ok(img);img.onerror=()=>fail(Error('Не удалось открыть изображение.'));img.src=src;
+    });
+  }
+  async function chooseRoom(n){
+    const token=++roomRequest;
+    background=null;originalPlate=null;buttons('pRooms',n);$('pChosen').textContent=rooms[n]?.[1]||'Свой фон';
+    loading=!!n;controls();request();msg('');
+    if(!n)return;
+    if(!matte)msg('Загружаю модель для вырезки человека…');
+    else msg('Открываю фон…');
+    const before=session;
+    if(!matte&&!loadingMatte){
+      loadingMatte=createPersonMatte().then(model=>{
+        if(before!==session){model.close();return}
+        matte=model;
+      }).finally(()=>{if(before===session)loadingMatte=null});
+    }
+    try{
+      const [img]=await Promise.all([loadImage(rooms[n]?'./post/'+rooms[n][0]+'.webp':customURL),loadingMatte]);
+      if(token!==roomRequest)return;
+      background=img;loading=false;msg('');controls();request();
+    }catch(error){
+      if(token!==roomRequest)return;
+      chooseRoom(0);msg(error.message||'Не удалось загрузить фон.');
+    }
+  }
+  const own=make('input');
+  own.type='file';own.accept='image/*';own.hidden=true;root.append(own);
+  own.onchange=()=>{
+    if(!own.files[0])return;
+    if(customURL)URL.revokeObjectURL(customURL);
+    customURL=URL.createObjectURL(own.files[0]);own.value='';chooseRoom(rooms.length);
+  };
+  function pickers(){
+    const labels=['Крем и мята','Бирюза и молочный','Песок и золото','Лимон и розовый','Сирень и голубой','Молочный и неон'];
+    for(const [k,s] of styles.entries()){
+      const btn=make('button'),c=canvas();c.width=330;c.height=171;
+      btn.append(c,s[0]);btn.onclick=()=>{active=k;ink=s.slice(3,5);y=s[8];size=100;showTitle()};
+      $('pStyles').append(btn);
+      const pair=make('button');pair.setAttribute('aria-label',labels[k]);
+      for(const color of s.slice(3,5)){const sw=make('i');sw.style.background=color;pair.append(sw)}
+      pair.onclick=()=>{ink=s.slice(3,5);showTitle()};$('pPairs').append(pair);
+    }
+    for(const [k,[file,label]] of [...rooms,['','Свой фон']].entries()){
+      const btn=make('button'),el=make(file?'img':'span');
+      if(file){el.loading='lazy';el.alt='';el.src='./post/'+file+'.webp'}
+      else{el.textContent=k?'＋':'⊘';el.setAttribute('aria-hidden','true')}
+      btn.append(el,label);btn.onclick=()=>k===rooms.length?own.click():chooseRoom(k);$('pRooms').append(btn);
+    }
+  }
+  function quality(){
+    const sel=$('pQuality'),w=source.videoWidth,h=source.videoHeight;
+    sel.replaceChildren();
+    for(const short of new Set([Math.min(w,h),1080,720])){
+      const k=short/Math.min(w,h);
+      if(k>1)continue;
+      const a=Math.round(w*k/2)*2,b=Math.round(h*k/2)*2;
+      const label=(short===2160?'4K · ':'')+a+' × '+b;
+      sel.add(new Option(label,[a,b].join('x'),false,short===Math.min(w,h,1080)));
+    }
+  }
+  function disposeEdited(){
+    final.pause();final.removeAttribute('src');final.load();
+    if(saveURL)URL.revokeObjectURL(saveURL);
+    saveURL='';edited=null;$('pDownload').removeAttribute('href');
+  }
+  function resultMode(done){
+    $('pDone').hidden=!done;$('pWork').hidden=done;$('pExport').hidden=done;
+    root.scrollTop=0;
+    if(!done){final.pause();request()}
+  }
+  async function exportVideo(){
+    if(!ready||loading||abort)return;
+    source.pause();const ctl=new AbortController();abort=ctl;controls();
+    $('pError').textContent='';$('pBar').value=0;$('pPercent').textContent='Подготовка кадров…';
+    $('pProg').hidden=$('pCancel').hidden=false;
+    $('pGo').hidden=$('pClose').hidden=$('pQuality').disabled=true;
+    const [w,h]=$('pQuality').value.split('x').map(Number);
+    const out=canvas();out.width=w;out.height=h;
+    let lock;
+    try{
+      try{lock=await navigator.wakeLock?.request('screen')}catch{}
+      if(titles&&cues.length){if(!fontsReady)throw Error('Шрифты не загрузились. Открой монтаж ещё раз.');await fontsReady}
+      const file=await exportTake({blob,width:w,height:h,duration:dur,signal:ctl.signal,
+        render:(frame,t)=>render(out,frame,t),
+        progress:f=>{$('pBar').value=f;$('pPercent').textContent=Math.round(f*100)+'% · '+w+' × '+h}
+      });
+      if(ctl.signal.aborted)return;
+      disposeEdited();
+      const name='Vkadre-'+Date.now()+(/webm/.test(file.type)?'.webm':'.mp4');
+      edited=new File([file],name,{type:file.type});
+      saveURL=URL.createObjectURL(edited);final.src=saveURL;
+      $('pDownload').href=saveURL;$('pDownload').download=name;
+      $('pShare').hidden=!navigator.canShare?.({files:[edited]});
+      $('pInfo').textContent=w+' × '+h+' · '+(file.size/1048576).toFixed(1)+' МБ. Сохрани ролик до закрытия страницы.';
+      output.close();resultMode(true);
+    }catch(err){
+      if(!ctl.signal.aborted)$('pError').textContent=err.message||'Ошибка экспорта. Выбери меньший размер.';
+    }finally{
+      if(ctl.signal.aborted)output.close();
+      abort=null;lock?.release().catch(()=>{});out.width=out.height=1;
+      $('pGo').hidden=$('pClose').hidden=$('pQuality').disabled=false;
+      $('pProg').hidden=$('pCancel').hidden=true;controls();request();
+    }
+  }
+  function finish(){
+    if(abort)return;
+    if(!$('pDone').hidden&&!confirm('Видео уже сохранено? При выходе эта версия закроется.'))return;
+    session++;roomRequest++;ready=false;loading=false;source.pause();source.removeAttribute('src');source.load();
+    if(url)URL.revokeObjectURL(url);
+    if(customURL)URL.revokeObjectURL(customURL);
+    url=customURL='';blob=null;disposeEdited();matte?.close();matte=loadingMatte=background=originalPlate=null;
+    plate.width=plate.height=1;view.width=1;root.hidden=true;
+    if(imported){protect(false);cues=[];lastTake=null;screenEdit.inert=false}
+    else review.inert=false;
+  }
+
+
+  async function begin(file,fromLibrary){
+    if(!file||!root.hidden)return;
+    const token=++session;result.pause();blob=file;imported=fromLibrary;
+    (imported?screenEdit:review).inert=true;
+    if(imported)protect(true);
+    ready=false;dur=0;root.hidden=false;$('pBack').textContent=imported?'‹ Назад':'‹ Дубль';
+    resultMode(false);controls();msg('Открываю видео…');
+    if(!$('pStyles').childElementCount)pickers();
+    $('pPaste').open=false;
+    const fresh=lastTake!==file;
+    if(fresh){idx=-1;cues=[];titles=true;$('pScript').value=imported&&script.value===demo?'':script.value}
+    $('pBlur').value=$('pBlurOut').textContent=0;
+    chooseRoom(0);chooseTab(0);showPreferences();msg('Открываю видео…');
+    if(!fontsReady)fontsReady=Promise.all(Object.keys(fonts).map(async f=>{const face=await document.fonts.load(font(f,32),'Съёмка');if(!face.length)throw Error('Нет шрифта '+f)}));
+    fontsReady.then(()=>{if(session===token){samples();request()}}).catch(()=>{
+      fontsReady=null;if(token===session)msg('Некоторые шрифты не загрузились. Проверь подключение.');
+    });
+    try{
+      url=URL.createObjectURL(blob);
+      await deadline(new Promise((resolve,reject)=>{
+        source.onloadeddata=resolve;
+        source.onerror=()=>reject(Error('Не удалось прочитать видео. Попробуй файл MP4 с кодеком H.264.'));
+        source.src=url;source.load();
+      }),18000,'Видео не открылось. Попробуй более короткий ролик MP4.');
+      if(token!==session)return;
+      dur=source.duration;
+      if(!Number.isFinite(dur)||dur<=0){
+        try{
+          const mb=await import('./post/mb.mjs');
+          const input=new mb.Input({formats:[mb.WEBM,mb.MP4,mb.QTFF],source:new mb.BlobSource(file)});
+          try{dur=await input.computeDuration()}finally{input.dispose()}
+        }catch{}
+        if(token!==session)return;
+        if(!Number.isFinite(dur)||dur<=0)dur=imported?0:recordedCaptions?.duration;
+        if(!dur)throw Error('Не удалось определить длительность видео.');
+      }
+      const k=Math.min(1,1050/Math.max(source.videoWidth,source.videoHeight));
+      view.width=Math.round(k*source.videoWidth);view.height=Math.round(k*source.videoHeight);
+      if(fresh){cues=imported?[]:takeCaptions(dur);lastTake=file}
+      ready=true;quality();$('pSeek').max=dur;controls();
+      idx=cues.length?0:-1;editCue();
+      $('pGuide').textContent=imported?'Вставь текст ролика целиком или добавляй фразы вручную. Перенос строки отделяет акцент.':'Текст из сценария, время по ходу чтения. Перенос строки отделяет акцент.';
+      if(cues.length){
+        chooseTab(0);goto(0);
+      }else{
+        chooseTab(1);$('pPaste').open=true;msg(imported?'Вставь текст для титров или выбери «Фон».':'Ход чтения не записан. Можно разложить сценарий по времени ролика.');
+      }
+      request();
+    }catch(error){if(token===session)msg(error.message)}
+  }
+  $('openPost').onclick=()=>begin(savedClip,false);
+  $('importPost').onclick=()=>$('postFile').click();
+  $('postFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)begin(f,true)};
+  $('return').addEventListener('click',()=>{if(!savedClip){lastTake=null;cues=[]}});
+  $('pBack').onclick=finish;
+  $('pExport').onclick=()=>{source.pause();$('pError').textContent='';output.showModal()};
+  $('pClose').onclick=()=>output.close();$('pGo').onclick=exportVideo;
+  $('pCancel').onclick=()=>abort?.abort();
+  output.oncancel=e=>{if(abort){e.preventDefault();abort.abort()}};
+  $('pShare').onclick=async()=>{
+    try{await navigator.share({files:[edited]})}
+    catch(e){if(e.name!=='AbortError')$('pInfo').textContent='Сохрани видео кнопкой «Скачать видео».'}
+  };
+  $('pAgain').onclick=()=>resultMode(false);
+  $('pPlay').onclick=()=>{
+    if(!ready)return;
+    if(!source.paused){source.pause();return}
+    if(source.ended||source.currentTime>=dur-.01)source.currentTime=0;
+    source.play().catch(()=>msg('Не удалось запустить видео. Попробуй снова.'));
+  };
+  source.onplay=source.onpause=source.onseeked=source.onended=()=>{controls();request()};
+  $('pSeek').oninput=e=>{if(ready)source.currentTime=+e.target.value};
+  ['pStyle','pWords','pRoom'].forEach((id,i)=>$(id).onclick=()=>chooseTab(i));
+  $('pTitles').onchange=e=>{titles=e.target.checked;if(titles)showTitle();else request()};
+  $('pA').oninput=$('pB').oninput=()=>{ink=[$('pA').value,$('pB').value];showTitle()};
+  $('pSwap').onclick=()=>{ink.reverse();showTitle()};
+  $('pSize').oninput=e=>{size=+e.target.value;showTitle()};
+  $('pY').oninput=e=>{y=100-e.target.value;showTitle()};
+  $('pBlur').oninput=e=>{$('pBlurOut').textContent=e.target.value;request()};
+  view.onpointerdown=e=>{
+    if(!titles||!cues.length||!ready)return;
+    drag={from:e.clientY,y};view.setPointerCapture(e.pointerId);
+  };
+  view.onpointermove=e=>{
+    if(!drag)return;
+    y=clamp(Math.round(drag.y+(e.clientY-drag.from)/view.clientHeight*100),10,90);
+    $('pY').value=100-y;$('pYOut').textContent=100-y+'%';request();
+  };
+  view.onlostpointercapture=()=>{drag=null;remember()};
+  $('pText').oninput=e=>{if(cues[idx]){cues[idx].text=e.target.value;titles=$('pTitles').checked=true;request()}};
+  $('pText').onfocus=()=>source.pause();
+  $('pStart').onchange=$('pEnd').onchange=changeTime;
+  $('pPrev').onclick=()=>goto(idx-1);$('pNext').onclick=()=>goto(idx+1);
+  $('pAdd').onclick=()=>splitCue(true);$('pSplit').onclick=()=>splitCue(false);
+  $('pRemove').onclick=()=>{cues.splice(idx,1);goto(idx)};
+  $('pLoadSrt').onclick=()=>$('pSrtFile').click();
+  $('pSrtFile').onchange=e=>{const f=e.target.files[0];e.target.value='';loadSrt(f)};
+  $('pFill').onclick=distribute;$('pSrt').onclick=srt;
+  window.addEventListener('beforeunload',event=>{
+    if(!root.hidden&&imported){event.preventDefault();event.returnValue=''}
+  });
+})();
+
 
 // Optional device diagnostics, never enabled on normal app launches.
 // Route a local file or an unvoiced signal through the actual Web Audio graph.
