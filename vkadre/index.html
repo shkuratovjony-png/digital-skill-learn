@@ -203,6 +203,13 @@ dialog form{background:#171a19;position:sticky;top:-16px;z-index:1}
 #liveRoute:not([hidden])+#inputTools #source[data-input=wrong]:disabled{display:none}
 @media(max-height:740px){.micSwitch button{min-height:40px}#dock .micSwitch{padding:2px}}
 
+#takeShelf,#flushHelp{margin:10px 0;padding:9px 12px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+#takeShelf button{font-size:14px;text-align:left;padding:4px 6px}
+#takeShelf .accent,#copyStatus{color:var(--lime)}
+#flushHelp{background:#171b19;font-size:15px}
+#flushHelp .wide{color:var(--lime);margin:5px 0 0}
+#flushHelp:not([hidden])~.transport,#flushHelp:not([hidden])~#runtime{display:none}
+
 @font-face{font-family:VKonest;src:url("./post/fonts/onest.woff2") format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:VKmarck;src:url("./post/fonts/marck.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:VKcaveat;src:url("./post/fonts/caveat.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -293,7 +300,8 @@ body:has(#post:not([hidden])){overflow:hidden}
 <symbol id="back" viewBox="0 0 24 24"><path d="m13 5-7 7 7 7M7 12h14"/></symbol>
 </defs></svg>
 <main id="edit" class="page">
-<header><h1><svg><use href="#mark"/></svg>В кадре <small style="font-size:12px;color:#a9b0ad;letter-spacing:0">v22</small></h1><button id="outside" hidden>Открыть в Safari ↗</button></header>
+<header><h1><svg><use href="#mark"/></svg>В кадре <small style="font-size:12px;color:#a9b0ad;letter-spacing:0">v23</small></h1><button id="outside" hidden>Открыть в Safari ↗</button></header>
+<section id="takeShelf" hidden><div id="lastTakes"></div><p class="hint" id="copyNote"></p></section>
 <div class="between"><h2>Сценарий</h2><span id="estimate" class="muted"></span></div>
 <div class="paper">
 <textarea id="script" rows="5" maxlength="16000" aria-label="Сценарий" placeholder="Вставь свой текст сюда…" autocapitalize="sentences"></textarea>
@@ -365,13 +373,15 @@ body:has(#post:not([hidden])){overflow:hidden}
 <div id="usbTools" hidden><button id="retryUsb">Проверить USB</button><button id="showRoute">Открыть в Safari</button></div>
 
 <p id="recordSource" hidden></p>
+<div id="flushHelp" hidden><p id="flushText" role="status"></p><button class="wide" id="partial">Открыть доступную часть</button><button class="wide" id="leaveWait">К сценарию</button></div>
 <div class="transport"><button id="prev" aria-label="Предыдущая строка">‹</button><button id="scrollOn" aria-label="Пауза текста">Ⅱ</button><button id="rec" aria-label="Начать запись"><span></span></button><button id="again" aria-label="К началу фразы">↶</button><button id="forward" aria-label="Следующая строка">›</button></div>
 <div class="between" id="runtime"><button id="slower" aria-label="Замедлить прокрутку">−5</button><span id="speed"></span><button id="faster" aria-label="Ускорить прокрутку">+5</button></div>
 </div>
 </section>
 <section class="page" hidden id="review">
-<h2 id="reviewTitle">Дубль готов</h2><video controls playsinline id="result"></video>
+<h2 id="reviewTitle">Дубль готов</h2><video controls playsinline preload="metadata" id="result"></video>
 <p id="info" class="hint"></p><p id="soundReport" class="hint" hidden role="status"></p>
+<p id="copyStatus" class="hint" role="status"></p>
 <div id="takeParts"></div>
 <button id="openPost" class="main">Субтитры и фон <span aria-hidden="true">↗</span></button>
 <button id="share" class="wide">Поделиться / Сохранить</button>
@@ -1502,7 +1512,7 @@ function showStyles(){
 }
 $('tones').onclick=()=>{showStyles();$('intonation').showModal()};
 $('restore').onclick=()=>{blocks=parseText(script.value);showStyles();save();update()};
-function launchUrl(){return webUrl+(phoneSelected()?'?mic=phone':usbGuard()?(lavLink?'?mic=take22':'?mic=usb'):'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
+function launchUrl(){return webUrl+(phoneSelected()?'?mic=phone':usbGuard()?(lavLink?'?mic=take23':'?mic=usb'):'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
 function browserHelp(){$('webUrl').value=launchUrl();$('browser').showModal()}
 $('retryBrowser').onclick=browserHelp;$('outside').onclick=browserHelp;$('goSafari').onclick=browserHelp;
 $('launch').onclick=()=>{try{if(tg?.initData){tg.openLink(launchUrl());return}}catch{}window.open(launchUrl(),'_blank','noopener,noreferrer')};
@@ -1971,6 +1981,32 @@ function recorderFor(media){
   const bits=Math.round(base*(fps>40?1.5:1));
   try{return new MediaRecorder(media,{...(type?{mimeType:type}:{}),videoBitsPerSecond:bits,audioBitsPerSecond:recordingRate()})}catch{return new MediaRecorder(media)}
 }
+function canSendFile(file){
+  try{return !!navigator.canShare?.({files:[file]})}catch{return false}
+}
+function showClip(blob,title,sourceLabel,soundDetails,id=''){
+  savedClip=blob;
+  const mime=blob.type||'video/mp4';
+  clipName='Vkadre-'+Date.now()+(mime.includes('webm')?'.webm':'.mp4');
+  clipUrl=URL.createObjectURL(blob);
+  const details=(blob.size/1048576).toFixed(1)+' МБ · '+mime.split('/')[1].toUpperCase()+(sourceLabel?' · '+sourceLabel:'');
+  put('info',[format,details].filter(Boolean).join(' · '));
+  put('reviewTitle',title);
+  review.dataset.take=id;
+  put('copyStatus',id?vault.status(id)||'Сохраняю копию на устройстве…':'');
+  $('download').href=clipUrl;$('download').download=clipName;
+  $('share').hidden=true;
+  $('flushHelp').hidden=true;
+  phase='review';page(review);
+  // A share-sheet exception, decoder or player failure cannot block saving.
+  try{$('share').hidden=!canSendFile(new File([blob],clipName,{type:mime}))}catch{}
+  result.onloadedmetadata=()=>{
+    if(result.videoWidth&&result.videoHeight)put('info',result.videoWidth+'×'+result.videoHeight+' · '+details);
+  };
+  result.onerror=()=>{if(savedClip===blob)put('info','Просмотр недоступен. Скачай файл и проверь его в плеере.')};
+  try{result.src=clipUrl;result.load()}catch{}
+  try{reviewLevel(blob,soundDetails)}catch{}
+}
 function begin(){
   if(stream&&!checkBeforeRecording()){phase='ready';$('count').hidden=true;protect(false);controls();return}
   $('count').hidden=true;streamNote='';clockSecond=-1;
@@ -1998,21 +2034,16 @@ function begin(){
         const soundDetails=describeGain(cleanPath);
         recording=false;recorder=null;releaseMedia();
         if(typeof pinnedInput!=='undefined')pinnedInput=null;
-        if(!data.length){toEdit();report('Телефон не вернул видео. Попробуй 720p или открой суфлёр в Safari.');return}
+        if(!data.length){
+          phase='stopping';$('flushHelp').hidden=false;$('partial').hidden=true;
+          put('flushText','Камера не передала видео. Проверь доступные копии на экране сценария.');
+          $('leaveWait').onclick=()=>{$('flushHelp').hidden=true;toEdit()};
+          return;
+        }
         const mime=(data[0].type||writer.mimeType||'video/mp4').split(';')[0];
-        savedClip=new Blob(data,{type:mime});
-        clipName='Vkadre-'+Date.now()+(mime.includes('webm')?'.webm':'.mp4');
-        clipUrl=URL.createObjectURL(savedClip);
-        const fileDetails=(savedClip.size/1048576).toFixed(1)+' МБ · '+mime.split('/')[1].toUpperCase()+(sourceLabel?' · '+sourceLabel:'');
-        put('info',[format,fileDetails].filter(Boolean).join(' · '));
-        result.onloadedmetadata=()=>{
-          if(result.videoWidth&&result.videoHeight)put('info',result.videoWidth+'×'+result.videoHeight+' · '+fileDetails);
-        };
-        result.src=clipUrl;result.load();$('download').href=clipUrl;$('download').download=clipName;
-        $('reviewTitle').textContent=usbInterrupted?'Пропал USB-вход · проверь и сохрани дубль':streamNote|| (wasCut?'Запись прервалась · проверь дубль':'Дубль готов');
-
-        $('share').hidden=!navigator.canShare?.({files:[new File([savedClip],clipName,{type:mime})]});
-        phase='review';page(review);reviewLevel(savedClip,soundDetails);
+        const blob=data.length===1&&data[0].type===mime?data[0]:new Blob(data,{type:mime});
+        const title=usbInterrupted?'Пропал USB-вход · проверь и сохрани дубль':streamNote||(wasCut?'Запись прервалась · проверь дубль':'Дубль готов');
+        showClip(blob,title,sourceLabel,soundDetails,writer.localId);
         if(typeof showPartLinks==='function')showPartLinks();
         if(!wasCut)$('status').textContent='Дубль готов';
       };
@@ -2037,7 +2068,7 @@ function finish(){
   clearVoice();phase='stopping';reading=false;rec.disabled=true;$('status').textContent='Готовлю видео…';
   const writer=recorder;
   stopTimer=setTimeout(()=>{
-    if(phase==='stopping'&&writer===recorder){wasCut=true;if(writer.finishPending)writer.finishPending();else writer.onstop()}
+    if(phase==='stopping'&&writer===recorder){if(writer.finishPending)writer.finishPending();else put('status','Жду видео от камеры…')}
   },12000);
   if(writer&&writer.state!=='inactive'){
     try{writer.stop()}catch{wasCut=true;if(writer.finishPending)writer.finishPending();else writer.onstop()}
@@ -2060,7 +2091,8 @@ $('share').onclick=async()=>{
   try{await navigator.share({files:[new File([savedClip],clipName,{type:savedClip.type})]})}catch(e){if(e.name!=='AbortError')$('saveHelp').textContent='Используй «Скачать видео» или открой меню плеера.'}
 };
 $('return').onclick=()=>{
-  if(!confirm('Сохрани видео до выхода. Вернуться к сценарию и закрыть этот дубль?'))return;
+  if(!confirm('Вернуться к сценарию? Перед выходом убедись, что видео или его копия сохранены.'))return;
+  if(typeof vault!=='undefined')vault.refresh();
   result.pause();result.onloadedmetadata=null;result.removeAttribute('src');result.load();$('download').removeAttribute('href');
   if(typeof clearPartLinks==='function')clearPartLinks();
   URL.revokeObjectURL(clipUrl);savedClip=clipUrl=null;toEdit()
@@ -2493,8 +2525,8 @@ function applyUsbLaunch(){
   if(launchChosen||preferenceChanged||phase!=='edit'||scanning)return;
   const args=new URLSearchParams(location.search),hash=new URLSearchParams(location.hash.slice(1));
   const params=[args.get('mic'),args.get('tgWebAppStartParam'),hash.get('tgWebAppStartParam'),tg?.initDataUnsafe?.start_param];
-  mic15=['take22','take21','edit20','mic19','mic18','mic17','mic16','mic15'].some(v=>params.includes(v));
-  lavLink=['take22','take21','edit20','mic19','mic18','mic17','mic16','mic15','mic14','rxnow','lav','rx'].some(v=>params.includes(v));
+  mic15=['take23','take22','take21','edit20','mic19','mic18','mic17','mic16','mic15'].some(v=>params.includes(v));
+  lavLink=['take23','take22','take21','edit20','mic19','mic18','mic17','mic16','mic15','mic14','rxnow','lav','rx'].some(v=>params.includes(v));
   receiverLink=lavLink;
   const centered=receiverLink||params.includes('usb5')||params.includes('usb3');
   if(params.includes('phone')){
@@ -3462,7 +3494,7 @@ function reviewLevel(blob,desc){
   report.hidden=!desc;report.textContent=desc?'До кодирования · '+desc:'';
   // Never decode a long 4K take into RAM. Short recordings can be checked
   // independently after encoding. Saving is always available immediately.
-  if(blob.size>32*1024*1024||!blob.arrayBuffer)return;
+  if(mobileCapture()||blob.size>32*1024*1024||!blob.arrayBuffer)return;
   decodeShortMedia(blob).then(m=>{
     if(savedClip!==blob||phase!=='review')return;
     report.hidden=false;report.textContent='В файле · '+clipReport(m);
@@ -4163,7 +4195,7 @@ function showPartLinks(){
     link.className='wide';link.textContent='Сохранить часть '+(i+1)+' из '+spareParts.length;
     link.download='Vkadre-'+(i+1)+(/webm/.test(part.type)?'.webm':'.mp4');
     const file=new File([part],link.download,{type:part.type});
-    if(navigator.canShare?.({files:[file]}))link.onclick=async e=>{
+    if(canSendFile(file))link.onclick=async e=>{
       e.preventDefault();
       try{await navigator.share({files:[file]})}
       catch(err){if(err.name!=='AbortError'){link.onclick=null;link.textContent='Скачать часть '+(i+1)}}
@@ -4197,7 +4229,26 @@ function captureWriter(media){
   pinnedInput={track:input,bound:boundDevice,name:input?.label||activeName,id:input?.getSettings?.().deviceId};
   clearPartLinks();
   let active,closing=false,failedStop=false,settled=false,retries=0,error='',seq=0,missed=false;
-  const parts=[];
+  const parts=[],local=vault.start();
+  let activeChunks=[],waitingForBytes=false;
+  function waitForFile(){
+    if(settled||my!==attempt||recorder!==api||phase!=='stopping')return;
+    const buffered=parts.length||activeChunks.length;
+    $('flushHelp').hidden=false;
+    $('partial').hidden=!buffered;
+    put('flushText',buffered?'Жду конец файла. Уже полученное видео можно открыть отдельно.':'Жду видео от камеры. Оставь суфлёр открытым.');
+    $('partial').onclick=()=>{
+      if(!settled&&recorder===api&&confirm('Открыть уже записанное? Последние секунды могут не попасть в файл.')){
+        wasCut=true;failedStop=true;streamNote='Часть записи · проверь конец';
+        if(active?.state!=='inactive')try{active.stop()}catch{}
+        if(!settled)active.onstop?.();
+      }
+    };
+    $('leaveWait').onclick=()=>{
+      if(settled||recorder!==api||!confirm('Закрыть запись до получения файла? Несохранённое видео может пропасть.'))return;
+      settled=true;recorder=null;$('flushHelp').hidden=true;toEdit();vault.refresh();
+    };
+  }
   let direct=false,switching=false;
   const toDirect=()=>{
     if(switching)return true;
@@ -4220,12 +4271,7 @@ function captureWriter(media){
       if(active?.state!=='inactive')active.stop();
     },
     toDirect,
-    finishPending(){
-      if(settled)return;
-      closing=true;failedStop=true;
-      if(active?.state!=='inactive')try{active.stop()}catch{}
-      if(!settled)active?.onstop?.();
-    },
+    localId:local.id,finishPending:waitForFile,
   };
   function safeToResume(){
     return !closing&&!settled&&my===attempt&&api===recorder&&phase==='running'&&recording&&
@@ -4245,7 +4291,8 @@ function captureWriter(media){
   }
   function complete(){
     if(settled)return;
-    settled=true;clearTimeout(stopTimer);
+    settled=true;clearTimeout(stopTimer);$('flushHelp').hidden=true;
+    local.finish(recordedCaptions,!!(wasCut||missed||failedStop));
     const warn=()=>{
       if(!wasCut&&retries){
         streamNote=missed?'Запись возобновлена · проверь начало и звук':'Запись восстановлена · проверь стык';
@@ -4272,19 +4319,28 @@ function captureWriter(media){
     });
   }
   function launch(){
-    const n=++seq,chunks=[];
+    const n=++seq,chunks=[];activeChunks=chunks;waitingForBytes=false;
     let writer;
-    // Do not request one MP4 fragment per second on iOS. The first fallback
-    // uses the same codec and tracks, so compatible parts can be remuxed.
+    // Keep the original tracks and codec when restarting a stopped encoder.
     if(retries>=2&&canStartBackup(media))writer=backupRecorder(media);
     else if(retries>=2)writer=new MediaRecorder(media,api.mimeType?{mimeType:api.mimeType.split(';')[0]}:{});
     else writer=recorderFor(media);
     active=writer;
     let ended=false,timeout;
     const valid=()=>!ended&&n===seq&&my===attempt&&recorder===api&&!settled;
-    writer.ondataavailable=e=>{if(valid()&&e.data?.size)chunks.push(e.data)};
+    writer.ondataavailable=e=>{
+      if(!valid()||!e.data?.size)return;
+      chunks.push(e.data);local.append(n,e.data);
+      if(waitingForBytes)writer.onstop();
+      else if(closing&&!$('flushHelp').hidden)waitForFile();
+    };
     writer.onstop=()=>{
       if(!valid())return;
+      // A late first data event still belongs to this take. Never seal an
+      // empty result simply because a timer or stop event came first.
+      if(closing&&!chunks.length&&!parts.length){
+        waitingForBytes=true;clearTimeout(timeout);waitForFile();return;
+      }
       ended=true;clearTimeout(timeout);
       const mime=(chunks[0]?.type||writer.mimeType||'video/mp4').split(';')[0];
       if(chunks.length)parts.push(new Blob(chunks,{type:mime}));else missed=true;
@@ -4317,11 +4373,13 @@ function captureWriter(media){
       if(writer.state!=='inactive')try{writer.stop()}catch{}
       if(!ended)timeout=setTimeout(()=>{
         if(!valid())return;
+        if(closing){waitForFile();return}
         if(writer.state!=='inactive'){failedStop=true;retries=2}
         writer.onstop();
       },1400);
     };
-    writer.start();
+    // Timed chunks belong to ONE stream. Never remux individual chunks.
+    if(writer instanceof MediaRecorder)writer.start(2000);else writer.start();
     api.mimeType=writer.mimeType||'video/mp4';api.state='recording';
     if(retries){
       put('recordSource',activeName+(direct?' · прямой вход':' · запись возобновлена'));
@@ -4621,6 +4679,201 @@ async function joinTakes(parts){
     throw error;
   }finally{for(const input of inputs)input.dispose()}
 }
+
+// An interrupted fragmented MP4 may end inside the next box. Keep the
+// initialization and all complete fragments without copying the payloads.
+async function recoverPlayable(blob){
+  if(!blob?.size||blob.size<32||!blob.slice)return blob;
+  let at=0,last=0,init=false,pending=false;
+  try{
+    while(at<blob.size){
+      const h=new DataView(await blob.slice(at,at+16).arrayBuffer());
+      if(h.byteLength<8)break;
+      const type=h.getUint32(4);
+      let n=h.getUint32(0),header=8;
+      if(!at&&type!==0x66747970)return blob; // ftyp
+      if(n===1){
+        if(h.byteLength<16)break;
+        header=16;n=h.getUint32(8)*4294967296+h.getUint32(12);
+      }else if(!n)n=blob.size-at;
+      if(n<header||!Number.isSafeInteger(n))return blob;
+      if(n>blob.size-at)break;
+      at+=n;
+      if(type===0x6d6f6f76)init=true; // moov
+      if(type===0x6d6f6f66){ // moof
+        if(!init||pending)return blob;
+        pending=true;
+      }
+      if(type===0x6d646174&&pending){ // mdat
+        if(n===header)break;
+        last=at;pending=false;
+      }
+    }
+    if(last&&(pending||at<blob.size))return blob.slice(0,last,blob.type||'video/mp4');
+  }catch{} // A failed read is not proof of truncation.
+  return blob;
+}
+
+// Local rolling copy. Store bounded byte blocks and their manifest in the
+// same transaction. No upload, credentials, device IDs or camera reopen.
+const vault=(()=>{
+  let opening,revision=0;
+  const connect=()=>{
+    if(!opening)opening=new Promise((ok,no)=>{
+      const r=indexedDB.open('vkadre.takes',1);
+      r.onupgradeneeded=()=>{
+        r.result.createObjectStore('takes',{keyPath:'id'});
+        r.result.createObjectStore('blocks');
+      };
+      r.onerror=()=>no(r.error);
+      r.onblocked=()=>no(Error('Хранилище занято'));
+      r.onsuccess=()=>{
+        const db=r.result;
+        db.onversionchange=()=>{db.close();opening=null};
+        db.onclose=()=>{opening=null};ok(db);
+      };
+    }).catch(e=>{opening=null;throw e});
+    return opening;
+  };
+  async function transaction(mode,fn){
+    const db=await connect();
+    return new Promise((ok,no)=>{
+      const tx=db.transaction(['takes','blocks'],mode);
+      tx.onabort=()=>no(tx.error||Error('Не удалось сохранить копию'));
+      let out;
+      tx.oncomplete=()=>ok(out?.result);
+      try{out=fn(tx.objectStore('takes'),tx.objectStore('blocks'))}
+      catch(e){tx.abort();no(e)}
+    });
+  }
+  const list=()=>transaction('readonly',m=>m.getAll()).then(a=>a.sort((x,y)=>y.at-x.at));
+  const erase=id=>transaction('readwrite',(m,b)=>{
+    m.delete(id);b.delete(IDBKeyRange.bound([id,0],[id,Number.MAX_SAFE_INTEGER]));
+  });
+  const read=(id,i)=>transaction('readonly',(m,b)=>b.get([id,i]));
+  const state=new Map();
+  const note=(id,msg)=>{
+    state.set(id,msg);
+    if(review.dataset.take===id)put('copyStatus',msg);
+  };
+  const failed='Локальная копия неполная. Сохрани файл до закрытия страницы.';
+  function start(){
+    const at=Date.now(),id=at+'-'+Math.random().toString(36).slice(2);
+    const meta={id,at,done:false,count:0,bytes:0,parts:[],format};
+    let chain=Promise.resolve(),bad=false,bytes=0;
+    function queue(f){
+      chain=chain.then(()=>bad?null:f()).catch(()=>{
+        bad=true;
+        note(id,failed);
+        if(phase==='running'&&recorder?.localId===id){
+          $('recordSource').hidden=false;
+          put('recordSource',activeName+' · без локальной копии');
+        }
+      });
+    }
+    function append(segment,chunk){
+      if(!chunk?.size)return;
+      bytes+=chunk.size;
+      queue(async()=>{
+        const limit=4*1024*1024;
+        for(let off=0;off<chunk.size;off+=limit){
+          const block=await chunk.slice(off,off+limit).arrayBuffer();
+          if(!block.byteLength)throw Error('Пустой блок');
+          let part=meta.parts[meta.parts.length-1];
+          if(part?.segment!==segment){
+            part={segment,from:meta.count,type:(chunk.type||'video/mp4').split(';')[0]};
+            meta.parts.push(part);
+          }
+          const index=meta.count++;
+          meta.bytes+=block.byteLength;
+          await transaction('readwrite',(m,b)=>{
+            b.put(block,[id,index]);m.put(meta);
+          });
+        }
+      });
+    }
+    function finish(captions,partial){
+      const clock=captions?.duration?{words:captions.words,spans:captions.spans,duration:captions.duration}:null;
+      queue(async()=>{
+        if(!meta.count||bytes!==meta.bytes)throw Error('Неполная запись');
+        const last=await read(id,meta.count-1);
+        if(!last?.byteLength)throw Error('Проверка копии не пройдена');
+        meta.done=true;meta.partial=partial;meta.clock=clock;
+        await transaction('readwrite',m=>m.put(meta));
+        note(id,'Копия на устройстве · «Последний дубль» на экране сценария');
+        // Replace the previous temporary copy only after committing this one.
+        if(!partial){
+          const old=await list();
+          for(const row of old)if(row.at<at&&(row.done||row.at<at-86400000))await erase(row.id);
+        }
+      });
+      return chain.then(()=>{if(bad)note(id,failed);refresh();return !bad});
+    }
+    return {id,append,finish};
+  }
+  async function load(row){
+    const blobs=[],parts=[];
+    let size=0;
+    for(let i=0;i<row.count;i++){
+      const buf=await read(row.id,i);
+      if(!buf?.byteLength)throw Error('Часть копии недоступна');
+      blobs.push(new Blob([buf]));size+=buf.byteLength;
+    }
+    if(!size||size!==row.bytes)throw Error('Копия неполная');
+    for(let j=0;j<row.parts.length;j++){
+      const p=row.parts[j],last=row.parts[j+1]?.from??row.count;
+      let file=new Blob(blobs.slice(p.from,last),{type:p.type});
+      if(!row.done||row.partial)file=await recoverPlayable(file);
+      parts.push(file);
+    }
+    return parts;
+  }
+  async function open(row){
+    if(phase!=='edit')return;
+    phase='restoring';screenEdit.inert=true;
+    const hint=$('copyNote');hint.textContent='Открываю запись…';
+    try{
+      const parts=await load(row);
+      clearPartLinks();
+      let clip=parts[0],title=row.done&&!row.partial?'Последний дубль':'Неполная запись · проверь видео';
+      recordedCaptions=row.clock?Object.assign(Object.create(SubtitleClock.prototype),row.clock):null;
+      if(parts.length>1){
+        try{clip=await joinTakes(parts).catch(()=>convertTakes(parts,new AbortController().signal))}
+        catch{spareParts=parts;recordedCaptions=null;title='Сохрани части отдельно'}
+      }
+      format=row.format||'';
+      showClip(clip,title,'','',row.id);
+      put('copyStatus',row.done?'Открыта копия с устройства':'Открыта доступная часть записи');
+      showPartLinks();protect(true);
+    }catch(e){phase='edit';hint.textContent='Не удалось открыть копию. Она осталась на устройстве.'}
+    finally{screenEdit.inert=false}
+  }
+  async function refresh(){
+    const n=++revision,box=$('lastTakes');
+    if(!box)return;
+    try{
+      const rows=await list();
+      if(revision!==n)return;
+      box.replaceChildren();
+      for(const row of rows.filter(r=>r.count)){
+        const line=document.createElement('div'),go=document.createElement('button'),remove=document.createElement('button');
+        line.className='between';
+        go.className='accent';go.textContent=(row.done&&!row.partial?'Последний дубль':'Неполная запись')+' · '+new Date(row.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+' · '+(row.bytes/1048576).toFixed(1)+' МБ';
+        go.onclick=()=>open(row);
+        remove.textContent='Удалить';remove.className='muted';
+        remove.onclick=async()=>{
+          if(phase!=='edit'||!confirm('Удалить эту копию из суфлёра? Сохранённое в «Фото» видео останется.'))return;
+          try{await erase(row.id);refresh()}catch{put('copyNote','Не удалось удалить копию.')}
+        };
+        line.append(go,remove);box.append(line);
+      }
+      $('takeShelf').hidden=!box.childElementCount;
+      put('copyNote','Копия в этом приложении до следующего удачного дубля. Для постоянного хранения сохрани в «Фото».');
+    }catch{}
+  }
+  refresh();
+  return {start,refresh,status:id=>state.get(id)};
+})();
 
 'use strict';
 // A recording keeps a snapshot of the script, independent of the microphone,
