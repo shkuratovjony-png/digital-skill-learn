@@ -1369,7 +1369,7 @@ function showStyles(){
 }
 $('tones').onclick=()=>{showStyles();$('intonation').showModal()};
 $('restore').onclick=()=>{blocks=parseText(script.value);showStyles();save();update()};
-function launchUrl(){return webUrl+(phoneSelected()?'?mic=phone':usbGuard()?(lavLink?'?mic=mic15':'?mic=usb'):'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
+function launchUrl(){return webUrl+(phoneSelected()?'?mic=phone':usbGuard()?(lavLink?'?mic=mic16':'?mic=usb'):'')+'#prefs='+encodeURIComponent(btoa(JSON.stringify(controlState())))}
 function browserHelp(){$('webUrl').value=launchUrl();$('browser').showModal()}
 $('retryBrowser').onclick=browserHelp;$('outside').onclick=browserHelp;$('goSafari').onclick=browserHelp;
 $('launch').onclick=()=>{try{if(tg?.initData){tg.openLink(launchUrl());return}}catch{}window.open(launchUrl(),'_blank','noopener,noreferrer')};
@@ -1427,7 +1427,7 @@ function deadline(promise,ms,message,onLate){
   const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(Error(message))},ms)});
   return Promise.race([Promise.resolve(promise).then(value=>{if(expired)onLate?.(value);return value}),timeout]).finally(()=>clearTimeout(timer));
 }
-async function accessMedia(my,retry=false,systemFirst=false){
+async function accessMedia(my,retry=false,rescan=false){
   const joint=lockedInput();
   const split=usbGuard()&&!joint;
   if(practice&&split)return pairUsb(null,my);
@@ -1440,7 +1440,7 @@ async function accessMedia(my,retry=false,systemFirst=false){
   for(const video of joint?[options]:options){
     if(my!==attempt)throw Error('Отменено');
     try{
-      const media=joint?await jointReceiver(my,video,navigator.mediaDevices,systemFirst):await deadline(navigator.mediaDevices.getUserMedia({audio,video}),30000,
+      const media=joint?await jointReceiver(my,video,navigator.mediaDevices,rescan):await deadline(navigator.mediaDevices.getUserMedia({audio,video}),30000,
         'Камера не ответила. Проверь разрешения и открой ещё раз.',m=>m.getTracks().forEach(t=>t.stop()));
       if(my!==attempt){stopTracks(media);throw Error('Отменено')}
       const route=split||joint?{}:await inspectInput(media,audio,retry);
@@ -1471,7 +1471,7 @@ function startAudioGraph(){
   if(!Audio&&mode==='voice')throw Error('Здесь нет доступа к анализу звука. Открой суфлёр в Safari или выбери «По времени».');
   if(Audio)try{ctx=new Audio();resumeAudio()}catch(e){if(mode==='voice')throw e}
 }
-async function startStudio(isPractice,systemFirst=false){
+async function startStudio(isPractice,rescan=false){
   if(scanning||!lines.length||!['edit','ready'].includes(phase))return;
   if(launchChosen&&usbOnly()&&!preferenceChanged)chooseMic(usbMode);
   setRate();save();
@@ -1490,7 +1490,7 @@ async function startStudio(isPractice,systemFirst=false){
       await refreshInputs();
       if(my!==attempt)return;
       if(!practice&&iosDevice()&&!micChoice)chooseMic(usbMode);
-      const media=await accessMedia(my,false,systemFirst);
+      const media=await accessMedia(my,false,rescan);
       if(my!==attempt){media.getTracks().forEach(t=>t.stop());return}
       stream=media;
       if(!lockedInput()&&stream.getAudioTracks&&!stream.getAudioTracks().length)throw Error('Нет сигнала с микрофона. Проверь доступ Telegram к микрофону или открой ссылку в Safari.');
@@ -2234,7 +2234,14 @@ function external(input){
 }
 const stopTracks=m=>m?.getTracks().forEach(t=>t.stop());
 const usbOnly=()=>micChoice===usbMode;
-const usbGuard=()=>usbOnly()||external({label:wantedName});
+// The automatic choice must be a recognizable receiver. Also let the user
+// explicitly select an audio interface whose brand is unknown to us.
+const selectableInput=x=>!!x?.deviceId&&!alias(x.deviceId)&&!!x.label&&
+  !internalLabel(x.label)&&!wirelessLabel(x.label)&&!/^(?:микрофон|microphone|default|по умолчанию)(?: \d+)?$/i.test(x.label);
+const namedChoice=()=>mobilePicker()&&!usbOnly()&&selectableInput({deviceId:micChoice,label:wantedName});
+const usbGuard=()=>usbOnly()||external({label:wantedName})||namedChoice();
+const inputChoices=()=>inputs.filter(selectableInput);
+const needPicker=()=>strictRX()&&(inputChoices().length>1||inputChoices().length===1&&!rxDevice());
 const usbChoices=()=>inputs.filter(x=>external(x)&&x.deviceId&&!alias(x.deviceId));
 const phoneSelected=()=>micChoice==='phone'||internalLabel(wantedName);
 const mobilePicker=()=>iosDevice()||receiverLink;
@@ -2265,8 +2272,8 @@ function applyUsbLaunch(){
   if(launchChosen||preferenceChanged||phase!=='edit'||scanning)return;
   const args=new URLSearchParams(location.search),hash=new URLSearchParams(location.hash.slice(1));
   const params=[args.get('mic'),args.get('tgWebAppStartParam'),hash.get('tgWebAppStartParam'),tg?.initDataUnsafe?.start_param];
-  mic15=params.includes('mic15');
-  lavLink=['mic15','mic14','rxnow','lav','rx'].some(v=>params.includes(v));
+  mic15=params.includes('mic15')||params.includes('mic16');
+  lavLink=['mic16','mic15','mic14','rxnow','lav','rx'].some(v=>params.includes(v));
   receiverLink=lavLink;
   const centered=receiverLink||params.includes('usb5')||params.includes('usb3');
   if(params.includes('phone')){
@@ -2501,7 +2508,8 @@ function renderPicker(){
   const mobile=mobilePicker();
   $('editRoute').hidden=!mobile;
   $('liveRoute').hidden=!mobile||phase!=='ready'||practice||!stream;
-  micMenu.parentElement.hidden=mobile;$('scan').hidden=mobile;
+  micMenu.parentElement.hidden=mobile&&(!usbGuard()||!inputChoices().length);
+  $('scan').hidden=mobile;
   $('liveRoute').toggleAttribute('data-pending',blockedInput||checkingInput);
   for(const scope of ['edit','live']){
     const group=$(scope+'Route');
@@ -2516,7 +2524,9 @@ function renderPicker(){
 function selectInput(id){
   if(phase==='edit'){
     if(scanning)return;
-    chooseMic(id);describeInputs();return;
+    chooseMic(id);describeInputs();
+    if(id===usbMode&&mobileCapture())return listReceivers();
+    return;
   }
   if(phase!=='ready')return;
   if(checkingInput){
@@ -2535,6 +2545,7 @@ function selectInput(id){
       const target=inputTarget(trackIn(),null);
       if(liveMatch(trackIn(),target,true))return enablePreviewInput(target);
     }
+    if(mobileCapture()&&strictRX()&&!targetDevice())return startStudio(false,true);
     return rebindRX(navigator.mediaDevices,true);
   }
   if(usbGuard())return reconnectUSB();
@@ -2547,14 +2558,14 @@ function fillInputs(){
   const mobile=mobilePicker();
   const opts=mobile?[[usbMode,'Петличка USB‑C'],['phone','iPhone']]:[[usbMode,'Только USB'],['','Авто'],['system','Как в системе']];
   for(const x of inputs){
-    if(mobile&&(alias(x.deviceId)||!external(x)))continue;
+    if(mobile&&!selectableInput(x))continue;
     opts.push([x.deviceId,x.label]);
   }
   if(micChoice&&!opts.some(([id])=>id===micChoice))opts.push([micChoice,(wantedName||'Микрофон')+' · недоступен']);
   micMenu.replaceChildren();$('inputList').replaceChildren();
   for(const [id,label] of opts){
     micMenu.add(new Option(label,id));
-    if(mobile&&(!usbChoices().some(x=>x.deviceId===id)))continue;
+    if(mobile&&!inputChoices().some(x=>x.deviceId===id))continue;
     const b=document.createElement('button');b.className='wide';b.type='button';
     b.textContent=label;b.setAttribute('aria-pressed',String(id===(mobile?activeId:micChoice)));
     b.onclick=()=>selectInput(id);
@@ -2613,10 +2624,11 @@ function usbMatches(track){
 }
 function showInput(track,blocked=false){
   const device=currentInput(track);
-  activeId=device.id;activeName=device.label||(track&&lockedInput()?'Вход iOS':'');blockedInput=blocked;
+  const confirmed=!blocked&&device.id&&device.id===boundDevice?.deviceId&&!alias(device.id);
+  activeId=device.id;activeName=device.label||(confirmed?boundDevice.label:'')||(track&&lockedInput()?'Вход iOS':'');blockedInput=blocked;
   knownInList=!!activeId&&!alias(activeId)&&inputs.some(x=>x.deviceId===activeId);
   const name=activeName||(strictRX()?(usbChoices().length>1?'Выбрать приёмник':'Нет USB‑входа'):phoneSelected()?'Нет входа iPhone':'Вход без названия');
-  put('source',name+(lockedInput()&&usbChoices().length<2?'':' ▾'));$('source').title=name;
+  put('source',name+(lockedInput()&&!needPicker()?'':' ▾'));$('source').title=name;
   $('source').dataset.input=blocked?'wrong':external(device)?'usb':'other';
   put('activeMic',['Вход по данным системы',name,inputFormat(track)].filter(Boolean).join(' · '));
   put('recordSource',[name,inputFormat(track)].filter(Boolean).join(' · '));
@@ -2644,7 +2656,8 @@ function describeInputs(){
   if(mobilePicker()){
     const target=usbGuard()?rxDevice():null;
     micMessage(phoneSelected()?'При открытии камеры включится микрофон iPhone.':
-      target?'В списке устройств · '+target.label:'Подключи приёмник к USB‑C и открой камеру.');
+      target?'В списке устройств · '+target.label:
+        inputChoices().length?'Выбери микрофон по названию.':'Нажми «Петличка USB‑C» для поиска или сразу открой камеру.');
     return;
   }
   const device=chosenInput();
@@ -2794,7 +2807,7 @@ function showInputControls(){
   $('usbTools').hidden=!(ready&&(blockedInput||waiting));
   $('recordSource').hidden=!(phase==='running'&&recording&&(lockedInput()||external({label:activeName})));
   $('retryUsb').disabled=$('listenTest').disabled=checkingInput;
-  $('source').disabled=checkingInput||lockedInput()&&(!strictRX()||usbChoices().length<2);
+  $('source').disabled=checkingInput||lockedInput()&&!needPicker();
   $('listenTest').hidden=lockedInput()||!window.MediaRecorder||blockedInput;
   $('retryUsb').textContent=checkingInput?'Подключаю…':lockedInput()?(phoneSelected()?'Подключить iPhone':'Подключить USB'):'Проверить USB';
   $('showRoute').hidden=!(tg?.initData&&iosDevice());
@@ -2941,7 +2954,7 @@ async function rebindRX(devices=navigator.mediaDevices,manual=false){
         target=targetDevice();
         // Only a failed user switch may rebuild the pair. A route event or
         // a running take can never restart the camera in the background.
-        if(manual&&target&&phase==='ready'&&my===attempt)return startStudio(false);
+        if(manual&&(target||strictRX())&&phase==='ready'&&my===attempt)return startStudio(false,true);
         return;
       }
       startAudioGraph();resumeAudio();await connectRecorderPath();currentAttempt(my);
@@ -3195,13 +3208,13 @@ function restoreSession(){
 function rxDevice(){
   const list=usbChoices();
   if(!usbOnly()&&micChoice){
-    const same=list.find(x=>x.deviceId===micChoice);
+    const same=inputChoices().find(x=>x.deviceId===micChoice&&x.label===wantedName);
     if(same)return same;
-    const named=list.filter(x=>wantedName&&x.label===wantedName);
+    const named=inputChoices().filter(x=>wantedName&&x.label===wantedName);
     if(named.length===1)return named[0];
     // IDs rotate after re-granting access. Don't switch a saved, explicitly
     // selected model to another one outside the automatic RX launch.
-    if(!lavLink)return null;
+    if(!lavLink||preferenceChanged)return null;
   }
   const receivers=list.filter(x=>/\brx\b|wireless[\s-]*(?:mic|go)|viralis|петлич/iu.test(x.label));
   return receivers.length===1?receivers[0]:list.length===1?list[0]:null;
@@ -3219,7 +3232,17 @@ function liveMatch(t,target=boundDevice,allowMute=false){
     if(!internalLabel(reported.label)||!internalLabel(target.label)||external(t)||wirelessLabel(t.label))return false;
     const listed=inputs.find(x=>x.deviceId===reported.id);
     if(external(listed)||wirelessLabel(listed?.label))return false;
-  }else if(!external(target)||!external(reported))return false;
+  }else{
+    if(internalLabel(t.label)||wirelessLabel(t.label)||internalLabel(reported.label)||wirelessLabel(reported.label))return false;
+    // A user-picked, unclassified interface must match by name AND ID.
+    // A preference or getConstraints() alone is never evidence of a route.
+    if(!external(target)){
+      if(!namedChoice()||target.label!==wantedName||reported.id!==target.deviceId||reported.label!==target.label)return false;
+    }else if(!external(reported)){
+      if(reported.id!==target.deviceId||alias(reported.id)||t.label||
+        inputs.some(x=>x.deviceId===reported.id&&selectableInput(x)&&x.label!==target.label))return false;
+    }
+  }
   if(reported.id&&!alias(reported.id)&&reported.id!==target.deviceId){
     // After an iOS permission change, deviceId may use a fresh per-session
     // identifier. Only accept an unambiguous exact track name with no
@@ -3237,7 +3260,13 @@ function liveMatch(t,target=boundDevice,allowMute=false){
 }
 function rxUnavailable(t){
   if(mobileCapture()){
-    const requested=phoneSelected()?'iPhone':rxDevice()?.label||'USB';
+    const requested=phoneSelected()?'iPhone':requestedRX?.label||rxDevice()?.label;
+    if(!requested&&!phoneSelected()&&usableTrack(t)&&!t.muted){
+      if(inputs.some(x=>alias(x.deviceId)&&external(x)))return 'Приёмник виден только как системный вход. Дорожка петлички не подтверждена.';
+      if(needPicker())return 'Выбери приёмник по названию в списке входов.';
+      if(internalLabel(currentInput(t).label))return 'Открылся микрофон iPhone. Петлички в списке входов нет.';
+      return 'Система не сообщила, что подключён USB-микрофон.';
+    }
     if(usableTrack(t)){
       const d=currentInput(t);
       const source=internalLabel(d.label)?'iPhone':d.label;
@@ -3257,9 +3286,9 @@ function rxUnavailable(t){
 function noteRX(){
   if(!lockedInput()||!stream||phase!=='ready'||blockedInput||checkingInput)return;
   if(trackIn()?.muted&&mobileCapture())routeNote('Микрофон запускается · '+activeName);
-  put('source',activeName+(strictRX()&&usbChoices().length>1?' ▾':''));
+  put('source',activeName+(needPicker()?' ▾':''));
   put('recordSource',activeName);
-  $('source').disabled=!strictRX()||usbChoices().length<2;
+  $('source').disabled=!needPicker();
 }
 function rxSpec(target,minimal=false){
   if(!target||alias(target.deviceId)||!target.deviceId)throw Error('Нет адреса микрофона');
@@ -3323,9 +3352,9 @@ async function rxCamera(my,options,devices,choice=null,requestedAudio=undefined)
   }
   throw error;
 }
-async function jointReceiver(my,video,devices=navigator.mediaDevices,systemFirst=false){
+async function jointReceiver(my,video,devices=navigator.mediaDevices,rescan=false){
   const options=Array.isArray(video)?video:[video];
-  if(mobileCapture()&&(devices===navigator.mediaDevices||devices.iosJoint))return iosCapture(my,options,devices,null,systemFirst);
+  if(mobileCapture()&&(devices===navigator.mediaDevices||devices.iosJoint))return iosCapture(my,options,devices,null,rescan);
   let mic=null,cam=null,target=targetDevice(),separateFailed=false;
   const valid=()=>liveMatch(mic?.getAudioTracks()[0],target);
   const retryable=e=>{currentAttempt(my);if(!canRetryInput(e))throw e};
@@ -3409,9 +3438,9 @@ async function autoRX(){
 // preview starts. Matching identity and readiness are separate checks.
 const mobileCapture=()=>iosDevice()||mic15;
 const usableTrack=t=>!!t&&t.readyState!=='ended'&&t.enabled!==false;
-let captureError='',alternate=null,offer=null;
+let captureError='',alternate=null,offer=null,requestedRX=null;
 function resetAlternate(){
-  alternate=null;offer=null;captureError='';
+  alternate=null;offer=null;captureError='';requestedRX=null;
   if($('otherInput').open)$('otherInput').close();
 }
 function actualDevice(t){
@@ -3428,22 +3457,78 @@ function previewFallback(){
 }
 function inputTarget(t,previous){
   const chosen=targetDevice();
-  if(chosen)return chosen;
+  // Do not change receivers merely because the camera hid one of the IDs.
+  if(chosen&&(!previous||chosen.label===previous.label||
+      (phoneSelected()&&internalLabel(chosen.label))))return chosen;
   const d=actualDevice(t);
   if(!d)return previous;
   const recognized=phoneSelected()?internalLabel(d.label):
     external(d)&&(usbOnly()||d.label===wantedName)&&usbChoices().length<2;
   if(!previous&&recognized&&d.deviceId&&!alias(d.deviceId))return d;
+  if(!previous&&recognized&&!phoneSelected()&&external(t)&&t.label===d.label&&
+      (!d.deviceId||alias(d.deviceId))&&usbChoices().length===0)return d;
   return previous;
+}
+// Some WebViews expose accessories only during an audio-only grant, others
+// immediately after it ends. Retain the candidate for this attempt only.
+// This temporary stream never reaches the meter, recognizer, or recorder.
+async function probeReceivers(my,devices,initial=null,picker=null){
+  let candidate=initial,temp=null;
+  const read=async track=>{
+    await refreshInputs(devices);currentAttempt(my);
+    if(picker)for(const entry of inputChoices())picker.set(entry.deviceId,entry);
+    const found=rxDevice();
+    if(found&&(!candidate||found.label===candidate.label))candidate=found;
+    else if(!candidate&&track){
+      const live=inputTarget(track,null);
+      if(live?.deviceId&&!alias(live.deviceId))candidate=live;
+    }
+  };
+  try{
+    temp=await audioOnly(true,my,devices);
+    await read(temp.getAudioTracks()[0]);
+  }finally{stopTracks(temp)}
+  await read();
+  if(!candidate&&usbChoices().length<2){
+    await rxPause(230);currentAttempt(my);await read();
+  }
+  return candidate;
+}
+async function listReceivers(){
+  const my=attempt;
+  scanning=true;update();micMessage('Ищу микрофоны…');
+  try{
+    const seen=new Map();
+    const found=await probeReceivers(my,navigator.mediaDevices,null,seen);
+    currentAttempt(my);
+    // Keep an item seen only during the permission grant in the picker.
+    // The following capture will still need to return a matching track.
+    for(const entry of seen.values()){
+      if(!inputs.some(x=>x.deviceId===entry.deviceId||x.label===entry.label))inputs.push(entry);
+    }
+    fillInputs();
+    if(found&&!inputs.some(x=>x.deviceId===found.deviceId&&x.label!==found.label)){
+      // A concrete ID is an address for the next exact request, never proof
+      // that the USB route is active. Recheck the returned track in all cases.
+      if(!inputs.some(x=>x.deviceId===found.deviceId))inputs.push(found);
+      chooseMic(found.deviceId);
+    }
+    if(!found&&!inputChoices().length)micMessage('В списке входов пока нет петлички.');
+    else describeInputs();
+  }catch(e){
+    if(my===attempt)micMessage(e.name==='NotAllowedError'?'Нет доступа к микрофону.':'Не удалось получить список микрофонов.');
+  }finally{scanning=false;update()}
 }
 function iosSound(target,kind){
   if(kind==='system')return true;
   if(kind==='ideal')return {deviceId:{ideal:target.deviceId}};
+  if(kind==='device')return {deviceId:{exact:target.deviceId}};
+  if(kind==='compat')return {deviceId:{exact:target.deviceId},echoCancellation:true,noiseSuppression:true};
   // Leave native channel count, sample size and sample rate unconstrained.
   return {...(target?{deviceId:{exact:target.deviceId}}:{}),
     echoCancellation:false,autoGainControl:false,noiseSuppression:cleanSelected()};
 }
-async function iosCapture(my,options,devices,preview=null,systemFirst=false){
+async function iosCapture(my,options,devices,preview=null,rescan=false){
   let video=preview,t=null,target=targetDevice(),failure=null;
   const both=!preview;
   const releaseAudio=()=>{if(t){t.stop();t=null}};
@@ -3451,7 +3536,9 @@ async function iosCapture(my,options,devices,preview=null,systemFirst=false){
   async function get(kind){
     currentAttempt(my);
     const audio=iosSound(target,kind);
-    const media=video?await audioOnly(audio,my,devices):await rxCamera(my,options,devices,null,audio);
+    if(!phoneSelected()&&audio.deviceId?.exact)requestedRX=target;
+    const formats=kind==='compat'&&options?.length>2?options.slice(2):options;
+    const media=video?await audioOnly(audio,my,devices):await rxCamera(my,formats,devices,null,audio);
     try{
       currentAttempt(my);
       if(!video)video=media.getVideoTracks()[0];
@@ -3462,9 +3549,32 @@ async function iosCapture(my,options,devices,preview=null,systemFirst=false){
       if(usableTrack(t)&&!liveMatch(t,target,true)){
         // On a route transition getSettings()/label can lag the hardware.
         await rxPause(240);currentAttempt(my);
-        target=inputTarget(t,target);
+        await refreshInputs(devices);currentAttempt(my);target=inputTarget(t,target);
       }
     }catch(e){stopTracks(media);throw e}
+  }
+  // Some sessions honor the requested port only BEFORE a camera exists.
+  // Never reuse a permission probe or open two audio captures in parallel.
+  async function receiverFirst(){
+    releaseAudio();releaseCamera();
+    let mic=null,cam=null;
+    try{
+      mic=await audioOnly(iosSound(target,'device'),my,devices);
+      const direct=await settleInput(mic,my);
+      if(!liveMatch(direct,target))return;
+      cam=await rxCamera(my,options,devices);
+      for(const extra of cam.getAudioTracks())if(extra!==direct)extra.stop();
+      await rxPause(170);currentAttempt(my);
+      await refreshInputs(devices);currentAttempt(my);
+      await settleInput(mic,my);
+      // The act of opening the front camera can itself move the port.
+      if(!liveMatch(direct,target)||!usableTrack(cam.getVideoTracks()[0]))return;
+      video=cam.getVideoTracks()[0];t=direct;
+    }catch(e){
+      currentAttempt(my);if(!canRetryInput(e))throw e;
+    }finally{
+      for(const m of [mic,cam])if(m)for(const x of m.getTracks())if(x!==t&&x!==video)x.stop();
+    }
   }
   async function request(kind){
     failure=null;
@@ -3475,23 +3585,55 @@ async function iosCapture(my,options,devices,preview=null,systemFirst=false){
     }
   }
   try{
-    // One discovery call, only if permission hid the inputs. If the OS
-    // already selected the RX, retain that exact stream for the whole take.
-    if(!target||systemFirst){
-      await request(systemFirst?'system':'discover');
-      if(!liveMatch(t,target,true)&&target){
-        releaseAudio();releaseCamera();
+    const usb=strictRX(),matched=()=>liveMatch(t,target,true);
+    if(both&&usb&&(!target||rescan)){
+      if(rescan)useRecordingSession();
+      try{target=await probeReceivers(my,devices,target)}
+      catch(e){
+        currentAttempt(my);
+        if(!canRetryInput(e))throw e;
+        target=targetDevice()||target;
       }
     }
-    if(!t&&target)await request('exact');
-    if(!liveMatch(t,target,true)&&target){
-      releaseAudio();
-      await request('ideal');
+    // A named input selected before the camera opened may only be exposed
+    // briefly by the WebView. Try its exact ID even if the list has shrunk.
+    if(!target&&usb&&namedChoice()&&!inputs.some(x=>x.deviceId===micChoice&&x.label!==wantedName))target={deviceId:micChoice,label:wantedName};
+    if(!target&&usb&&both&&!rescan){
+      // A play-and-record session can expose new inputs even though the
+      // initial audio session only listed the built-in mic.
+      useRecordingSession();
+      await refreshInputs(devices);currentAttempt(my);target=targetDevice();
     }
-    if(!liveMatch(t,target,true)&&(!usableTrack(t)||target)){
-      // Do not impose an input ID on the system route. A different live
-      // source stays in preview and requires a separate explicit choice.
+    if(!target||rescan&&!usb){
+      await request(rescan&&!usb?'system':'discover');
+      if(!matched()&&target){releaseAudio();releaseCamera()}
+    }
+    if(!t&&target)await request('exact');
+    if(usb&&target&&!matched()){
+      // Some iOS hosts ignore the ID on joint capture. With the preview
+      // running, reopen ONLY the microphone and require the specific port.
+      releaseAudio();
+      await request('device');
+    }
+    if(!matched()&&target){
+      releaseAudio();await request('ideal');
+    }
+    if(!matched()&&(!usableTrack(t)||target||usb&&both)){
+      // An OS default can only be used if independently identified as the
+      // chosen receiver. Otherwise retain it for an explicit user choice.
+      const before=target;
       releaseAudio();await request('system');
+      if(!before&&target&&!matched()){
+        releaseAudio();await request('device');
+      }
+    }
+    if(both&&usb&&target?.deviceId&&!alias(target.deviceId)&&!matched())await receiverFirst();
+    if(both&&usb&&target&&!matched()){
+      // Compatibility profile for WebViews refusing unprocessed audio.
+      // Keep the user's resolution and rate, check the device again.
+      releaseAudio();releaseCamera();
+      await request('compat');
+      if(!usableTrack(t))await request('system');
     }
     if(!video){
       const m=await rxCamera(my,options,devices);
@@ -3514,15 +3656,14 @@ function displayMismatch(){
   const d=actualDevice(t);
   offer={...d,t};
   const source=internalLabel(d.label)?'iPhone':d.label;
-  put('otherNote','Выбран '+(phoneSelected()?'iPhone':rxDevice()?.label||'USB')+
-    '. Система вернула другой вход — '+source+'.');
+  put('otherNote',rxUnavailable(t));
   put('recordOther','Записать с «'+source+'»');
-  put('retryOther',phoneSelected()?'Подключить iPhone':'Подключить USB');
+  put('retryOther',phoneSelected()?'Подключить iPhone':needPicker()?'Выбрать вход':'Найти петличку');
   $('otherInput').showModal();
 }
 $('retryOther').onclick=()=>{
   $('otherInput').close();offer=null;
-  if(phase==='ready'&&blockedInput)return startStudio(false,true);
+  if(phase==='ready'&&blockedInput)return needPicker()?$('source').onclick():startStudio(false,true);
 };
 $('recordOther').onclick=async()=>{
   const approved=offer;offer=null;$('otherInput').close();
@@ -3841,34 +3982,44 @@ if(new URLSearchParams(location.search).get('check')==='rx'){
       const video=cam.getVideoTracks()[0];
       // Supply the metadata real capture devices expose. Samples still
       // come from the two independent Web Audio sources, through MediaRecorder.
-      let opens=0;
+      let opens=0,probes=0;
       const fake={iosJoint:true,
         getUserMedia:async q=>{
           if(q.video){
-            if(!q.audio||q.audio.deviceId?.exact!=='test-rx'||++opens!==1)throw Error('Камера и RX запрошены раздельно');
+            if(probes!==1||tmpMic.readyState!=='ended')throw Error('Отдельный поиск не завершён');
+            if(!q.audio||q.audio.deviceId?.exact!=='test-rx'||++opens!==1)throw Error('Нет запроса по адресу приёмника');
             return new MediaStream([video,rxMic]);
           }
-          if(!q.audio.deviceId)return new MediaStream([tmpMic]);
+          if(q.audio===true&&!opens&&!probes){
+            probes++;return new MediaStream([tmpMic]);
+          }
           const id=q.audio.deviceId.exact;
           if(id==='test-phone')return new MediaStream([tmpMic=simulatedMic(id)]);
           if(id!=='test-rx'||video.readyState!=='live')throw Error('RX не выбран');
           if(rxMic.readyState==='ended')rxMic=simulatedMic(id);
           return new MediaStream([rxMic]);
         },
-        enumerateDevices:async()=>[{kind:'audioinput',label:'iPhone Микрофон',deviceId:'test-phone'},
-          {kind:'audioinput',label:'Wireless Mic Rx',deviceId:'test-rx'}]
+        enumerateDevices:async()=>{
+          const list=[{kind:'audioinput',label:'iPhone Микрофон',deviceId:'test-phone'}];
+          // The receiver appears only once microphone access is unlocked.
+          if(probes&&(tmpMic.readyState==='ended'||opens))list.push({kind:'audioinput',label:'Wireless Mic Rx',deviceId:'test-rx'});
+          return list;
+        }
       };
       micChoice='usb';wantedName='';receiverLink=mic15=true;
-      tmpMic.stop();await refreshInputs(fake);
+      await refreshInputs(fake);
+      if(rxDevice())throw Error('Вход был виден до разрешения');
       $('audioProfile').value='raw';mode=sessionMode='timer';
       tmp=await jointReceiver(attempt,{facingMode:'user'},fake);
       stream=tmp;phase='ready';
       if(trackIn()!==rxMic||tmpMic.readyState!=='ended'||stream.getVideoTracks()[0]!==video)throw Error('Дорожки не разделены');
       async function sample(route){
         const prior=trackIn();
-        micChoice=route;
-        await rebindRX(fake);
-        if(!checkBeforeRecording()||prior.readyState!=='ended'||stream.getVideoTracks()[0]!==video||
+        if(route!==micChoice){
+          micChoice=route;await rebindRX(fake);
+          if(prior.readyState!=='ended')throw Error('Предыдущая дорожка осталась открыта');
+        }
+        if(!checkBeforeRecording()||stream.getVideoTracks()[0]!==video||
            trackIn()!==(route==='phone'?tmpMic:rxMic))throw Error('Ошибка переключения');
         writer=recorderFor(pathMedia());
         const parts=[],done=new Promise((resolve,reject)=>{
@@ -3894,12 +4045,13 @@ if(new URLSearchParams(location.search).get('check')==='rx'){
         }
         return [level(370),level(1370)];
       }
+      const [leakFirst,first]=await sample('usb');
       const [phone,leakRX]=await sample('phone');
       const [leakPhone,rx]=await sample('usb');
-      const ok=opens===1&&rx>-35&&phone>-35&&rx-leakPhone>30&&phone-leakRX>30;
+      const ok=probes===1&&opens===1&&first>-35&&first-leakFirst>30&&rx>-35&&phone>-35&&rx-leakPhone>30&&phone-leakRX>30;
       msg.textContent=[ok?'Проверка пройдена':'Проверь сигнал',writer.mimeType,
         'iPhone '+phone+' дБFS (RX '+leakRX+')','RX '+rx+' дБFS (iPhone '+leakPhone+')',
-        'Камера + RX вместе · запусков '+opens].join(' · ');
+        'Первый RX '+first+' дБFS (iPhone '+leakFirst+')','Поиск до камеры · '+probes+' · запусков камеры '+opens].join(' · ');
     }catch(error){msg.textContent='Не удалось проверить запись. '+error.message}
     finally{
       clearInterval(tick);if(writer?.state==='recording')writer.stop();
